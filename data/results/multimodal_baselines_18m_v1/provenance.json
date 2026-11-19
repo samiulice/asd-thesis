@@ -1,0 +1,136 @@
+{
+  "run_utc": "2026-11-17T20:10:50.799366+00:00",
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "interpreter": "F:\\ASD-thesis\\.venv\\Scripts\\python.exe",
+  "os": "Windows-10-10.0.26300-SP0",
+  "numpy": "2.2.6",
+  "pandas": "2.2.3",
+  "scikit_learn": "1.7.2",
+  "joblib": "1.6.0",
+  "inputs": {
+    "visual_child_features": {
+      "path": "F:\\ASD-thesis\\data\\processed\\visual_baseline_18m.csv",
+      "bytes": 13426,
+      "sha256": "b3a99e046c260784529e2d9856e27b781518833c0d28f9e4bc781db768e6a39a"
+    },
+    "audio_child_features": {
+      "path": "F:\\ASD-thesis\\data\\processed\\audio_baseline_18m_v1\\child_features.csv",
+      "bytes": 18429,
+      "sha256": "c5232ece7280efb176a8c6254aae03c6b02d336666b3ec57444cffc4bd40bd40"
+    },
+    "fold_assignments": {
+      "path": "F:\\ASD-thesis\\data\\results\\visual_baseline_18m_v2\\fold_assignments.csv",
+      "bytes": 1928,
+      "sha256": "ca1567432ebdc55e1994dc9652a6729e26fa86b15c96bfa0af15b6779f89db13"
+    },
+    "visual_oof_step08_v2": {
+      "path": "F:\\ASD-thesis\\data\\results\\visual_baseline_18m_v2\\oof_predictions.csv",
+      "bytes": 6414,
+      "sha256": "ddc6a98e1d98e9400387e687efbed5835bc9b98db8091757f23be33cbd00c2af"
+    },
+    "audio_oof_step11_v1": {
+      "path": "F:\\ASD-thesis\\data\\results\\audio_baseline_18m_v1\\oof_predictions.csv",
+      "bytes": 6432,
+      "sha256": "de7c18fa4959832e456a27fab111585f1dbb91507145a8893eae440b5dc27ab8"
+    },
+    "audio_feature_spec": {
+      "path": "F:\\ASD-thesis\\data\\processed\\audio_baseline_18m_v1\\feature_spec.json",
+      "bytes": 1369,
+      "sha256": "13123a940147e5b6d815dcad55a95325c6e966e8cd0b29d499b9dc63d6caf1f1"
+    },
+    "training_script": {
+      "path": "F:\\ASD-thesis\\src\\12_train_multimodal_baselines.py",
+      "bytes": 42071,
+      "sha256": "f6b622e2732b32c7b179a58bfb0d2f093ff2c6f9006960ceb447da8eaae9a8a9"
+    },
+    "step10_protocol": {
+      "path": "F:\\ASD-thesis\\docs\\STEP10_AUDIO_FEATURE_PROTOCOL.md",
+      "bytes": 4957,
+      "sha256": "7de9d694dc08fc63ba8929fadf6939a1e2365d408587e4841573fe09644b0bf8"
+    }
+  },
+  "selected_visual_columns": [
+    "gaze0_median",
+    "gaze1_median",
+    "gaze2_median",
+    "gaze0_iqr",
+    "gaze1_iqr",
+    "gaze2_iqr"
+  ],
+  "selected_audio_columns": [
+    "audio_mel_group1_median",
+    "audio_mel_group2_median",
+    "audio_mel_group3_median",
+    "audio_mel_group4_median",
+    "audio_mel_group1_iqr",
+    "audio_mel_group2_iqr",
+    "audio_mel_group3_iqr",
+    "audio_mel_group4_iqr"
+  ],
+  "masked_early_fusion_columns": [
+    "gaze0_median",
+    "gaze1_median",
+    "gaze2_median",
+    "gaze0_iqr",
+    "gaze1_iqr",
+    "gaze2_iqr",
+    "audio_mel_group1_median",
+    "audio_mel_group2_median",
+    "audio_mel_group3_median",
+    "audio_mel_group4_median",
+    "audio_mel_group1_iqr",
+    "audio_mel_group2_iqr",
+    "audio_mel_group3_iqr",
+    "audio_mel_group4_iqr",
+    "visual_available",
+    "audio_available",
+    "gaze0_median_observed",
+    "gaze1_median_observed",
+    "gaze2_median_observed",
+    "gaze0_iqr_observed",
+    "gaze1_iqr_observed",
+    "gaze2_iqr_observed",
+    "audio_mel_group1_median_observed",
+    "audio_mel_group2_median_observed",
+    "audio_mel_group3_median_observed",
+    "audio_mel_group4_median_observed",
+    "audio_mel_group1_iqr_observed",
+    "audio_mel_group2_iqr_observed",
+    "audio_mel_group3_iqr_observed",
+    "audio_mel_group4_iqr_observed"
+  ],
+  "audio_feature_names_explicitly_checked_against_spec": true,
+  "allow_missing": false,
+  "clean_cohort_mask_parity_max_abs_diff": 3.9745984281580604e-14,
+  "models_evaluated": [
+    "early_fusion_lr",
+    "early_fusion_masked_lr",
+    "late_fusion_stacked_lr",
+    "late_fusion_equal_mean"
+  ],
+  "base_pipeline": {
+    "type": "sklearn LogisticRegression",
+    "C": 1.0,
+    "solver": "lbfgs",
+    "max_iter": 1000,
+    "class_weight": null,
+    "imputer": "median",
+    "scaler": "standard",
+    "seed": 42
+  },
+  "late_fusion_stacking_protocol": {
+    "inner_cv": "leave-one-locked-training-fold-out (4 inner folds per outer training split)",
+    "meta_features": [
+      "visual_oof_probability",
+      "audio_oof_probability"
+    ],
+    "meta_pipeline": "SimpleImputer(median) + StandardScaler() + LogisticRegression(C=1.0, lbfgs, max_iter=1000, random_state=42)"
+  },
+  "evaluation": {
+    "outer_folds": 5,
+    "fold_source": "original Step 8 manifest",
+    "selection": "fixed settings, no tuning",
+    "classification_threshold": 0.5,
+    "primary": "pooled OOF average precision"
+  }
+}

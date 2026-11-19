@@ -1,0 +1,18 @@
+ASD-FEAT Step 10 audio feature audit
+Status: complete
+Children: 106; predefined sessions: 270; validated recordings: 270
+Archive SHA256 matches: 19/19
+Excluded additional 18-month archive members: 42
+Finite numeric values validated: 1076226816
+Published predictors per child: 8
+Feature output directory: F:\ASD-thesis\data\processed\audio_baseline_18m_v1
+
+Limitations:
+- Finite stored-scale values do not establish acoustic quality, speaker identity, silence or behavioral absence.
+- Scale/units, recording alignment and behavior-specific observation/annotation completeness remain unverified.
+- Fixed mel-index groups are a compact pilot representation, not validated physical frequency bands.
+- Only the predefined metadata sessions are included; additional archive recordings are excluded.
+- No features are fitted using any children; model preprocessing and tuning belong inside training folds in Step 11.
+- No outcome model was trained and no predictive or clinical benefit is established.
+
+Failures:

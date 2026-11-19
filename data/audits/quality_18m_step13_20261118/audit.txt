@@ -1,0 +1,33 @@
+ASD-FEAT Step 13 measurement availability and quality audit
+Status: complete
+Children: 106 (ASD=20, Not ASD=86)
+Predefined 18m recordings audited: 270
+Elapsed seconds: 44.77
+
+1. Binary modality availability (clean cohort):
+  Visual available recordings: 270/270 | children: 106/106
+  Audio available recordings: 270/270 | children: 106/106
+
+2. Source-documented visual quality indicators (OpenFace / tracking):
+  Total visual frames: 1556468 | valid==1 frames: 1442246 (0.9266) | usable gaze frames: 1442246
+  Recording valid_frame_ratio: mean=0.9386, median=0.9823, min=0.5422, max=0.9999
+  Child valid_frame_ratio: mean=0.9389, median=0.9453, min=0.7613, max=0.9998
+  Recording C_ success rate (all frames): mean=0.8157, min=0.3643, max=0.9924
+  Recording C_ success rate (valid==1 frames): mean=0.8198, min=0.3642, max=0.9956
+  Recording C_ confidence mean (valid==1 frames): mean=0.7794, min=0.3909, max=0.9319
+  Child C_ confidence mean (valid==1 frames): mean=0.7770, min=0.4967, max=0.9037
+
+3. Audio availability and heuristic spread proxies (no source acoustic quality flag exists):
+  Source-documented acoustic quality flag present in release: False
+  Recordings with all 4 mel groups having positive IQR: 244/270 (26 have >=1 zero-IQR group)
+  Children affected by >=1 zero-IQR mel group in any recording: 20/106
+  Child audio_nonzero_iqr_group_fraction_heuristic_proxy: mean=0.9737, min=0.6250, max=1.0000
+  Child audio_mean_group_iqr_heuristic_proxy: mean=7.9162, min=1.1299, max=15.2455
+
+4. Cross-modality storage length ratio (audio T columns / visual F frames):
+  Recording T/F ratio: mean=6.2534, median=6.5379, min=3.6105, max=6.6778
+
+5. Scientific limitations:
+  - Visual valid_frame_ratio, C_ success, and C_ confidence measure face/gaze tracking quality, NOT behavioral presence/absence.
+  - Audio spread indicators are heuristic proxies on stored mel values, NOT physical SNR, acoustic quality, or vocalization indicators.
+  - No behavior annotations (look_face, vocal) or 36-month outcomes (asd_36) were used to compute any indicator.

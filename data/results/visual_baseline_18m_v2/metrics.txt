@@ -1,0 +1,31 @@
+ASD-FEAT 18m gaze-only LR: Step 8 reproducibility check (v2)
+Children: 106 | ASD: 20 | Not ASD: 86
+Reused original child-level folds: 5 | original seed: 42
+Predictors: gaze0_median, gaze1_median, gaze2_median, gaze0_iqr, gaze1_iqr, gaze2_iqr
+Model: median imputer + StandardScaler + LR(C=1.0, lbfgs)
+Threshold: 0.5 (fixed a priori; not tuned)
+
+Held-out fold metrics (each includes 4 ASD children for this cohort):
+Fold 1: 22 children, 4 ASD, AP=0.2917, AUROC=0.6806, fold AP prevalence reference=0.1818
+Fold 2: 21 children, 4 ASD, AP=0.2246, AUROC=0.5147, fold AP prevalence reference=0.1905
+Fold 3: 21 children, 4 ASD, AP=0.2031, AUROC=0.4265, fold AP prevalence reference=0.1905
+Fold 4: 21 children, 4 ASD, AP=0.2923, AUROC=0.6324, fold AP prevalence reference=0.1905
+Fold 5: 21 children, 4 ASD, AP=0.2623, AUROC=0.5588, fold AP prevalence reference=0.1905
+
+Primary metrics from POOLED OOF predictions:
+Average precision: 0.2067
+Cohort prevalence AP reference: 0.1887
+Mean per-fold AP (descriptive, not primary): 0.2548
+SD per-fold AP (descriptive): 0.0400
+AUROC: 0.5645
+Brier score: 0.1633
+OOF train-prevalence reference Brier: 0.1531
+In-sample constant-prevalence Brier (descriptive only): 0.1531
+Sensitivity at 0.5: 0.0000
+Specificity at 0.5: 0.9767
+F1 at 0.5: 0.0000
+MCC at 0.5: -0.0669
+Confusion counts: TN=84, FP=2, FN=20, TP=0
+
+Interpretation note: performance is preliminary, not clinical validation.
+No expert behavior labels or outcome-36 features were used as predictors.

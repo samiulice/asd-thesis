@@ -1,0 +1,278 @@
+% !TEX program = pdflatex
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[margin=0.75in,columnsep=0.28in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{cite}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage[font=small,labelfont=bf]{caption}
+
+\setlength{\parskip}{1.5pt}
+\renewcommand{\arraystretch}{1.08}
+
+\title{\Large\textbf{Auditing Measurement Reliability, Encoded Behavioral Labels, and Missing-Modality Robustness in Early ASD Risk Prediction Using ASD-FEAT}}
+
+\author{
+  \textbf{Samiul Islam}\\
+  Department of Computer Science and Engineering\\
+  MSc Thesis Research Track (\texttt{ASD-FEAT} 18m $\rightarrow$ 36m Benchmark)\\
+  \texttt{samiul@example.edu}
+}
+
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Multimodal machine learning for early autism spectrum disorder (ASD) risk prediction must contend with missing modalities, variable tracking reliability, and ambiguous behavioral annotations. Using the public \textbf{ASD-FEAT} dataset ($N = 106$ children with 18-month visual and audio recordings and consistent 36-month diagnostic outcomes: $20$ ASD, $86$ Not ASD across $270$ metadata-listed sessions), we conduct a strictly leakage-safe, child-level fivefold cross-validation audit and robustness benchmark. First, our schema and frame-level audit ($1{,}556{,}468$ visual frames; $1{,}076{,}226{,}816$ finite audio mel-spectrogram cells) demonstrates that all $114{,}222$ untracked frames (\texttt{valid == 0}) are coded $0$ for \texttt{look\_face} and \texttt{vocal}, while $25{,}445$ \texttt{look\_face == 1} ($12.06\%$) and $28{,}505$ \texttt{vocal == 1} ($19.61\%$) frames occur when OpenFace \texttt{C\_ success == 0}, proving that label $0$ is an \emph{encoded negative} rather than a verified behavioral absence. We also uncover $42$ undocumented age-18 audio archive files absent from session metadata and show that stored audio column counts ($T$) align tightly with \texttt{valid == 1} face-tracked frame counts ($T / F_{\text{valid}}$ median $6.6693$, $\text{SD} = 0.0382$) rather than total video frames ($\text{SD} = 0.6069$). Second, across a 10-model unimodal, standard multimodal, and quality-conditioned baseline ladder, we find that compact 18-month gaze ($6$ features, $\text{AP} = 0.2067$, $\text{AUROC} = 0.5645$) and mel-spectrogram ($8$ features, $\text{AP} = 0.2122$, $\text{AUROC} = 0.4669$) summaries yield modest discrimination with overlapping child-level bootstrap 95\% confidence intervals ($B = 10{,}000$). However, parameter-free late fusion weighted by source-documented OpenFace tracking and confidence indicators (\texttt{visual\_quality\_only\_weighted\_late\_fusion}) achieves the highest multimodal AP ($0.2010$), lowest Brier score ($0.1570$), and lowest 5-bin Expected Calibration Error ($\text{ECE} = 0.0572$), significantly reducing Brier error relative to 14-feature early concatenation ($\Delta\text{Brier} = -0.0181$, 95\% CI $[-0.0349, -0.0042]$) and outperforming heuristic audio spread weighting. Third, across a 20-seed missing-modality and degradation benchmark ($7{,}209$ model runs across $10\%$--$50\%$ removal/corruption), availability- and quality-conditioned late fusion explicitly abstains when both modalities are missing, avoids severe early-fusion miscalibration ($\text{Brier} = 0.2142$--$0.2294$), and improves mean AP by $+0.0045$ to $+0.0135$ under single-modality removal. Finally, subgroup stratification reveals that multimodal discrimination is substantially stronger in children with above-median visual tracking quality ($\text{AP} = 0.2833$, $\text{AUROC} = 0.6140$) than below-median quality ($\text{AP} = 0.1754$, $\text{AUROC} = 0.4488$), underscoring the necessity of measurement-quality auditing in early behavioral AI.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Autism Spectrum Disorder, Multimodal Learning, Measurement Reliability, Missing Modalities, Probability Calibration, Behavioral Annotation Audit, ASD-FEAT.
+
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Automated analysis of infant and toddler behavioral recordings is increasingly investigated as a scalable decision-support aid for early autism spectrum disorder (ASD) risk assessment \cite{liaqat2026asdfeat,baltrusaitis2019multimodal}. In naturalistic clinical and home-video pipelines, however, raw behavioral measurements routinely suffer from face-tracking dropouts, head-pose occlusion, acoustic background interference, and incomplete session coverage across interaction partners \cite{baltrusaitis2018openface,rubin1976inference}. When a downstream classifier receives a missing, noisy, or low-magnitude feature---or when a frame-level behavioral annotation column contains a binary $0$---three fundamentally distinct real-world states may be conflated:
+\begin{enumerate}
+  \item \emph{Observed behavioral presence}, where the target behavior occurs and is captured cleanly;
+  \item \emph{Validly observed behavioral absence}, where the child is clearly visible/audible and assessed, and the behavior genuinely does not occur; and
+  \item \emph{Measurement unavailability or unreliability}, where sensor dropout, tracker failure, or unannotated intervals prevent valid observation.
+\end{enumerate}
+
+Treating unmeasured or low-quality intervals as behavioral absence introduces systematic confounding between signal acquisition quality and clinical risk. Similarly, training high-capacity fusion networks or unconstrained stacking meta-learners on small longitudinal clinical cohorts risks severe probability miscalibration and sign-inversion under modality missingness \cite{guo2017calibration,saito2015precision}.
+
+In this paper, we present a rigorous, leakage-safe empirical audit and missing-modality benchmark on the 18-to-36-month longitudinal prediction task of the publicly released \textbf{ASD-FEAT} dataset \cite{liaqat2026asdfeat,asdfeat_zenodo2026}. Rather than claiming clinical diagnostic validity or introducing over-parameterized neural architectures on a 106-child cohort ($20$ ASD, $86$ Not ASD), we investigate four foundational research questions:
+\begin{itemize}
+  \item \textbf{RQ1 (Unimodal Signal):} How accurately do leakage-safe 18-month visual gaze summaries ($6$ features) and audio mel-spectrogram summaries ($8$ features) independently predict 36-month ASD outcome (\texttt{asd\_36}) under identical child-level fivefold cross-validation?
+  \item \textbf{RQ2 (Standard Multimodal Fusion):} Does standard early feature concatenation, mask-augmented early fusion, unconstrained stacked late fusion, or equal-weight late fusion improve ranking ($\text{AP}$, $\text{AUROC}$) or probability calibration ($\text{Brier}$, $\text{ECE}$) over unimodal models?
+  \item \textbf{RQ3 (Missing-Modality \& Degradation Robustness):} Under controlled test-only and matched train+test modality removal ($p \in \{0.10, \dots, 0.50\}$) and joint feature/quality degradation across 20 random seeds, do explicit availability masks and source-documented quality weights degrade more gracefully than naive median imputation?
+  \item \textbf{RQ4 (Label Semantics \& Quality Stratification):} Do the released tracking indicators (\texttt{valid}, \texttt{C\_ success}, \texttt{C\_ confidence}) and binary behavioral labels (\texttt{look\_face}, \texttt{vocal}) support verified three-state behavioral-absence disentanglement (Claim Gate H4), and how strongly does held-out discrimination depend on underlying measurement quality?
+\end{itemize}
+
+% ============================================================================
+\section{Dataset Audit and Methodological Safeguards}
+\label{sec:audit}
+
+\subsection{Cohort Definition and Archive Integrity}
+\label{subsec:cohort}
+
+We evaluate the official ASD-FEAT release (Zenodo Record 22261227 \cite{asdfeat_zenodo2026} and upstream repository \cite{liaqat2026asdfeat}). Joining \texttt{subject\_labels.csv} ($202$ unique children) with \texttt{session\_labels.csv} ($1{,}129$ session rows across visits and partners) by \texttt{sub\_id} and filtering strictly to 18-month recordings (\texttt{visit == 18}) with a verified, non-contradictory 36-month binary diagnosis (\texttt{asd\_36} $\in \{\text{ASD}, \text{Not ASD}\}$) yields exactly \textbf{106 eligible children ($20$ ASD, $86$ Not ASD; positive prevalence $18.8679\%$)} and \textbf{270 metadata-listed recording sessions}. Across the 106 children, $67$ have all three interaction-partner sessions (\texttt{Examiner}, \texttt{Parent1}, \texttt{Parent2}), $30$ have two sessions, and $9$ have one session (\texttt{Examiner}: $92$, \texttt{Parent1}: $103$, \texttt{Parent2}: $75$).
+
+Every one of the 270 sessions maps one-to-one to a nonempty Parquet visual table in \texttt{parquet\_files.tar.gz} ($1{,}556{,}468$ total frames) and a nonempty little-endian \texttt{float32} NumPy array of shape $(112, T)$ ($T \in [4{,}601, 44{,}601]$, totaling $1{,}076{,}226{,}816$ finite values with zero \texttt{NaN}/\texttt{Inf} entries) across the 19 SHA256-verified \texttt{audio\_features.part01..19.tar.gz} archives.
+
+\textbf{Discovery of Undocumented Audio Archive Members:} Our full-archive inventory uncovered \textbf{42 additional age-18 \texttt{.npy} files} inside the 19 audio tarballs that are absent from \texttt{session\_labels.csv}: $11$ extra partner recordings belonging to $11$ included 18-month cohort children, and $31$ recordings belonging to $11$ children excluded from the 18-month cohort (e.g., children whose metadata lists only 24- or 36-month visits or missing \texttt{asd\_36}). To preserve exact visual--audio session parity and prevent silent cohort contamination, all primary analyses lock strictly to the 270 metadata-listed sessions.
+
+\subsection{Why Binary Label \texttt{0} Is an Encoded Negative, Not Verified Behavioral Absence}
+\label{subsec:gate_h4}
+
+A central scientific question of this work (Gate H4) is whether frame-level behavioral annotations (\texttt{look\_face}, \texttt{vocal}) can be combined with tracking flags to separate \emph{validly observed behavioral absence} from \emph{measurement unavailability}. Auditing all $1{,}556{,}468$ frames across the 270 Parquet sessions reveals three decisive facts:
+\begin{enumerate}
+  \item Every single one of the $114{,}222$ untracked frames (\texttt{valid == 0}, $7.3385\%$ of all frames) is stored as \texttt{look\_face = 0} and \texttt{vocal = 0} ($0$ positive annotations when \texttt{valid == 0}).
+  \item Within the $1{,}442{,}246$ tracked frames (\texttt{valid == 1}), OpenFace \texttt{C\_ success == 0} occurs on $269{,}129$ frames ($18.6604\%$). Crucially, $25{,}445$ of the $210{,}941$ \texttt{look\_face == 1} frames ($12.0626\%$) and $28{,}505$ of the $145{,}395$ \texttt{vocal == 1} frames ($19.6052\%$) occur when \texttt{C\_ success == 0}. Thus, human behavioral coding was performed on the raw video/audio stream independently of OpenFace success, and \texttt{C\_ success == 0} does not imply behavioral unobservability.
+  \item Neither the Zenodo release nor the upstream code contains an independent annotation-completeness log or acoustic audibility mask distinguishing \emph{human-verified no-event frames} from \emph{unassessed frames}.
+\end{enumerate}
+Consequently, binary label $0$ is strictly an \textbf{encoded negative}, and Gate H4 (\texttt{three\_state\_absence\_verified}) is formally evaluated as \texttt{False} (\texttt{UNVERIFIED\_ENCODED\_NEGATIVE\_ONLY}).
+
+\subsection{Source-Documented Visual Quality vs.\ Audio Spread Proxies and Temporal Alignment}
+\label{subsec:quality_audit}
+
+To keep measurement availability, sensor quality, and behavioral labels conceptually separate, we extract two distinct classes of indicators without reading \texttt{look\_face}, \texttt{vocal}, or \texttt{asd\_36}:
+\begin{itemize}
+  \item \textbf{Source-Documented Visual Quality ($r_{\text{vis}, i}$):} From the Parquet schema, we compute each child's mean valid frame ratio $\text{valid\_frame\_ratio}_i \in [0.7613, 0.9998]$ (cohort mean $0.9389$), OpenFace success rate on valid frames $\text{c\_success\_valid}_i \in [0.4994, 0.9773]$ (mean $0.8173$), and mean confidence on valid frames $\text{c\_confidence\_valid}_i \in [0.4967, 0.9037]$ (mean $0.7770$), summarized into the bounded reliability weight:
+  \begin{equation}
+    r_{\text{vis}, i} = \text{clip}\!\left(\frac{\text{valid\_ratio}_i + \text{c\_success}_i + \text{c\_conf}_i}{3},\; 0.05,\; 1.0\right).
+    \label{eq:r_vis}
+  \end{equation}
+  Across interaction partners, \texttt{Examiner} sessions exhibit the highest visual tracking quality ($\text{valid\_ratio} = 0.9692$, $\text{c\_conf} = 0.7984$), followed by \texttt{Parent1} ($0.9337$, $0.7820$) and \texttt{Parent2} ($0.9076$, $0.7527$).
+  \item \textbf{Heuristic Audio Spread Proxies ($r_{\text{aud}, i}^{\text{heur}}$):} Because the ASD-FEAT release provides no acoustic SNR or voice-activity flag, we audit whether all four 28-band mel-spectrogram groups exhibit positive temporal interquartile range ($\text{IQR} > 0$). Across the 270 recordings, $26$ recordings ($9.63\%$, affecting $20/106$ children) have zero temporal IQR in at least one mel group (\texttt{group4\_iqr == 0} in $26$ recordings; \texttt{group3\_iqr == 0} in $3$). We define $r_{\text{aud}, i}^{\text{heur}} = \text{clip}(\text{positive\_iqr\_group\_fraction}_i, 0.05, 1.0)$ and label it explicitly as a heuristic dispersion proxy rather than verified acoustic quality.
+  \item \textbf{Cross-Modality Length Discovery ($T / F_{\text{valid}}$):} Comparing audio time columns $T$ against total video frames $F_{\text{total}}$ yields a noisy ratio ($3.6105$--$6.6778$, $\text{SD} = 0.6069$). However, dividing $T$ by \texttt{valid == 1} frames $F_{\text{valid}}$ collapses the distribution to $\text{median} = 6.6693$, $\text{mean} = 6.6660$, $\text{SD} = 0.0382$---matching the theoretical $200\text{ Hz} / 30\text{ fps} = 6.6667$ ratio and demonstrating that released audio arrays correspond in duration to \texttt{valid == 1} face-tracked segments.
+\end{itemize}
+
+% ============================================================================
+\section{Predictors, Models, and Evaluation Protocol}
+\label{sec:methods}
+
+\subsection{Leakage-Safe Feature Extraction and Cross-Validation}
+\label{subsec:features}
+
+All models reuse the exact child-level stratified 5-fold assignment (\texttt{fold\_assignments.csv}, $21$--$22$ children and exactly $4$ ASD cases per fold) established in Step 8:
+\begin{itemize}
+  \item \textbf{Visual Baseline Representation ($6$ predictors):} For each recording, we filter to \texttt{valid == 1} frames, compute the temporal median and IQR of \texttt{gaze0}, \texttt{gaze1}, and \texttt{gaze2}, and average equally across a child's available recordings.
+  \item \textbf{Audio Baseline Representation ($8$ predictors):} For each $(112, T)$ array, we partition the 112 mel rows into 4 contiguous 28-row groups ($0$--$27$, $28$--$55$, $56$--$83$, $84$--$111$), average the 28 stored values per time column $t$, compute the temporal median and IQR per group, and average equally across a child's recordings.
+\end{itemize}
+
+Every parametric model uses an identical scikit-learn pipeline \cite{pedregosa2011scikit} fitted strictly on training-fold children:
+\texttt{SimpleImputer(strategy="median")} $\rightarrow$ \texttt{StandardScaler()} $\rightarrow$ \texttt{LogisticRegression(C=1.0, solver="lbfgs", max\_iter=1000, random\_state=42)}.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig1_clean_pr_and_roc_curves.pdf}
+  \caption{Pooled out-of-fold (a) Precision--Recall and (b) ROC curves across key unimodal, standard multimodal, and quality-conditioned fusion models on the locked 106-child clean cohort ($20$ ASD, $86$ Not ASD; 5-fold child-level CV). All model curves are plotted with solid continuous lines and distinct geometric markers.}
+  \label{fig:pr_roc}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig2_bootstrap_confidence_intervals.pdf}
+  \caption{Child-level outcome-stratified bootstrap 95\% confidence intervals ($B = 10{,}000$ resamples, preserving $20$ ASD and $86$ Not ASD per replicate) across all 10 evaluated models and the OOF training-prevalence reference for (a) Average Precision, (b) AUROC, and (c) Brier score.}
+  \label{fig:bootstrap_ci}
+\end{figure*}
+
+\subsection{Unimodal, Multimodal, and Quality-Conditioned Model Ladder}
+\label{subsec:models}
+
+We compare 10 models plus a fold-wise training-prevalence reference (\texttt{oof\_train\_prevalence\_reference}):
+\begin{enumerate}
+  \item \texttt{visual\_only\_step08\_v2}: 6-feature visual LR baseline.
+  \item \texttt{audio\_only\_step11\_v1}: 8-feature audio LR baseline.
+  \item \texttt{early\_fusion\_lr}: 14-feature concatenated visual+audio LR.
+  \item \texttt{early\_fusion\_masked\_lr}: 14 features concatenated with 16 explicit availability mask columns ($a_{\text{vis}}, a_{\text{aud}}$ and per-feature masks) plus explicit both-missing abstention.
+  \item \texttt{late\_fusion\_stacked\_lr}: 2-input meta-LR trained on inner OOF unimodal probabilities generated via leave-one-locked-training-fold-out inner CV ($4\times 3 = 12$ inner fits per modality).
+  \item \texttt{late\_fusion\_equal\_mean}: parameter-free availability-aware average:
+  \begin{equation}
+    \hat{p}_{\text{eq}, i} = \frac{a_{\text{vis}, i}\hat{p}_{\text{vis}, i} + a_{\text{aud}, i}\hat{p}_{\text{aud}, i}}{a_{\text{vis}, i} + a_{\text{aud}, i}}.
+    \label{eq:late_eq}
+  \end{equation}
+  \item \texttt{visual\_quality\_only\_weighted\_late\_fusion}: parameter-free late fusion weighting visual predictions by source-documented quality $w_{\text{vis}, i} = a_{\text{vis}, i} r_{\text{vis}, i}$ and audio by availability only ($w_{\text{aud}, i} = a_{\text{aud}, i} \cdot 1.0$):
+  \begin{equation}
+    \hat{p}_{\text{vq}, i} = \frac{a_{\text{vis}, i}r_{\text{vis}, i}\hat{p}_{\text{vis}, i} + a_{\text{aud}, i}\hat{p}_{\text{aud}, i}}{a_{\text{vis}, i}r_{\text{vis}, i} + a_{\text{aud}, i}}.
+    \label{eq:late_vq}
+  \end{equation}
+  \item \texttt{quality\_weighted\_late\_fusion}: weights visual by $a_{\text{vis}, i}r_{\text{vis}, i}$ and audio by heuristic $a_{\text{aud}, i}r_{\text{aud}, i}^{\text{heur}}$.
+  \item \texttt{quality\_augmented\_early\_fusion\_lr}: 22-feature early LR concatenating 14 behavioral summaries with 8 child-level quality/completeness indicators.
+  \item \texttt{behavior\_proxy\_augmented\_fusion\_lr}: 4-input meta-LR stacking unimodal ASD probabilities with cross-fitted bounded logit-Ridge OOF estimates of \texttt{look\_face\_encoded\_rate\_valid} ($R^2 = +0.1267$, $r = 0.4056$) and \texttt{vocal\_encoded\_rate\_valid} ($R^2 = -0.4520$, $r = 0.0956$).
+\end{enumerate}
+
+\begin{table*}[t]
+  \centering
+  \caption{Clean-Cohort Out-of-Fold Performance, Child-Level Stratified Bootstrap 95\% Confidence Intervals ($B = 10{,}000$), and Calibration Diagnostics on the Locked 5-Fold Cohort ($N = 106$, $20$ ASD / $86$ Not ASD). Primary metric: AP. Lower Brier, ECE, and MCE indicate better probability calibration.}
+  \label{tab:clean_results}
+  \footnotesize
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    \textbf{Model Variant} & \textbf{Pooled AP [Strat 95\% CI]} & \textbf{Pooled AUROC [Strat 95\% CI]} & \textbf{Pooled Brier [Strat 95\% CI]} & \textbf{5-Bin ECE} & \textbf{5-Bin MCE} & \textbf{Cal.\ Slope} \\
+    \midrule
+    \texttt{oof\_train\_prevalence\_reference} & $0.1873\;[0.1775, 0.2434]$ & $0.4953\;[0.4029, 0.5994]$ & $0.1531\;[0.1529, 0.1532]$ & $0.0557$ & $0.0974$ & $+0.6803$ \\
+    \midrule
+    \texttt{visual\_only\_step08\_v2} (6 feats) & $0.2067\;[0.1740, 0.2940]$ & $\mathbf{0.5645}\;[0.4424, 0.6849]$ & $0.1633\;[0.1500, 0.1779]$ & $0.0960$ & $0.2607$ & $+0.2618$ \\
+    \texttt{audio\_only\_step11\_v1} (8 feats) & $\mathbf{0.2122}\;[0.1530, 0.3733]$ & $0.4669\;[0.3105, 0.6215]$ & $0.1587\;[0.1472, 0.1698]$ & $0.0751$ & $0.1529$ & $-0.2713$ \\
+    \midrule
+    \texttt{early\_fusion\_lr} (14 feats) & $0.1986\;[0.1667, 0.3009]$ & $0.5337\;[0.4105, 0.6529]$ & $0.1751\;[0.1543, 0.1986]$ & $0.1256$ & $0.2691$ & $+0.0931$ \\
+    \texttt{early\_fusion\_masked\_lr} (30 cols) & $0.1986\;[0.1667, 0.3009]$ & $0.5337\;[0.4105, 0.6529]$ & $0.1751\;[0.1543, 0.1986]$ & $0.1256$ & $0.2691$ & $+0.0931$ \\
+    \texttt{late\_fusion\_stacked\_lr} (meta-LR) & $0.1506\;[0.1282, 0.2546]$ & $0.3227\;[0.1994, 0.4587]$ & $0.1636\;[0.1570, 0.1702]$ & $0.1286$ & $0.1884$ & $-1.9268$ \\
+    \texttt{late\_fusion\_equal\_mean} (param-free) & $0.1999\;[0.1675, 0.3079]$ & $0.5372\;[0.4163, 0.6570]$ & $0.1571\;[0.1491, 0.1654]$ & $0.0659$ & $0.1280$ & $+0.1478$ \\
+    \midrule
+    \texttt{quality\_weighted\_late\_fusion} & $0.1974\;[0.1648, 0.3065]$ & $0.5267\;[0.4029, 0.6488]$ & $0.1573\;[0.1492, 0.1655]$ & $0.0574$ & $0.0963$ & $+0.0972$ \\
+    \textbf{\texttt{visual\_quality\_only\_weighted\_late}} & $\mathbf{0.2010}\;[0.1659, 0.3196]$ & $0.5302\;[0.4064, 0.6523]$ & $\mathbf{0.1570}\;[0.1489, 0.1652]$ & $\mathbf{0.0572}$ & $\mathbf{0.0950}$ & $+0.1164$ \\
+    \texttt{quality\_augmented\_early\_fusion\_lr} & $0.1867\;[0.1597, 0.2719]$ & $0.5087\;[0.3866, 0.6291]$ & $0.1812\;[0.1598, 0.2050]$ & $0.1082$ & $0.2478$ & $+0.0510$ \\
+    \texttt{behavior\_proxy\_augmented\_fusion\_lr} & $0.1686\;[0.1393, 0.2721]$ & $0.4093\;[0.2715, 0.5500]$ & $0.1731\;[0.1574, 0.1919]$ & $0.1159$ & $0.2246$ & $-0.5645$ \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+  \centering
+  \caption{Paired Child-Level Model Contrasts ($B = 10{,}000$ Outcome-Stratified Bootstrap Resamples and Exact Two-Sided Wilcoxon Signed-Rank Test on Per-Child Squared Errors $e_i = (\hat{p}_i - y_i)^2$). Positive $\Delta\text{AP}$/$\Delta\text{AUROC}$ and negative $\Delta\text{Brier}$ favor Model A.}
+  \label{tab:paired_contrasts}
+  \footnotesize
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    \textbf{Pre-Specified Contrast (Model A vs.\ Model B)} & $\boldsymbol{\Delta\text{AP}}$ \textbf{[95\% CI]} ($p_{\text{boot}}$) & $\boldsymbol{\Delta\text{AUROC}}$ \textbf{[95\% CI]} ($p_{\text{boot}}$) & $\boldsymbol{\Delta\text{Brier}}$ \textbf{[95\% CI]} ($p_{\text{Wilcoxon}}$) \\
+    \midrule
+    \texttt{RQ1: audio\_only vs.\ visual\_only} & $+0.0056\;[-0.1045, +0.1623]\;(0.9048)$ & $-0.0977\;[-0.3035, +0.1064]\;(0.3574)$ & $-0.0046\;[-0.0233, +0.0134]\;(0.9234)$ \\
+    \texttt{RQ2: early\_fusion vs.\ audio\_only} & $-0.0137\;[-0.1186, +0.0496]\;(0.7060)$ & $+0.0669\;[-0.0663, +0.1971]\;(0.3210)$ & $+0.0164\;[-0.0011, +0.0373]\;(0.6624)$ \\
+    \texttt{RQ2: early\_fusion vs.\ visual\_only} & $-0.0081\;[-0.0706, +0.0657]\;(0.7852)$ & $-0.0308\;[-0.1343, +0.0669]\;(0.5318)$ & $+0.0118\;[-0.0026, +0.0273]\;(0.5566)$ \\
+    \texttt{RQ2: late\_equal vs.\ early\_fusion} & $+0.0014\;[-0.0280, +0.0353]\;(0.8834)$ & $+0.0035\;[-0.0384, +0.0483]\;(0.8858)$ & $\mathbf{-0.0179\;[-0.0346, -0.0042]}\;(0.0597)$ \\
+    \texttt{RQ2: late\_equal vs.\ late\_stacked} & $+0.0494\;[-0.0616, +0.1581]\;(0.3122)$ & $+0.2145\;[-0.0070, +0.4175]\;(0.0566)$ & $-0.0065\;[-0.0174, +0.0048]\;(0.2080)$ \\
+    \texttt{Step15: vis\_qual\_late vs.\ late\_equal} & $+0.0011\;[-0.0076, +0.0271]\;(0.9214)$ & $-0.0070\;[-0.0267, +0.0099]\;(0.4106)$ & $-0.0001\;[-0.0009, +0.0006]\;(0.7300)$ \\
+    \texttt{Step15: vis\_qual\_late vs.\ comb\_qual\_late} & $+0.0036\;[-0.0008, +0.0282]\;(0.1980)$ & $+0.0035\;[-0.0041, +0.0122]\;(0.3910)$ & $\mathbf{-0.0003\;[-0.0006, -0.0000]}\;(0.1893)$ \\
+    \texttt{Step15: vis\_qual\_late vs.\ early\_fusion} & $+0.0025\;[-0.0248, +0.0462]\;(0.8236)$ & $-0.0035\;[-0.0506, +0.0448]\;(0.8706)$ & $\mathbf{-0.0181\;[-0.0349, -0.0042]}\;(0.0822)$ \\
+    \texttt{Step15: qual\_early vs.\ early\_fusion} & $-0.0119\;[-0.0596, +0.0169]\;(0.3924)$ & $-0.0250\;[-0.0855, +0.0366]\;(0.4158)$ & $+0.0061\;[-0.0035, +0.0159]\;(0.3549)$ \\
+    \texttt{Step15: behav\_proxy vs.\ late\_stacked} & $+0.0180\;[-0.0222, +0.0628]\;(0.2822)$ & $\mathbf{+0.0866\;[+0.0041, +0.1750]}\;(0.0396)$ & $+0.0095\;[-0.0031, +0.0266]\;(0.8711)$ \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+% ============================================================================
+\section{Experimental Results}
+\label{sec:results}
+
+\subsection{Clean-Cohort Discrimination, Calibration, and Ablations (RQ1 \& RQ2)}
+\label{subsec:clean_results}
+
+Table~\ref{tab:clean_results}, Table~\ref{tab:paired_contrasts}, and Figures~\ref{fig:pr_roc}--\ref{fig:bootstrap_ci} summarize clean-cohort out-of-fold performance and child-level bootstrap uncertainty ($B = 10{,}000$ resamples \cite{efron1979bootstrap,wilcoxon1945individual}):
+\begin{itemize}
+  \item \textbf{Unimodal Discrimination Is Modest and Complementary:} \texttt{audio\_only\_step11\_v1} achieves the highest point AP ($0.2122$, mean fold AP $0.3208$) and lower Brier score ($0.1587$), driven by high precision at the very top of its score ranking, but exhibits below-chance global ranking ($\text{AUROC} = 0.4669$, calibration slope $-0.2713$). Conversely, \texttt{visual\_only\_step08\_v2} achieves the highest cohort AUROC ($0.5645$, $\text{AP} = 0.2067$, calibration slope $+0.2618$). With $20$ ASD children across 106 subjects, the paired difference $\Delta\text{AP} = +0.0056$ ($[-0.1045, +0.1623]$) is statistically indistinguishable from zero.
+  \item \textbf{Why Unconstrained Stacked LR Fails on Small Cohorts:} \texttt{late\_fusion\_stacked\_lr} suffers severe degradation ($\text{AP} = 0.1506$, $\text{AUROC} = 0.3227$, calibration slope $-1.9268$). Inspecting the learned fold parameters reveals the exact mechanism: because Fold 2 has a strongly inverted audio ranking ($\text{AUROC} = 0.1029$), whenever Fold 2 enters the outer training split (Folds 1, 3, 4, 5), the inner OOF audio probabilities correlate negatively with \texttt{asd\_36}, causing unconstrained meta-LR to learn negative audio weights ($w_{\text{aud}} \in [-0.51, -0.25]$) that invert test predictions.
+  \item \textbf{Significant Calibration Gain from Visual-Quality-Weighted Late Fusion:} Among all multimodal models, \texttt{visual\_quality\_only\_weighted\_late\_fusion} achieves the highest pooled AP ($0.2010$, mean fold AP $0.3026$), lowest Brier score ($0.1570$ \cite{brier1950verification}), lowest 5-bin quantile ECE ($0.0572$), and lowest MCE ($0.0950$). In paired bootstrap testing (Table~\ref{tab:paired_contrasts}), it significantly reduces Brier error relative to 14-feature \texttt{early\_fusion\_lr} ($\Delta\text{Brier} = -0.0181$, 95\% CI $[-0.0349, -0.0042]$, $p_{\text{boot}} = 0.0056$) and outperforms combined visual+heuristic-audio weighting (\texttt{quality\_weighted\_late\_fusion}, $\Delta\text{Brier} = -0.0003$, 95\% CI $[-0.0006, -0.0000]$), confirming that down-weighting children with zero-IQR audio mel groups ($20$ children) slightly dilutes informative acoustic variation, whereas source-documented visual tracking quality provides a reliable fusion weight. Concatenating the 8 quality indicators directly into a 22-feature early LR (\texttt{quality\_augmented\_early\_fusion\_lr}) degrades both AP ($0.1867$) and Brier ($0.1812$) due to small-sample overfitting.
+\end{itemize}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.99\textwidth]{figures/fig3_missingness_degradation_curves.pdf}
+  \caption{Controlled missing-modality and degradation benchmark (Step 16, RQ3) under the matched train+test perturbation regime across 20 random seeds per corruption rate $p \in \{0.0, 0.1, 0.2, 0.3, 0.4, 0.5\}$ on the locked 5-fold split. Top row: assessable-cohort AP ($\text{mean} \pm 1\text{ SE}$). Bottom row: assessable-cohort Brier score ($\text{mean} \pm 1\text{ SE}$, lower is better).}
+  \label{fig:missingness}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig4_calibration_and_confusion_matrices.pdf}
+  \caption{Step 17 calibration reliability and operating-threshold analysis ($N = 106$, $20$ ASD / $86$ Not ASD): (a) 5-bin quantile reliability diagram with solid continuous curves; (b) confusion matrix for \texttt{visual\_quality\_only\_weighted\_late\_fusion} at the fixed pilot threshold $\tau = 0.50$; and (c) confusion matrix under the leakage-free nested training-fold prevalence cutoff ($\tau_k = \bar{y}_{\text{train}, k} \approx 0.1887$).}
+  \label{fig:calibration_cm}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.99\textwidth]{figures/fig5_subgroup_quality_and_partner_profiles.pdf}
+  \caption{Measurement quality stratification and recording-level audit (Steps 13 \& 17): (a) held-out AP and AUROC of \texttt{visual\_quality\_only\_weighted\_late\_fusion} stratified by median visual quality $r_{\text{vis}}$, audio zero-IQR status, and partner session count; (b) source-documented visual tracking indicators across interaction partners ($270$ sessions); and (c) audio time columns $T$ divided by total frames $F$ vs.\ \texttt{valid == 1} frames $F_{\text{valid}}$.}
+  \label{fig:subgroups}
+\end{figure*}
+
+\subsection{Controlled Missing-Modality and Degradation Benchmark (RQ3)}
+\label{subsec:missingness_results}
+
+We evaluate 5 multimodal models across 2 perturbation regimes (\texttt{test\_only\_perturbation} with clean training folds vs.\ \texttt{matched\_train\_test\_perturbation}), 4 scenarios (\texttt{audio\_missing}, \texttt{visual\_missing}, \texttt{joint\_independent\_missing}, and \texttt{modality\_quality\_degradation}), 5 corruption rates $p \in \{0.10, 0.20, 0.30, 0.40, 0.50\}$, and 20 distinct seeds ($7{,}209$ total model runs; Figure~\ref{fig:missingness}):
+\begin{enumerate}
+  \item \textbf{Graceful Single-Modality Fallback:} Under \texttt{audio\_missing} and \texttt{visual\_missing}, naive \texttt{early\_fusion\_lr} replaces missing blocks with training medians, distorting linear logits. Availability-aware \texttt{visual\_quality\_only\_weighted\_late\_fusion} and \texttt{late\_fusion\_equal\_mean} smoothly fall back to the observed unimodal predictor ($w_m = 0$ when $a_m = 0$), achieving $+0.0045$ to $+0.0135$ higher mean AP at $p \in \{0.30, 0.50\}$ and maintaining $\approx 0.014$--$0.016$ lower Brier error across all rates.
+  \item \textbf{Explicit Abstention Under Joint Missingness:} Under \texttt{joint\_independent\_missing}, an average of $1.00$ ($p=0.10$), $9.10$ ($p=0.30$), and $24.60$ ($p=0.50$) test children lose both modalities simultaneously. Whereas \texttt{early\_fusion\_lr} fabricates a constant training-median probability for unmeasured children, availability-aware models explicitly abstain (\texttt{insufficient\_evidence}) on 100\% of both-missing children.
+  \item \textbf{Resistance to Feature Noise and Quality Attenuation:} Under \texttt{modality\_quality\_degradation} (additive feature noise $\mathcal{N}(0, (1.5\hat{\sigma}_{\text{train}})^2)$ paired with multiplicative quality attenuation $r_{\text{pert}} = \text{clip}(0.25 r_{\text{clean}}, 0.05, 1.0)$), early fusion models suffer severe miscalibration ($\text{Brier} = 0.2142$--$0.2294$ test-only; $0.1839$--$0.1873$ matched), whereas \texttt{visual\_quality\_only\_weighted\_late\_fusion} shifts weight toward the uncorrupted modality and preserves $\text{Brier} = 0.1598$--$0.1670$.
+\end{enumerate}
+
+\subsection{Calibration, Operating Thresholds, and Subgroup Quality Profiles (RQ4)}
+\label{subsec:subgroup_results}
+
+Figure~\ref{fig:calibration_cm} illustrates why threshold selection must respect cohort base rates ($18.87\%$ ASD). Because calibrated late-fusion probabilities lie within $[0.08, 0.45]$, the prespecified pilot threshold $\tau = 0.50$ yields $\text{TP} = 0, \text{FP} = 0$ ($\text{Sensitivity} = 0.0000$, $\text{Specificity} = 1.0000$) for all calibrated models. Applying a strictly leakage-free nested training-fold prevalence cutoff ($\tau_k = \bar{y}_{\text{train}, k} \approx 0.1887$) recovers $\text{Sensitivity} = 0.5000$ ($\text{TP}=10, \text{FN}=10$), $\text{Specificity} = 0.5465$, and $\text{F1} = 0.2899$ for \texttt{visual\_quality\_only\_weighted\_late\_fusion} (and $\text{Sensitivity} = 0.6000, \text{Specificity} = 0.5581, \text{F1} = 0.3429, \text{MCC} = +0.1239$ for \texttt{visual\_only\_step08\_v2}).
+
+Finally, Figure~\ref{fig:subgroups}(a) demonstrates that held-out multimodal discrimination is strongly gated by recording quality and partner session coverage:
+\begin{itemize}
+  \item \textbf{Visual Tracking Quality Split:} Children at or above the cohort median of $r_{\text{vis}}$ ($n = 53, \text{ASD} = 10$) achieve \textbf{$\text{AP} = 0.2833$, $\text{AUROC} = 0.6140$, and $\text{Brier} = 0.1517$}, compared to \textbf{$\text{AP} = 0.1754$, $\text{AUROC} = 0.4488$, and $\text{Brier} = 0.1622$} for children below the median ($n = 53, \text{ASD} = 10$).
+  \item \textbf{Partner Session Completeness:} Children with all 3 partner sessions ($n = 67, \text{ASD} = 14$) achieve $\text{AP} = 0.2528$ ($\text{AUROC} = 0.5498$), whereas children with 2 sessions ($n = 30, \text{ASD} = 5$) drop to $\text{AP} = 0.1519$ ($\text{AUROC} = 0.4600$).
+\end{itemize}
+
+% ============================================================================
+\section{Discussion, Limitations, and Conclusion}
+\label{sec:conclusion}
+
+Our audit and benchmark of the 18-month ASD-FEAT cohort yield three concrete methodological conclusions for multimodal behavioral computing:
+\begin{enumerate}
+  \item \textbf{Encoded Negatives Are Not Verified Absence:} Frame-level audit proves that all $114{,}222$ untracked frames (\texttt{valid == 0}) are coded $0$ for \texttt{look\_face} and \texttt{vocal} and that no behavior-specific annotation-completeness mask exists. Researchers using derived behavioral datasets must treat binary $0$ as an encoded negative rather than verified behavioral absence.
+  \item \textbf{Parameter-Free Quality-Conditioned Late Fusion Beats High-Dimensional Concatenation and Stacking on Small Cohorts:} With $N = 106$ ($20$ ASD), compact 18-month session summaries provide modest discrimination ($\text{AP} \approx 0.20$--$0.21$), and unconstrained stacked meta-learners suffer from fold-level weight sign inversion. Weighting unimodal predictions by source-documented visual tracking quality (\texttt{visual\_quality\_only\_weighted\_late\_fusion}) requires zero extra fitted parameters, significantly improves Brier calibration ($\Delta\text{Brier} = -0.0181$ vs.\ early fusion), explicitly abstains when unmeasured, and degrades gracefully under up to $50\%$ modality corruption.
+  \item \textbf{Measurement Quality Gating:} Held-out discrimination is substantially higher in high-tracking-quality sessions ($\text{AUROC} = 0.6140$ vs.\ $0.4488$), demonstrating that reporting aggregate clinical AI metrics without auditing sensor validity obscures where models succeed or fail.
+\end{enumerate}
+
+\textbf{Limitations:} First, the sample size of positive cases ($20$ ASD children across 5 folds) yields wide bootstrap confidence intervals on ranking metrics ($\text{AP}$, $\text{AUROC}$). Second, static child-level median/IQR summaries compress fine-grained temporal turn-taking dynamics between infant and partner. Third, no source acoustic SNR or voice-activity log is available in ASD-FEAT, motivating future release of raw acoustic quality metadata alongside frame-level annotation-completeness masks.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

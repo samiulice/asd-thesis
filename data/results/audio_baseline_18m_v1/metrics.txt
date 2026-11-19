@@ -1,0 +1,35 @@
+ASD-FEAT 18m audio-only LR (Step 11, v1)
+Children: 106 | ASD: 20 | Not ASD: 86
+Reused saved Step 8 child folds: 5 | original seed: 42
+Features (8): audio_mel_group1_median, audio_mel_group2_median, audio_mel_group3_median, audio_mel_group4_median, audio_mel_group1_iqr, audio_mel_group2_iqr, audio_mel_group3_iqr, audio_mel_group4_iqr
+Pipeline: median imputer + StandardScaler + LogisticRegression(C=1.0, lbfgs)
+Threshold: 0.5, prespecified. No hyperparameter tuning, class weighting, or test-guided feature selection.
+
+Held-out fold results:
+Fold 1: 22 children, 4 ASD, AP=0.2792, AUROC=0.4722, fold prevalence AP ref=0.1818
+Fold 2: 21 children, 4 ASD, AP=0.1356, AUROC=0.1029, fold prevalence AP ref=0.1905
+Fold 3: 21 children, 4 ASD, AP=0.4101, AUROC=0.5000, fold prevalence AP ref=0.1905
+Fold 4: 21 children, 4 ASD, AP=0.2853, AUROC=0.6471, fold prevalence AP ref=0.1905
+Fold 5: 21 children, 4 ASD, AP=0.4250, AUROC=0.6765, fold prevalence AP ref=0.1905
+
+Primary metrics from POOLED out-of-fold probabilities:
+Average precision: 0.2122
+Cohort prevalence AP reference: 0.1887
+Mean per-fold AP (descriptive): 0.3070
+SD per-fold AP (descriptive): 0.1175
+AUROC: 0.4669
+Brier score: 0.1587
+OOF training-prevalence reference Brier: 0.1531
+OOF training-prevalence reference AP (descriptive): 0.1873
+Sensitivity at 0.5: 0.0000
+Specificity at 0.5: 1.0000
+F1 at 0.5: 0.0000
+MCC at 0.5: 0.0000
+Confusion counts: TN=86, FP=0, FN=20, TP=0
+
+Scientific interpretation limitations:
+Eight precomputed mel-based audio summaries are NOT direct observations of vocal behavior.
+Numeric finiteness is not proof of acoustic quality or annotation completeness.
+Labels were used for fitting/evaluation, never as predictors.
+Performance is exploratory; n_ASD=20, no confidence intervals or external validation.
+OOF probabilities from different fitted folds may have different calibration.

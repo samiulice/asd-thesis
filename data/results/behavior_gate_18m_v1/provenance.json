@@ -1,0 +1,50 @@
+{
+  "completed_utc": "2026-11-17T22:09:27.662994+00:00",
+  "elapsed_seconds": 44.95985089999158,
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "numpy": "2.2.6",
+  "pandas": "2.2.3",
+  "scikit_learn": "1.7.2",
+  "pyarrow": "26.0.1",
+  "gate_decision": {
+    "gate_id": "Step14_RQ4_H4_behavioral_absence_gate",
+    "three_state_absence_verified": false,
+    "gate_status": "UNVERIFIED_ENCODED_NEGATIVE_ONLY",
+    "decision": "RESTRICT_CLAIMS_TO_AVAILABILITY_QUALITY_AND_ENCODED_BEHAVIOR_PROXY",
+    "empirical_reasons": [
+      "All 114222 frames with valid==0 have look_face==0 and vocal==0 (0 and 0 positives when valid==0).",
+      "25445 look_face==1 frames and 28505 vocal==1 frames occur when OpenFace C_ success==0, showing C_ success is not an annotation-completeness mask.",
+      "3/270 recordings (0/106 children) have 0 look_face==1 frames and 18/270 recordings (2/106 children) have 0 vocal==1 frames without any independent annotation-coverage log."
+    ]
+  },
+  "inputs": {
+    "parquet_archive": {
+      "path": "F:\\ASD-thesis\\data\\raw\\parquet_files.tar.gz",
+      "sha256": "10409771c2f50c5655a6fe3bd1bc4f6c2bea581c404eb1a055bd4fcd61e4433e"
+    },
+    "visual_features": {
+      "path": "F:\\ASD-thesis\\data\\processed\\visual_baseline_18m.csv",
+      "sha256": "b3a99e046c260784529e2d9856e27b781518833c0d28f9e4bc781db768e6a39a"
+    },
+    "audio_features": {
+      "path": "F:\\ASD-thesis\\data\\processed\\audio_baseline_18m_v1\\child_features.csv",
+      "sha256": "c5232ece7280efb176a8c6254aae03c6b02d336666b3ec57444cffc4bd40bd40"
+    },
+    "fold_assignments": {
+      "path": "F:\\ASD-thesis\\data\\results\\visual_baseline_18m_v2\\fold_assignments.csv",
+      "sha256": "ca1567432ebdc55e1994dc9652a6729e26fa86b15c96bfa0af15b6779f89db13"
+    },
+    "recording_quality": {
+      "path": "F:\\ASD-thesis\\data\\processed\\quality_indicators_18m_v1\\recording_quality_indicators.csv",
+      "sha256": "28862987510afe9292be19201db58bd4803b598b7ef2b3a909ad04818d7d607a"
+    },
+    "protocol": {
+      "path": "F:\\ASD-thesis\\docs\\STEP14_BEHAVIOR_GATE_PROTOCOL.md",
+      "sha256": "983ee6eb1f9c36df4c4a019fa79e70bb7b5e4a967fb5cc262f49c8a1b636d9cf"
+    },
+    "script": {
+      "path": "F:\\ASD-thesis\\src\\14_evaluate_behavior_estimator_gate.py",
+      "sha256": "b350228a81a81703f66953065d7c4f334ebed0370bf3837934ac8ffbf5c44202"
+    }
+  }
+}

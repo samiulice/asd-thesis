@@ -1,0 +1,54 @@
+ASD-FEAT 18m quality- and availability-conditioned multimodal fusion (Step 15, v1)
+Children: 106 | ASD: 20 | Not ASD: 86
+Reused saved Step 8 child folds: 5 | original seed: 42 | Threshold: 0.5 (prespecified)
+Gate H4 status (from Step 14): UNVERIFIED_ENCODED_NEGATIVE_ONLY (three_state_absence_verified=False)
+Visual reliability weight r_vis: mean(visual_valid_frame_ratio, visual_c_success_rate_valid, visual_c_confidence_mean_valid) [source-documented]
+Audio reliability proxy r_aud_heur: audio_nonzero_iqr_group_fraction_heuristic_proxy [heuristic spread proxy]
+
+Complete pooled out-of-fold comparison (Steps 8, 11, 12, and 15):
+- oof_train_prevalence_reference: AP=0.1873 (mean fold AP=0.1887, SD=0.0039), AUROC=0.4953, Brier=0.1531, Sens@0.5=0.0000, Spec@0.5=1.0000, F1@0.5=0.0000, MCC@0.5=0.0000 (TN=86, FP=0, FN=20, TP=0)
+- visual_only_step08_v2: AP=0.2067 (mean fold AP=0.2548, SD=0.0400), AUROC=0.5645, Brier=0.1633, Sens@0.5=0.0000, Spec@0.5=0.9767, F1@0.5=0.0000, MCC@0.5=-0.0669 (TN=84, FP=2, FN=20, TP=0)
+- audio_only_step11_v1: AP=0.2122 (mean fold AP=0.3070, SD=0.1175), AUROC=0.4669, Brier=0.1587, Sens@0.5=0.0000, Spec@0.5=1.0000, F1@0.5=0.0000, MCC@0.5=0.0000 (TN=86, FP=0, FN=20, TP=0)
+- early_fusion_lr_step12_v1: AP=0.1986 (mean fold AP=0.3074, SD=0.1021), AUROC=0.5337, Brier=0.1751, Sens@0.5=0.0000, Spec@0.5=0.9535, F1@0.5=0.0000, MCC@0.5=-0.0955 (TN=82, FP=4, FN=20, TP=0)
+- early_fusion_masked_lr_step12_v1: AP=0.1986 (mean fold AP=0.3074, SD=0.1021), AUROC=0.5337, Brier=0.1751, Sens@0.5=0.0000, Spec@0.5=0.9535, F1@0.5=0.0000, MCC@0.5=-0.0955 (TN=82, FP=4, FN=20, TP=0)
+- late_fusion_stacked_lr_step12_v1: AP=0.1506 (mean fold AP=0.2361, SD=0.1029), AUROC=0.3227, Brier=0.1636, Sens@0.5=0.0000, Spec@0.5=1.0000, F1@0.5=0.0000, MCC@0.5=0.0000 (TN=86, FP=0, FN=20, TP=0)
+- late_fusion_equal_mean_step12_v1: AP=0.1999 (mean fold AP=0.2721, SD=0.0786), AUROC=0.5372, Brier=0.1571, Sens@0.5=0.0000, Spec@0.5=1.0000, F1@0.5=0.0000, MCC@0.5=0.0000 (TN=86, FP=0, FN=20, TP=0)
+- quality_weighted_late_fusion: AP=0.1974 (mean fold AP=0.3002, SD=0.1319), AUROC=0.5267, Brier=0.1573, Sens@0.5=0.0000, Spec@0.5=1.0000, F1@0.5=0.0000, MCC@0.5=0.0000 (TN=86, FP=0, FN=20, TP=0)
+- visual_quality_only_weighted_late_fusion: AP=0.2010 (mean fold AP=0.3026, SD=0.1287), AUROC=0.5302, Brier=0.1570, Sens@0.5=0.0000, Spec@0.5=1.0000, F1@0.5=0.0000, MCC@0.5=0.0000 (TN=86, FP=0, FN=20, TP=0)
+- quality_augmented_early_fusion_lr: AP=0.1867 (mean fold AP=0.2535, SD=0.0527), AUROC=0.5087, Brier=0.1812, Sens@0.5=0.0000, Spec@0.5=0.9535, F1@0.5=0.0000, MCC@0.5=-0.0955 (TN=82, FP=4, FN=20, TP=0)
+- behavior_proxy_augmented_fusion_lr: AP=0.1686 (mean fold AP=0.2979, SD=0.1834), AUROC=0.4093, Brier=0.1731, Sens@0.5=0.0000, Spec@0.5=0.9767, F1@0.5=0.0000, MCC@0.5=-0.0669 (TN=84, FP=2, FN=20, TP=0)
+
+Held-out per-fold results for Step 15 models:
+[quality_weighted_late_fusion]
+  Fold 1: 22 children, 4 ASD, AP=0.3235, AUROC=0.6111, Brier=0.1449, fold prevalence AP ref=0.1818
+  Fold 2: 21 children, 4 ASD, AP=0.1622, AUROC=0.2794, Brier=0.1784, fold prevalence AP ref=0.1905
+  Fold 3: 21 children, 4 ASD, AP=0.2131, AUROC=0.4412, Brier=0.1605, fold prevalence AP ref=0.1905
+  Fold 4: 21 children, 4 ASD, AP=0.2958, AUROC=0.6765, Brier=0.1547, fold prevalence AP ref=0.1905
+  Fold 5: 21 children, 4 ASD, AP=0.5062, AUROC=0.7059, Brier=0.1485, fold prevalence AP ref=0.1905
+[visual_quality_only_weighted_late_fusion]
+  Fold 1: 22 children, 4 ASD, AP=0.3235, AUROC=0.6111, Brier=0.1448, fold prevalence AP ref=0.1818
+  Fold 2: 21 children, 4 ASD, AP=0.1690, AUROC=0.3088, Brier=0.1782, fold prevalence AP ref=0.1905
+  Fold 3: 21 children, 4 ASD, AP=0.2131, AUROC=0.4412, Brier=0.1602, fold prevalence AP ref=0.1905
+  Fold 4: 21 children, 4 ASD, AP=0.3048, AUROC=0.6912, Brier=0.1540, fold prevalence AP ref=0.1905
+  Fold 5: 21 children, 4 ASD, AP=0.5026, AUROC=0.6912, Brier=0.1484, fold prevalence AP ref=0.1905
+[quality_augmented_early_fusion_lr]
+  Fold 1: 22 children, 4 ASD, AP=0.2902, AUROC=0.6528, Brier=0.1534, fold prevalence AP ref=0.1818
+  Fold 2: 21 children, 4 ASD, AP=0.1737, AUROC=0.3382, Brier=0.2511, fold prevalence AP ref=0.1905
+  Fold 3: 21 children, 4 ASD, AP=0.2250, AUROC=0.4265, Brier=0.1815, fold prevalence AP ref=0.1905
+  Fold 4: 21 children, 4 ASD, AP=0.2867, AUROC=0.6618, Brier=0.1599, fold prevalence AP ref=0.1905
+  Fold 5: 21 children, 4 ASD, AP=0.2918, AUROC=0.5294, Brier=0.1616, fold prevalence AP ref=0.1905
+[behavior_proxy_augmented_fusion_lr]
+  Fold 1: 22 children, 4 ASD, AP=0.2115, AUROC=0.4583, Brier=0.1883, fold prevalence AP ref=0.1818
+  Fold 2: 21 children, 4 ASD, AP=0.1462, AUROC=0.1912, Brier=0.2048, fold prevalence AP ref=0.1905
+  Fold 3: 21 children, 4 ASD, AP=0.6151, AUROC=0.6471, Brier=0.1480, fold prevalence AP ref=0.1905
+  Fold 4: 21 children, 4 ASD, AP=0.2708, AUROC=0.5588, Brier=0.1529, fold prevalence AP ref=0.1905
+  Fold 5: 21 children, 4 ASD, AP=0.2458, AUROC=0.3088, Brier=0.1709, fold prevalence AP ref=0.1905
+
+Scientific interpretation and limitations:
+1. Source-documented visual quality weighting (visual_quality_only_weighted_late_fusion) vs combined
+   visual+audio heuristic weighting (quality_weighted_late_fusion) isolates the effect of OpenFace
+   tracking/confidence indicators from the heuristic audio spread proxy.
+2. No three-state behavioral-absence claims are made; behavior_proxy_augmented_fusion_lr uses only
+   cross-fitted OOF encoded-behavior estimates from training children's annotations.
+3. Because all 106 children have both modalities available on the clean cohort, the primary test of
+   availability- and quality-conditioned graceful degradation follows in Step 16 (controlled missingness benchmark).

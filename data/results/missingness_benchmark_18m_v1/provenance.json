@@ -1,0 +1,103 @@
+{
+  "run_utc": "2026-11-18T03:48:46.141780+00:00",
+  "elapsed_seconds": 124.93371009999828,
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "interpreter": "F:\\ASD-thesis\\.venv\\Scripts\\python.exe",
+  "os": "Windows-10-10.0.26300-SP0",
+  "numpy": "2.2.6",
+  "pandas": "2.2.3",
+  "scikit_learn": "1.7.2",
+  "regimes": [
+    "test_only_perturbation",
+    "matched_train_test_perturbation"
+  ],
+  "scenarios": [
+    "audio_missing",
+    "visual_missing",
+    "joint_independent_missing",
+    "modality_quality_degradation"
+  ],
+  "rates": [
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5
+  ],
+  "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120
+  ],
+  "models_evaluated": [
+    "visual_only_lr",
+    "audio_only_lr",
+    "early_fusion_lr",
+    "early_fusion_masked_lr",
+    "late_fusion_stacked_lr",
+    "late_fusion_equal_mean",
+    "quality_weighted_late_fusion",
+    "visual_quality_only_weighted_late_fusion",
+    "quality_augmented_early_fusion_lr"
+  ],
+  "abstaining_multimodal_models": [
+    "early_fusion_masked_lr",
+    "late_fusion_equal_mean",
+    "quality_augmented_early_fusion_lr",
+    "quality_weighted_late_fusion",
+    "visual_quality_only_weighted_late_fusion"
+  ],
+  "clean_parity_verified": true,
+  "outcome_independent_masks": true,
+  "inputs": {
+    "visual_features": {
+      "path": "F:\\ASD-thesis\\data\\processed\\visual_baseline_18m.csv",
+      "sha256": "b3a99e046c260784529e2d9856e27b781518833c0d28f9e4bc781db768e6a39a"
+    },
+    "audio_features": {
+      "path": "F:\\ASD-thesis\\data\\processed\\audio_baseline_18m_v1\\child_features.csv",
+      "sha256": "c5232ece7280efb176a8c6254aae03c6b02d336666b3ec57444cffc4bd40bd40"
+    },
+    "quality_indicators": {
+      "path": "F:\\ASD-thesis\\data\\processed\\quality_indicators_18m_v1\\child_quality_indicators.csv",
+      "sha256": "e6c9a7a3c688d598b3be657cee44db8b0d1af3768dbd6b946bd65a4a8b9ce227"
+    },
+    "fold_assignments": {
+      "path": "F:\\ASD-thesis\\data\\results\\visual_baseline_18m_v2\\fold_assignments.csv",
+      "sha256": "ca1567432ebdc55e1994dc9652a6729e26fa86b15c96bfa0af15b6779f89db13"
+    },
+    "step12_oof": {
+      "path": "F:\\ASD-thesis\\data\\results\\multimodal_baselines_18m_v1\\oof_predictions.csv",
+      "sha256": "2318927da0038f83d6035c3721ff27cd6321ff643b9ed80c6b22d92f738434ba"
+    },
+    "step15_oof": {
+      "path": "F:\\ASD-thesis\\data\\results\\quality_conditioned_fusion_18m_v1\\oof_predictions.csv",
+      "sha256": "6915435116493334b4decd8639eb0c7360792bfebee91a3deacff2cd837a94c6"
+    },
+    "step16_protocol": {
+      "path": "F:\\ASD-thesis\\docs\\STEP16_ROBUSTNESS_BENCHMARK_PROTOCOL.md",
+      "sha256": "5d23d25a3edd52ec49f52128c3e5151a33c9a455652c3b7158a45f43a722748a"
+    },
+    "script": {
+      "path": "F:\\ASD-thesis\\src\\16_run_missingness_degradation_benchmark.py",
+      "sha256": "89e9e1bc04ffe5b788d4c25e5db18f1e9fa33606ff526fb6ca136ac4a623c4ad"
+    }
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "completed_utc": "2026-11-17T21:47:19.266354+00:00",
+  "elapsed_seconds": 44.76911719999043,
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "interpreter": "F:\\ASD-thesis\\.venv\\Scripts\\python.exe",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "pyarrow": "26.0.1",
+  "numpy": "2.2.6",
+  "pandas": "2.2.3",
+  "child_count": 106,
+  "session_count": 270,
+  "step7_gaze_parity_verified": true,
+  "audio_source_quality_flag_available": false,
+  "inputs": {
+    "subject_labels": {
+      "path": "F:\\ASD-thesis\\data\\raw\\asd_feat_metadata\\labels\\subject_labels.csv",
+      "bytes": 34323,
+      "sha256": "56bababf3b9758ce5fa34c23c7d9ed91ff192972f9111dd02cbc5d5b7c248075"
+    },
+    "session_labels": {
+      "path": "F:\\ASD-thesis\\data\\raw\\asd_feat_metadata\\labels\\session_labels.csv",
+      "bytes": 95927,
+      "sha256": "1f03640e329017d02c37b96df6a6ab59c4943ecce55a7a9d62491abeeedaa6ad"
+    },
+    "parquet_archive": {
+      "path": "F:\\ASD-thesis\\data\\raw\\parquet_files.tar.gz",
+      "bytes": 5605361664,
+      "sha256": "10409771c2f50c5655a6fe3bd1bc4f6c2bea581c404eb1a055bd4fcd61e4433e"
+    },
+    "visual_baseline_features": {
+      "path": "F:\\ASD-thesis\\data\\processed\\visual_baseline_18m.csv",
+      "bytes": 13426,
+      "sha256": "b3a99e046c260784529e2d9856e27b781518833c0d28f9e4bc781db768e6a39a"
+    },
+    "audio_recording_validation": {
+      "path": "F:\\ASD-thesis\\data\\audits\\audio_18m_step10_20261116\\recording_validation.csv",
+      "bytes": 74637,
+      "sha256": "71bcece67f8460ce3bc6fdb279e1648981a98155d2855d937b8e9e9c8d5cfd0d"
+    },
+    "audio_recording_features": {
+      "path": "F:\\ASD-thesis\\data\\processed\\audio_baseline_18m_v1\\recording_features.csv",
+      "bytes": 50826,
+      "sha256": "dba43783b63749e031f4576aed9f63b572129f17355c80b6c61b065c377860b7"
+    },
+    "audio_child_features": {
+      "path": "F:\\ASD-thesis\\data\\processed\\audio_baseline_18m_v1\\child_features.csv",
+      "bytes": 18429,
+      "sha256": "c5232ece7280efb176a8c6254aae03c6b02d336666b3ec57444cffc4bd40bd40"
+    },
+    "fold_assignments": {
+      "path": "F:\\ASD-thesis\\data\\results\\visual_baseline_18m_v2\\fold_assignments.csv",
+      "bytes": 1928,
+      "sha256": "ca1567432ebdc55e1994dc9652a6729e26fa86b15c96bfa0af15b6779f89db13"
+    },
+    "step13_protocol": {
+      "path": "F:\\ASD-thesis\\docs\\STEP13_QUALITY_AUDIT_PROTOCOL.md",
+      "bytes": 6319,
+      "sha256": "171a1f1c3eda820a382f2e77e61f3c65869c15b23dd0ec784c11fa17e259d1f6"
+    },
+    "script": {
+      "path": "F:\\ASD-thesis\\src\\13_audit_measurement_quality.py",
+      "bytes": 40355,
+      "sha256": "e9ab608aa839cbfdfe9816c845d17282b324ee93be16d298e7996cbccc9d3ffb"
+    }
+  },
+  "specification": {
+    "version": "quality_indicators_18m_v1",
+    "protocol_file": "F:\\ASD-thesis\\docs\\STEP13_QUALITY_AUDIT_PROTOCOL.md",
+    "audio_source_quality_flag_available": false,
+    "binary_availability_columns": [
+      "visual_available",
+      "audio_available",
+      "visual_available_recording_fraction",
+      "audio_available_recording_fraction"
+    ],
+    "visual_source_documented_quality_columns": [
+      "visual_valid_frame_ratio",
+      "visual_usable_gaze_ratio",
+      "visual_c_success_rate_all",
+      "visual_c_success_rate_valid",
+      "visual_c_confidence_mean_all",
+      "visual_c_confidence_mean_valid",
+      "visual_c_confidence_median_valid",
+      "visual_c_confidence_iqr_valid"
+    ],
+    "audio_heuristic_proxy_columns": [
+      "audio_nonzero_iqr_group_fraction_heuristic_proxy",
+      "audio_all_groups_positive_iqr_heuristic_proxy",
+      "audio_mean_group_iqr_heuristic_proxy"
+    ],
+    "audit_diagnostic_columns": [
+      "session_count",
+      "visual_total_frames_sum",
+      "visual_valid_frames_sum",
+      "visual_usable_gaze_frames_sum",
+      "audio_time_columns_sum",
+      "audio_finite_cell_ratio",
+      "audio_to_visual_columns_per_frame_mean"
+    ],
+    "non_feature_identifiers_and_targets": [
+      "sub_id",
+      "fold",
+      "asd_36"
+    ],
+    "label_independence": "No behavior columns (look_face, look_object, smile, vocal) or asd_36 outcome values were used to compute availability or quality indicators.",
+    "child_aggregation": "Equal-weight arithmetic mean of recording-level indicators across metadata-listed 18-month recordings per child, matching Step 7 and Step 10."
+  }
+}

@@ -1,0 +1,35 @@
+ASD-FEAT Step 9: bounded selected audio NPY payload audit
+Eligible cohort: 106 children; 270 sessions.
+Requested archive parts: 01, 10, 19
+
+F:\ASD-thesis\data\raw\audio_features\audio_features.part01.tar.gz: selected_numeric_payload_validated
+  Member: audio_features/sub-02f947f6_18_Examiner.npy
+  Shape=[112, 35901]; dtype=<f4; Fortran order=False
+  Exact payload bytes=16083648; cells=4020912
+  Finite=4020912; NaN=0; +Inf=0; -Inf=0
+  Finite negative=4010245; zero=0; finite range=[-51.05322265625, 28.946779251098633]
+  Member SHA256=c54a2491a0ec74552f61a16a8f1d60c518e440fed675112117068d39dc773a12
+F:\ASD-thesis\data\raw\audio_features\audio_features.part10.tar.gz: selected_numeric_payload_validated
+  Member: audio_features/sub-74b3be1d_18_Parent2.npy
+  Shape=[112, 35935]; dtype=<f4; Fortran order=False
+  Exact payload bytes=16098880; cells=4024720
+  Finite=4024720; NaN=0; +Inf=0; -Inf=0
+  Finite negative=4014069; zero=0; finite range=[-59.746734619140625, 20.253265380859375]
+  Member SHA256=62800753e8f5f5323224d2f17beb96697ae3446e0c2c4a424a40642506908dac
+F:\ASD-thesis\data\raw\audio_features\audio_features.part19.tar.gz: selected_numeric_payload_validated
+  Member: audio_features/sub-f868a14e_18_Examiner.npy
+  Shape=[112, 36001]; dtype=<f4; Fortran order=False
+  Exact payload bytes=16128448; cells=4032112
+  Finite=4032112; NaN=0; +Inf=0; -Inf=0
+  Finite negative=4029001; zero=0; finite range=[-60.56194305419922, 19.43805503845215]
+  Member SHA256=efc451c2bad548a744e9c00ccc67ad9d605b29de3ecbc740e0b10534f9158772
+
+Limitations:
+- Deterministic first eligible member per selected archive; not a random or representative cohort sample.
+- Full numeric finite-value checks apply only to the selected NPY payloads, not all 270 sessions.
+- Finiteness, zero/negative values and value ranges describe encoding; they do not validate audio quality or behavior.
+- No behavioral observability, annotation completeness, speaker identity or silence interpretation was established.
+- Member SHA256 hashes cover complete selected NPY files. Archive checksum verification is a separate audit.
+- Early-stopping sample scans cannot establish archive-wide completeness, uniqueness or duplicates.
+- No temporal alignment, physical units or actual recording duration were verified.
+- No files were extracted, no pickle/object payloads loaded, no features generated and no models trained.

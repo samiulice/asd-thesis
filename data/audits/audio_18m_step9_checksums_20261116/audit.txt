@@ -1,0 +1,9 @@
+ASD-FEAT Step 9 audio checksum verification
+Official record: https://zenodo.org/records/22261227
+Official checksum source: https://zenodo.org/records/22261227/files/SHA256SUMS?download=1
+Manifest MD5 matches Zenodo: 122665aa1c55120cf28e006a699bb207
+SHA256 matches: 19/19
+Compressed bytes read: 17899116097
+Non-matching statuses: []
+Compressed-byte integrity only; no decoding, quality, coverage, or behavioral conclusions.
+Source archives were opened read-only; nothing was extracted.

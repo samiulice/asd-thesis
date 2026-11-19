@@ -1,0 +1,42 @@
+{
+  "version": "quality_indicators_18m_v1",
+  "protocol_file": "F:\\ASD-thesis\\docs\\STEP13_QUALITY_AUDIT_PROTOCOL.md",
+  "audio_source_quality_flag_available": false,
+  "binary_availability_columns": [
+    "visual_available",
+    "audio_available",
+    "visual_available_recording_fraction",
+    "audio_available_recording_fraction"
+  ],
+  "visual_source_documented_quality_columns": [
+    "visual_valid_frame_ratio",
+    "visual_usable_gaze_ratio",
+    "visual_c_success_rate_all",
+    "visual_c_success_rate_valid",
+    "visual_c_confidence_mean_all",
+    "visual_c_confidence_mean_valid",
+    "visual_c_confidence_median_valid",
+    "visual_c_confidence_iqr_valid"
+  ],
+  "audio_heuristic_proxy_columns": [
+    "audio_nonzero_iqr_group_fraction_heuristic_proxy",
+    "audio_all_groups_positive_iqr_heuristic_proxy",
+    "audio_mean_group_iqr_heuristic_proxy"
+  ],
+  "audit_diagnostic_columns": [
+    "session_count",
+    "visual_total_frames_sum",
+    "visual_valid_frames_sum",
+    "visual_usable_gaze_frames_sum",
+    "audio_time_columns_sum",
+    "audio_finite_cell_ratio",
+    "audio_to_visual_columns_per_frame_mean"
+  ],
+  "non_feature_identifiers_and_targets": [
+    "sub_id",
+    "fold",
+    "asd_36"
+  ],
+  "label_independence": "No behavior columns (look_face, look_object, smile, vocal) or asd_36 outcome values were used to compute availability or quality indicators.",
+  "child_aggregation": "Equal-weight arithmetic mean of recording-level indicators across metadata-listed 18-month recordings per child, matching Step 7 and Step 10."
+}

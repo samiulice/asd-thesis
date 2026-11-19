@@ -1,0 +1,42 @@
+# ==============================================================================
+# ASD-Thesis Repository .gitignore
+# Tracks: src/, tests/, docs/, papers/, data/results/, data/processed/, data/audits/
+# Ignores ONLY the raw dataset subfolders/archives under data/raw/ and local envs
+# ==============================================================================
+
+# --- Raw Dataset Subfolders & Archives under data/raw/ (DO NOT COMMIT) ---
+# (Note: data/results/, data/processed/, and data/audits/ ARE tracked!)
+data/raw/asd_feat_metadata/
+data/raw/audio_features/
+data/raw/parquet_files.tar.gz
+data/raw/*.tar.gz
+data/raw/*.zip
+data/raw/*.parquet
+data/raw/*.npy
+
+# --- Cloned Upstream Reference Repo (contains its own .git and .venv) ---
+asd-feat/.venv/
+
+# --- Python Virtual Environments & Bytecode Cache ---
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# --- Temporary Staging Directories ---
+data/results/.step*_staging_*/
+data/processed/.step*_staging_*/
+data/audits/.step*_staging_*/
+
+# --- OS / Editor Files ---
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/

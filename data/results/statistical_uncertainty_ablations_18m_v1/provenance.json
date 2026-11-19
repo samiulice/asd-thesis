@@ -1,0 +1,46 @@
+{
+  "run_utc": "2026-11-18T04:07:53.871320+00:00",
+  "elapsed_seconds": 2.378094100000453,
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "interpreter": "F:\\ASD-thesis\\.venv\\Scripts\\python.exe",
+  "os": "Windows-10-10.0.26300-SP0",
+  "numpy": "2.2.6",
+  "pandas": "2.2.3",
+  "scikit_learn": "1.7.2",
+  "n_bootstraps": 10000,
+  "seed": 42,
+  "inputs": {
+    "quality_indicators": {
+      "path": "F:\\ASD-thesis\\data\\processed\\quality_indicators_18m_v1\\child_quality_indicators.csv",
+      "sha256": "e6c9a7a3c688d598b3be657cee44db8b0d1af3768dbd6b946bd65a4a8b9ce227"
+    },
+    "step12_oof": {
+      "path": "F:\\ASD-thesis\\data\\results\\multimodal_baselines_18m_v1\\oof_predictions.csv",
+      "sha256": "2318927da0038f83d6035c3721ff27cd6321ff643b9ed80c6b22d92f738434ba"
+    },
+    "step12_inner_oof": {
+      "path": "F:\\ASD-thesis\\data\\results\\multimodal_baselines_18m_v1\\late_fusion_inner_oof_predictions.csv",
+      "sha256": "aaff3063136b154f5387578c7fff7ceeea73a3e92a12edc3c88c54b877c64309"
+    },
+    "step14_oof": {
+      "path": "F:\\ASD-thesis\\data\\results\\behavior_gate_18m_v1\\oof_behavior_predictions.csv",
+      "sha256": "9bbe188f0d26dd2b720885691d35c1a10dbccba8a330599d31cb303af07000cb"
+    },
+    "step15_oof": {
+      "path": "F:\\ASD-thesis\\data\\results\\quality_conditioned_fusion_18m_v1\\oof_predictions.csv",
+      "sha256": "6915435116493334b4decd8639eb0c7360792bfebee91a3deacff2cd837a94c6"
+    },
+    "step16_seed_runs": {
+      "path": "F:\\ASD-thesis\\data\\results\\missingness_benchmark_18m_v1\\perturbation_seed_runs.csv",
+      "sha256": "406bbe068a92e0a9ae92bd7289204e2509b2e64df22ff26f26716c5bf148ba04"
+    },
+    "protocol": {
+      "path": "F:\\ASD-thesis\\docs\\STEP17_STATISTICAL_ABLATION_PROTOCOL.md",
+      "sha256": "caa56bfcd57bb03be4dc10c2f3ab6cd88d31bfceb3cd86c14130df5d90a073a6"
+    },
+    "script": {
+      "path": "F:\\ASD-thesis\\src\\17_statistical_uncertainty_and_ablations.py",
+      "sha256": "485cca7bcb79cb3f8781d288c02b61a69e4204942d81590c37b6866407f81c63"
+    }
+  }
+}

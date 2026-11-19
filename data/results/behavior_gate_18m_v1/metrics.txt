@@ -1,0 +1,26 @@
+ASD-FEAT 18m Step 14 conditional behavior-estimator gate and auxiliary OOF estimators
+Children: 106 (ASD=20, Not ASD=86) | Recordings: 270
+Elapsed seconds: 44.96
+
+1. Formal RQ4 / H4 feasibility gate determination:
+  three_state_absence_verified: False
+  gate_status: UNVERIFIED_ENCODED_NEGATIVE_ONLY
+  Total frames: 1556468 | valid==1: 1442246 | valid==0: 114222
+  look_face==1 frames: 210941 (when valid==0: 0; when C_ success==0: 25445)
+  vocal==1 frames: 145395 (when valid==0: 0; when C_ success==0: 28505)
+  Zero-positive recordings: look_face=3/270, vocal=18/270
+  Zero-positive children: look_face=0/106, vocal=2/106
+
+2. Out-of-fold auxiliary encoded-behavior estimator performance (trained on training folds only):
+  [look_face_encoded_rate_valid from 6 visual gaze features]
+    Actual mean=0.1436 | OOF predicted mean=0.1248
+    MAE=0.0631 | RMSE=0.0931 (train-mean ref RMSE=0.0996)
+    OOF R^2 vs train mean=0.1267 | Pearson r=0.4056 | Spearman rho=0.4388
+  [vocal_encoded_rate_valid from 8 audio mel-group features]
+    Actual mean=0.1126 | OOF predicted mean=0.0961
+    MAE=0.0696 | RMSE=0.1085 (train-mean ref RMSE=0.0900)
+    OOF R^2 vs train mean=-0.4520 | Pearson r=0.0956 | Spearman rho=0.1788
+
+3. Scientific limitations and Step 15 rules:
+  - Expert label 0 remains an encoded negative; three-state behavioral absence is NOT verified.
+  - Held-out children's expert annotations are never used as predictors; Step 15 uses only inner/outer OOF estimates.

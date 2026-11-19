@@ -1,0 +1,17 @@
+ASD-FEAT 18-month visual baseline feature audit
+Candidate children / output rows: 106
+  ASD: 20
+  Not ASD: 86
+Listed session rows: 270
+  Blank filenames: 0
+  Extra rows repeating a recording filename: 0
+Distinct recordings decoded: 270
+Recordings with usable gaze: 270
+Recordings without usable gaze: 0
+Total frames: 1556468
+Frames with valid == 1: 1442246
+Frames with valid == 1 and all three gaze values finite: 1442246
+Children with usable gaze: 106
+  ASD: 20
+  Not ASD: 86
+Children with all gaze features missing: 0

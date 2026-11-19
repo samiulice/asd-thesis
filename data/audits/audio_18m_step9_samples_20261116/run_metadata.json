@@ -1,0 +1,202 @@
+{
+  "completed_utc": "2026-11-16T02:34:23.849308+00:00",
+  "command": [
+    "C:\\Users\\samiu\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe",
+    "src/09_inspect_audio_samples.py",
+    "--parts",
+    "1",
+    "10",
+    "19",
+    "--output-dir",
+    "data/audits/audio_18m_step9_samples_20261116"
+  ],
+  "python_version": "3.15.2 (tags/v3.15.2:5e58eaa, Oct 25 2026, 17:27:03) [MSC v.1951 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "working_directory": "F:\\ASD-thesis",
+  "inputs": {
+    "features": {
+      "path": "F:\\ASD-thesis\\data\\processed\\visual_baseline_18m.csv",
+      "bytes": 13426,
+      "sha256": "b3a99e046c260784529e2d9856e27b781518833c0d28f9e4bc781db768e6a39a"
+    },
+    "folds": {
+      "path": "F:\\ASD-thesis\\data\\results\\visual_baseline_18m_v2\\fold_assignments.csv",
+      "bytes": 1928,
+      "sha256": "ca1567432ebdc55e1994dc9652a6729e26fa86b15c96bfa0af15b6779f89db13"
+    },
+    "subjects": {
+      "path": "F:\\ASD-thesis\\data\\raw\\asd_feat_metadata\\labels\\subject_labels.csv",
+      "bytes": 34323,
+      "sha256": "56bababf3b9758ce5fa34c23c7d9ed91ff192972f9111dd02cbc5d5b7c248075"
+    },
+    "sessions": {
+      "path": "F:\\ASD-thesis\\data\\raw\\asd_feat_metadata\\labels\\session_labels.csv",
+      "bytes": 95927,
+      "sha256": "1f03640e329017d02c37b96df6a6ab59c4943ecce55a7a9d62491abeeedaa6ad"
+    },
+    "cohort_validator": {
+      "path": "F:\\ASD-thesis\\src\\09_audit_audio_features.py",
+      "bytes": 24221,
+      "sha256": "df3c5f603a304561f3ff906706e7375c31d2d25eea42c81c1b930e6b98f9b1f0"
+    },
+    "sample_script": {
+      "path": "F:\\ASD-thesis\\src\\09_inspect_audio_samples.py",
+      "bytes": 13776,
+      "sha256": "3361f5bf2071084e94da14a9e1d9788a316eeadf8d9c61012befacb4a8cb353d"
+    }
+  },
+  "input_csv_columns": {
+    "features": [
+      "sub_id",
+      "asd_36",
+      "gaze0_median",
+      "gaze1_median",
+      "gaze2_median",
+      "gaze0_iqr",
+      "gaze1_iqr",
+      "gaze2_iqr"
+    ],
+    "folds": [
+      "sub_id",
+      "fold",
+      "asd_36"
+    ],
+    "subjects": [
+      "sub_id",
+      "visit",
+      "gender",
+      "asd_longitudinal",
+      "asd_36"
+    ],
+    "sessions": [
+      "filename",
+      "sub_id",
+      "visit",
+      "gender",
+      "asd_longitudinal"
+    ]
+  },
+  "child_count": 106,
+  "eligible_session_count": 270,
+  "parts": [
+    1,
+    10,
+    19
+  ],
+  "selection": "first nonempty regular member with exact eligible full session stem in each requested archive",
+  "numeric_buffer_bytes": 65536,
+  "header_limit_bytes": 8192,
+  "max_member_bytes": 67108864,
+  "archive_paths_and_sizes": [
+    {
+      "path": "F:\\ASD-thesis\\data\\raw\\audio_features\\audio_features.part01.tar.gz",
+      "bytes": 952913900
+    },
+    {
+      "path": "F:\\ASD-thesis\\data\\raw\\audio_features\\audio_features.part10.tar.gz",
+      "bytes": 883654834
+    },
+    {
+      "path": "F:\\ASD-thesis\\data\\raw\\audio_features\\audio_features.part19.tar.gz",
+      "bytes": 808365236
+    }
+  ],
+  "archive_hash_verification": "not_performed_by_this_sample_script",
+  "randomness": "none",
+  "samples": [
+    {
+      "archive_path": "F:\\ASD-thesis\\data\\raw\\audio_features\\audio_features.part01.tar.gz",
+      "status": "selected_numeric_payload_validated",
+      "error": "",
+      "member_name": "audio_features/sub-02f947f6_18_Examiner.npy",
+      "member_index": 4,
+      "sub_id": "sub-02f947f6",
+      "fold": 1,
+      "member_bytes": 16083776,
+      "member_sha256": "c54a2491a0ec74552f61a16a8f1d60c518e440fed675112117068d39dc773a12",
+      "npy_version": "1.0",
+      "shape_json": "[112, 35901]",
+      "dtype": "<f4",
+      "fortran_order": false,
+      "header_bytes": 128,
+      "payload_bytes": 16083648,
+      "expected_payload_bytes": 16083648,
+      "payload_size_exact": true,
+      "array_cells": 4020912,
+      "finite_count": 4020912,
+      "nan_count": 0,
+      "positive_inf_count": 0,
+      "negative_inf_count": 0,
+      "finite_negative_count": 4010245,
+      "zero_count": 0,
+      "finite_min": -51.05322265625,
+      "finite_max": 28.946779251098633
+    },
+    {
+      "archive_path": "F:\\ASD-thesis\\data\\raw\\audio_features\\audio_features.part10.tar.gz",
+      "status": "selected_numeric_payload_validated",
+      "error": "",
+      "member_name": "audio_features/sub-74b3be1d_18_Parent2.npy",
+      "member_index": 1,
+      "sub_id": "sub-74b3be1d",
+      "fold": 1,
+      "member_bytes": 16099008,
+      "member_sha256": "62800753e8f5f5323224d2f17beb96697ae3446e0c2c4a424a40642506908dac",
+      "npy_version": "1.0",
+      "shape_json": "[112, 35935]",
+      "dtype": "<f4",
+      "fortran_order": false,
+      "header_bytes": 128,
+      "payload_bytes": 16098880,
+      "expected_payload_bytes": 16098880,
+      "payload_size_exact": true,
+      "array_cells": 4024720,
+      "finite_count": 4024720,
+      "nan_count": 0,
+      "positive_inf_count": 0,
+      "negative_inf_count": 0,
+      "finite_negative_count": 4014069,
+      "zero_count": 0,
+      "finite_min": -59.746734619140625,
+      "finite_max": 20.253265380859375
+    },
+    {
+      "archive_path": "F:\\ASD-thesis\\data\\raw\\audio_features\\audio_features.part19.tar.gz",
+      "status": "selected_numeric_payload_validated",
+      "error": "",
+      "member_name": "audio_features/sub-f868a14e_18_Examiner.npy",
+      "member_index": 10,
+      "sub_id": "sub-f868a14e",
+      "fold": 2,
+      "member_bytes": 16128576,
+      "member_sha256": "efc451c2bad548a744e9c00ccc67ad9d605b29de3ecbc740e0b10534f9158772",
+      "npy_version": "1.0",
+      "shape_json": "[112, 36001]",
+      "dtype": "<f4",
+      "fortran_order": false,
+      "header_bytes": 128,
+      "payload_bytes": 16128448,
+      "expected_payload_bytes": 16128448,
+      "payload_size_exact": true,
+      "array_cells": 4032112,
+      "finite_count": 4032112,
+      "nan_count": 0,
+      "positive_inf_count": 0,
+      "negative_inf_count": 0,
+      "finite_negative_count": 4029001,
+      "zero_count": 0,
+      "finite_min": -60.56194305419922,
+      "finite_max": 19.43805503845215
+    }
+  ],
+  "limitations": [
+    "Deterministic first eligible member per selected archive; not a random or representative cohort sample.",
+    "Full numeric finite-value checks apply only to the selected NPY payloads, not all 270 sessions.",
+    "Finiteness, zero/negative values and value ranges describe encoding; they do not validate audio quality or behavior.",
+    "No behavioral observability, annotation completeness, speaker identity or silence interpretation was established.",
+    "Member SHA256 hashes cover complete selected NPY files. Archive checksum verification is a separate audit.",
+    "Early-stopping sample scans cannot establish archive-wide completeness, uniqueness or duplicates.",
+    "No temporal alignment, physical units or actual recording duration were verified.",
+    "No files were extracted, no pickle/object payloads loaded, no features generated and no models trained."
+  ]
+}

@@ -1,0 +1,24 @@
+ASD-FEAT 18-month visual feature coverage audit
+Matches use the full recording filename without its extension.
+
+Nonempty Parquet archive members: 1846
+18-month session rows in the candidate cohort: 270
+  Matched: 270
+  No archive match: 0
+  Blank filename: 0
+  Ambiguous archive match: 0
+
+Candidate children with at least one listed session
+  Total: 106
+  ASD: 20
+  Not ASD: 86
+
+Children with at least one uniquely matched Parquet file
+  Total: 106
+  ASD: 20
+  Not ASD: 86
+
+Children with no uniquely matched Parquet file
+  Total: 0
+  ASD: 0
+  Not ASD: 0

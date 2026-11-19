@@ -1,0 +1,107 @@
+ASD-FEAT 18m controlled missing-modality and degradation benchmark (Step 16, RQ3, v1)
+Children: 106 | ASD: 20 | Locked folds: 5
+Regimes: test_only_perturbation, matched_train_test_perturbation
+Scenarios: audio_missing, visual_missing, joint_independent_missing, modality_quality_degradation
+Corruption rates: 0.10, 0.20, 0.30, 0.40, 0.50 | Seeds per condition: 20
+Elapsed seconds: 124.93
+
+Selected summary at 30% and 50% corruption rates (mean +/- SD across seeds on assessable cohort):
+
+=== Regime: test_only_perturbation ===
+[audio_missing]
+  rate=0.30 | early_fusion_lr                         : AP=0.2004+/-0.0099, AUROC=0.5398+/-0.0174, Brier=0.1731+/-0.0028, dAP_vs_early=+0.0000, abstained=0.0
+  rate=0.30 | early_fusion_masked_lr                  : AP=0.2004+/-0.0099, AUROC=0.5398+/-0.0174, Brier=0.1731+/-0.0028, dAP_vs_early=+0.0000, abstained=0.0
+  rate=0.30 | late_fusion_equal_mean                  : AP=0.2054+/-0.0088, AUROC=0.5494+/-0.0150, Brier=0.1586+/-0.0019, dAP_vs_early=+0.0050, abstained=0.0
+  rate=0.30 | quality_weighted_late_fusion            : AP=0.2036+/-0.0094, AUROC=0.5426+/-0.0157, Brier=0.1586+/-0.0019, dAP_vs_early=+0.0032, abstained=0.0
+  rate=0.30 | visual_quality_only_weighted_late_fusion: AP=0.2051+/-0.0100, AUROC=0.5449+/-0.0164, Brier=0.1584+/-0.0020, dAP_vs_early=+0.0047, abstained=0.0
+  rate=0.50 | early_fusion_lr                         : AP=0.2036+/-0.0126, AUROC=0.5487+/-0.0217, Brier=0.1709+/-0.0032, dAP_vs_early=+0.0000, abstained=0.0
+  rate=0.50 | early_fusion_masked_lr                  : AP=0.2036+/-0.0126, AUROC=0.5487+/-0.0217, Brier=0.1709+/-0.0032, dAP_vs_early=+0.0000, abstained=0.0
+  rate=0.50 | late_fusion_equal_mean                  : AP=0.2084+/-0.0090, AUROC=0.5573+/-0.0203, Brier=0.1596+/-0.0016, dAP_vs_early=+0.0048, abstained=0.0
+  rate=0.50 | quality_weighted_late_fusion            : AP=0.2074+/-0.0098, AUROC=0.5540+/-0.0225, Brier=0.1597+/-0.0016, dAP_vs_early=+0.0038, abstained=0.0
+  rate=0.50 | visual_quality_only_weighted_late_fusion: AP=0.2081+/-0.0098, AUROC=0.5549+/-0.0228, Brier=0.1595+/-0.0017, dAP_vs_early=+0.0045, abstained=0.0
+[visual_missing]
+  rate=0.30 | early_fusion_lr                         : AP=0.1931+/-0.0112, AUROC=0.5002+/-0.0303, Brier=0.1732+/-0.0040, dAP_vs_early=+0.0000, abstained=0.0
+  rate=0.30 | early_fusion_masked_lr                  : AP=0.1931+/-0.0112, AUROC=0.5002+/-0.0303, Brier=0.1732+/-0.0040, dAP_vs_early=+0.0000, abstained=0.0
+  rate=0.30 | late_fusion_equal_mean                  : AP=0.1997+/-0.0146, AUROC=0.5094+/-0.0365, Brier=0.1584+/-0.0019, dAP_vs_early=+0.0065, abstained=0.0
+  rate=0.30 | quality_weighted_late_fusion            : AP=0.1979+/-0.0140, AUROC=0.5020+/-0.0340, Brier=0.1584+/-0.0018, dAP_vs_early=+0.0047, abstained=0.0
+  rate=0.30 | visual_quality_only_weighted_late_fusion: AP=0.1999+/-0.0135, AUROC=0.5037+/-0.0340, Brier=0.1582+/-0.0018, dAP_vs_early=+0.0068, abstained=0.0
+  rate=0.50 | early_fusion_lr                         : AP=0.2003+/-0.0132, AUROC=0.5020+/-0.0311, Brier=0.1690+/-0.0046, dAP_vs_early=+0.0000, abstained=0.0
+  rate=0.50 | early_fusion_masked_lr                  : AP=0.2003+/-0.0132, AUROC=0.5020+/-0.0311, Brier=0.1690+/-0.0046, dAP_vs_early=+0.0000, abstained=0.0
+  rate=0.50 | late_fusion_equal_mean                  : AP=0.2098+/-0.0186, AUROC=0.5019+/-0.0296, Brier=0.1582+/-0.0023, dAP_vs_early=+0.0095, abstained=0.0
+  rate=0.50 | quality_weighted_late_fusion            : AP=0.2085+/-0.0183, AUROC=0.4975+/-0.0285, Brier=0.1583+/-0.0021, dAP_vs_early=+0.0081, abstained=0.0
+  rate=0.50 | visual_quality_only_weighted_late_fusion: AP=0.2092+/-0.0181, AUROC=0.4984+/-0.0285, Brier=0.1582+/-0.0021, dAP_vs_early=+0.0088, abstained=0.0
+[joint_independent_missing]
+  rate=0.30 | early_fusion_lr                         : AP=0.2022+/-0.0236, AUROC=0.5330+/-0.0458, Brier=0.1661+/-0.0081, dAP_vs_early=+0.0000, abstained=0.0
+  rate=0.30 | early_fusion_masked_lr                  : AP=0.2022+/-0.0236, AUROC=0.5330+/-0.0458, Brier=0.1661+/-0.0081, dAP_vs_early=+0.0000, abstained=9.1
+  rate=0.30 | late_fusion_equal_mean                  : AP=0.2028+/-0.0216, AUROC=0.5374+/-0.0420, Brier=0.1557+/-0.0073, dAP_vs_early=+0.0006, abstained=9.1
+  rate=0.30 | quality_weighted_late_fusion            : AP=0.2020+/-0.0221, AUROC=0.5325+/-0.0439, Brier=0.1556+/-0.0073, dAP_vs_early=-0.0002, abstained=9.1
+  rate=0.30 | visual_quality_only_weighted_late_fusion: AP=0.2031+/-0.0226, AUROC=0.5338+/-0.0442, Brier=0.1555+/-0.0073, dAP_vs_early=+0.0010, abstained=9.1
+  rate=0.50 | early_fusion_lr                         : AP=0.2284+/-0.0435, AUROC=0.5436+/-0.0583, Brier=0.1687+/-0.0145, dAP_vs_early=+0.0000, abstained=0.0
+  rate=0.50 | early_fusion_masked_lr                  : AP=0.2284+/-0.0435, AUROC=0.5436+/-0.0583, Brier=0.1687+/-0.0145, dAP_vs_early=+0.0000, abstained=24.6
+  rate=0.50 | late_fusion_equal_mean                  : AP=0.2266+/-0.0400, AUROC=0.5425+/-0.0585, Brier=0.1627+/-0.0140, dAP_vs_early=-0.0018, abstained=24.6
+  rate=0.50 | quality_weighted_late_fusion            : AP=0.2254+/-0.0403, AUROC=0.5387+/-0.0584, Brier=0.1627+/-0.0139, dAP_vs_early=-0.0030, abstained=24.6
+  rate=0.50 | visual_quality_only_weighted_late_fusion: AP=0.2265+/-0.0412, AUROC=0.5395+/-0.0589, Brier=0.1626+/-0.0140, dAP_vs_early=-0.0019, abstained=24.6
+[modality_quality_degradation]
+  rate=0.30 | early_fusion_lr                         : AP=0.2127+/-0.0313, AUROC=0.5103+/-0.0382, Brier=0.2142+/-0.0176, dAP_vs_early=+0.0000, abstained=0.0
+  rate=0.30 | early_fusion_masked_lr                  : AP=0.2127+/-0.0313, AUROC=0.5103+/-0.0382, Brier=0.2142+/-0.0176, dAP_vs_early=+0.0000, abstained=0.0
+  rate=0.30 | late_fusion_equal_mean                  : AP=0.2115+/-0.0295, AUROC=0.5082+/-0.0438, Brier=0.1689+/-0.0074, dAP_vs_early=-0.0012, abstained=0.0
+  rate=0.30 | quality_weighted_late_fusion            : AP=0.2131+/-0.0407, AUROC=0.5118+/-0.0527, Brier=0.1627+/-0.0069, dAP_vs_early=+0.0004, abstained=0.0
+  rate=0.30 | visual_quality_only_weighted_late_fusion: AP=0.2152+/-0.0392, AUROC=0.5042+/-0.0444, Brier=0.1665+/-0.0083, dAP_vs_early=+0.0025, abstained=0.0
+  rate=0.50 | early_fusion_lr                         : AP=0.2354+/-0.0492, AUROC=0.5407+/-0.0592, Brier=0.2294+/-0.0262, dAP_vs_early=+0.0000, abstained=0.0
+  rate=0.50 | early_fusion_masked_lr                  : AP=0.2354+/-0.0492, AUROC=0.5407+/-0.0592, Brier=0.2294+/-0.0262, dAP_vs_early=+0.0000, abstained=0.0
+  rate=0.50 | late_fusion_equal_mean                  : AP=0.2365+/-0.0557, AUROC=0.5307+/-0.0601, Brier=0.1728+/-0.0117, dAP_vs_early=+0.0010, abstained=0.0
+  rate=0.50 | quality_weighted_late_fusion            : AP=0.2324+/-0.0504, AUROC=0.5297+/-0.0597, Brier=0.1670+/-0.0100, dAP_vs_early=-0.0030, abstained=0.0
+  rate=0.50 | visual_quality_only_weighted_late_fusion: AP=0.2252+/-0.0389, AUROC=0.5174+/-0.0699, Brier=0.1735+/-0.0119, dAP_vs_early=-0.0103, abstained=0.0
+
+=== Regime: matched_train_test_perturbation ===
+[audio_missing]
+  rate=0.30 | early_fusion_lr                         : AP=0.2079+/-0.0263, AUROC=0.5328+/-0.0381, Brier=0.1734+/-0.0058, dAP_vs_early=+0.0000, abstained=0.0
+  rate=0.30 | early_fusion_masked_lr                  : AP=0.2082+/-0.0210, AUROC=0.5284+/-0.0404, Brier=0.1743+/-0.0061, dAP_vs_early=+0.0003, abstained=0.0
+  rate=0.30 | late_fusion_equal_mean                  : AP=0.2062+/-0.0164, AUROC=0.5411+/-0.0260, Brier=0.1589+/-0.0026, dAP_vs_early=-0.0017, abstained=0.0
+  rate=0.30 | quality_weighted_late_fusion            : AP=0.2063+/-0.0178, AUROC=0.5367+/-0.0292, Brier=0.1590+/-0.0028, dAP_vs_early=-0.0016, abstained=0.0
+  rate=0.30 | visual_quality_only_weighted_late_fusion: AP=0.2073+/-0.0182, AUROC=0.5379+/-0.0294, Brier=0.1588+/-0.0028, dAP_vs_early=-0.0006, abstained=0.0
+  rate=0.50 | early_fusion_lr                         : AP=0.1990+/-0.0204, AUROC=0.5232+/-0.0442, Brier=0.1766+/-0.0052, dAP_vs_early=+0.0000, abstained=0.0
+  rate=0.50 | early_fusion_masked_lr                  : AP=0.2014+/-0.0271, AUROC=0.5182+/-0.0633, Brier=0.1782+/-0.0070, dAP_vs_early=+0.0024, abstained=0.0
+  rate=0.50 | late_fusion_equal_mean                  : AP=0.2026+/-0.0167, AUROC=0.5395+/-0.0429, Brier=0.1613+/-0.0030, dAP_vs_early=+0.0035, abstained=0.0
+  rate=0.50 | quality_weighted_late_fusion            : AP=0.2027+/-0.0183, AUROC=0.5357+/-0.0459, Brier=0.1615+/-0.0032, dAP_vs_early=+0.0037, abstained=0.0
+  rate=0.50 | visual_quality_only_weighted_late_fusion: AP=0.2033+/-0.0189, AUROC=0.5366+/-0.0470, Brier=0.1614+/-0.0033, dAP_vs_early=+0.0043, abstained=0.0
+[visual_missing]
+  rate=0.30 | early_fusion_lr                         : AP=0.1960+/-0.0153, AUROC=0.4974+/-0.0358, Brier=0.1738+/-0.0069, dAP_vs_early=+0.0000, abstained=0.0
+  rate=0.30 | early_fusion_masked_lr                  : AP=0.1907+/-0.0217, AUROC=0.4799+/-0.0478, Brier=0.1769+/-0.0082, dAP_vs_early=-0.0052, abstained=0.0
+  rate=0.30 | late_fusion_equal_mean                  : AP=0.1995+/-0.0188, AUROC=0.4849+/-0.0456, Brier=0.1591+/-0.0024, dAP_vs_early=+0.0035, abstained=0.0
+  rate=0.30 | quality_weighted_late_fusion            : AP=0.1993+/-0.0181, AUROC=0.4834+/-0.0423, Brier=0.1590+/-0.0022, dAP_vs_early=+0.0033, abstained=0.0
+  rate=0.30 | visual_quality_only_weighted_late_fusion: AP=0.2003+/-0.0178, AUROC=0.4845+/-0.0418, Brier=0.1588+/-0.0022, dAP_vs_early=+0.0043, abstained=0.0
+  rate=0.50 | early_fusion_lr                         : AP=0.2009+/-0.0240, AUROC=0.4882+/-0.0533, Brier=0.1729+/-0.0062, dAP_vs_early=+0.0000, abstained=0.0
+  rate=0.50 | early_fusion_masked_lr                  : AP=0.2024+/-0.0269, AUROC=0.4913+/-0.0648, Brier=0.1738+/-0.0070, dAP_vs_early=+0.0015, abstained=0.0
+  rate=0.50 | late_fusion_equal_mean                  : AP=0.2143+/-0.0253, AUROC=0.4851+/-0.0483, Brier=0.1589+/-0.0029, dAP_vs_early=+0.0134, abstained=0.0
+  rate=0.50 | quality_weighted_late_fusion            : AP=0.2139+/-0.0242, AUROC=0.4842+/-0.0448, Brier=0.1588+/-0.0028, dAP_vs_early=+0.0130, abstained=0.0
+  rate=0.50 | visual_quality_only_weighted_late_fusion: AP=0.2144+/-0.0239, AUROC=0.4852+/-0.0439, Brier=0.1587+/-0.0027, dAP_vs_early=+0.0135, abstained=0.0
+[joint_independent_missing]
+  rate=0.30 | early_fusion_lr                         : AP=0.2028+/-0.0269, AUROC=0.5211+/-0.0558, Brier=0.1720+/-0.0104, dAP_vs_early=+0.0000, abstained=0.0
+  rate=0.30 | early_fusion_masked_lr                  : AP=0.2047+/-0.0497, AUROC=0.5018+/-0.0860, Brier=0.1770+/-0.0126, dAP_vs_early=+0.0020, abstained=9.1
+  rate=0.30 | late_fusion_equal_mean                  : AP=0.2014+/-0.0335, AUROC=0.5077+/-0.0546, Brier=0.1586+/-0.0086, dAP_vs_early=-0.0014, abstained=9.1
+  rate=0.30 | quality_weighted_late_fusion            : AP=0.2048+/-0.0397, AUROC=0.5048+/-0.0555, Brier=0.1586+/-0.0088, dAP_vs_early=+0.0020, abstained=9.1
+  rate=0.30 | visual_quality_only_weighted_late_fusion: AP=0.2056+/-0.0400, AUROC=0.5060+/-0.0554, Brier=0.1585+/-0.0088, dAP_vs_early=+0.0028, abstained=9.1
+  rate=0.50 | early_fusion_lr                         : AP=0.2286+/-0.0690, AUROC=0.5102+/-0.0980, Brier=0.1828+/-0.0202, dAP_vs_early=+0.0000, abstained=0.0
+  rate=0.50 | early_fusion_masked_lr                  : AP=0.2269+/-0.0686, AUROC=0.4996+/-0.0910, Brier=0.1880+/-0.0217, dAP_vs_early=-0.0017, abstained=24.6
+  rate=0.50 | late_fusion_equal_mean                  : AP=0.2172+/-0.0536, AUROC=0.4897+/-0.0870, Brier=0.1709+/-0.0147, dAP_vs_early=-0.0114, abstained=24.6
+  rate=0.50 | quality_weighted_late_fusion            : AP=0.2166+/-0.0535, AUROC=0.4870+/-0.0874, Brier=0.1710+/-0.0147, dAP_vs_early=-0.0120, abstained=24.6
+  rate=0.50 | visual_quality_only_weighted_late_fusion: AP=0.2173+/-0.0542, AUROC=0.4878+/-0.0882, Brier=0.1709+/-0.0147, dAP_vs_early=-0.0113, abstained=24.6
+[modality_quality_degradation]
+  rate=0.30 | early_fusion_lr                         : AP=0.1970+/-0.0433, AUROC=0.4548+/-0.0779, Brier=0.1873+/-0.0175, dAP_vs_early=+0.0000, abstained=0.0
+  rate=0.30 | early_fusion_masked_lr                  : AP=0.1970+/-0.0433, AUROC=0.4548+/-0.0779, Brier=0.1873+/-0.0175, dAP_vs_early=+0.0000, abstained=0.0
+  rate=0.30 | late_fusion_equal_mean                  : AP=0.1942+/-0.0399, AUROC=0.4517+/-0.0697, Brier=0.1626+/-0.0064, dAP_vs_early=-0.0029, abstained=0.0
+  rate=0.30 | quality_weighted_late_fusion            : AP=0.1887+/-0.0415, AUROC=0.4388+/-0.0682, Brier=0.1611+/-0.0050, dAP_vs_early=-0.0083, abstained=0.0
+  rate=0.30 | visual_quality_only_weighted_late_fusion: AP=0.2001+/-0.0512, AUROC=0.4497+/-0.0734, Brier=0.1634+/-0.0074, dAP_vs_early=+0.0031, abstained=0.0
+  rate=0.50 | early_fusion_lr                         : AP=0.2070+/-0.0395, AUROC=0.4691+/-0.0670, Brier=0.1839+/-0.0112, dAP_vs_early=+0.0000, abstained=0.0
+  rate=0.50 | early_fusion_masked_lr                  : AP=0.2070+/-0.0395, AUROC=0.4691+/-0.0670, Brier=0.1839+/-0.0112, dAP_vs_early=+0.0000, abstained=0.0
+  rate=0.50 | late_fusion_equal_mean                  : AP=0.2044+/-0.0387, AUROC=0.4637+/-0.0702, Brier=0.1614+/-0.0059, dAP_vs_early=-0.0026, abstained=0.0
+  rate=0.50 | quality_weighted_late_fusion            : AP=0.2070+/-0.0416, AUROC=0.4647+/-0.0756, Brier=0.1598+/-0.0052, dAP_vs_early=-0.0000, abstained=0.0
+  rate=0.50 | visual_quality_only_weighted_late_fusion: AP=0.2096+/-0.0435, AUROC=0.4695+/-0.0650, Brier=0.1626+/-0.0072, dAP_vs_early=+0.0026, abstained=0.0
+
+Scientific interpretation and governance notes:
+1. Perturbation masks were generated strictly independent of asd_36 and behavior labels.
+2. In joint_independent_missing, children missing both visual and audio modalities are explicitly
+   flagged as abstained (insufficient evidence) by availability-aware models.
+3. Compare test_only_perturbation vs matched_train_test_perturbation to distinguish test-time
+   degradation resilience from train-time mask/quality adaptation.

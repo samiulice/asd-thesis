@@ -1,0 +1,58 @@
+ASD-FEAT metadata audit
+Visit and outcome frequencies are row counts.
+
+CSV files found:
+  aggregate\corrected_partnercontrast_source.csv
+  aggregate\hj_asdtrain_F_Aggregated.csv
+  aggregate\hj_asdtrain_FOSV_Aggregated.csv
+  aggregate\hj_asdtrain_FS_Aggregated.csv
+  aggregate\hj_asdtrain_FV_Aggregated.csv
+  aggregate\hj_asdtrain_G_Aggregated.csv
+  aggregate\hj_asdtrain_O_Aggregated.csv
+  aggregate\hj_asdtrain_S_Aggregated.csv
+  aggregate\hj_asdtrain_V_Aggregated.csv
+  aggregate\hj_test_F_Aggregated.csv
+  aggregate\hj_test_FOSV_Aggregated.csv
+  aggregate\hj_test_FS_Aggregated.csv
+  aggregate\hj_test_FV_Aggregated.csv
+  aggregate\hj_test_G_Aggregated.csv
+  aggregate\hj_test_O_Aggregated.csv
+  aggregate\hj_test_S_Aggregated.csv
+  aggregate\hj_test_V_Aggregated.csv
+  labels\session_labels.csv
+  labels\subject_labels.csv
+
+--- subject_labels.csv ---
+Columns: sub_id, visit, gender, asd_longitudinal, asd_36
+Rows: 909
+Unique nonblank child IDs: 318
+Rows with blank child ID: 0
+visit counts (by row):
+  '12': 253
+  '6': 180
+  '9': 140
+  '18': 117
+  '36': 115
+  '24': 104
+asd_36 counts (by row):
+  'Not ASD': 769
+  'ASD': 140
+asd_longitudinal counts (by row):
+  'Not ASD': 857
+  'ASD': 52
+
+--- session_labels.csv ---
+Columns: filename, sub_id, visit, gender, asd_longitudinal
+Rows: 1675
+Unique nonblank child IDs: 289
+Rows with blank child ID: 0
+visit counts (by row):
+  '12': 428
+  '6': 295
+  '36': 295
+  '18': 270
+  '24': 258
+  '9': 129
+asd_longitudinal counts (by row):
+  'Non-ASD': 1550
+  'ASD': 125

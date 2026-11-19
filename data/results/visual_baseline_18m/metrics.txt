@@ -1,0 +1,20 @@
+ASD-FEAT visual-only logistic regression baseline
+Children: 106 | ASD: 20 | Not ASD: 86
+Stratified folds: 5 | Seed: 42
+
+Fold 1: 22 held-out children, 4 ASD, AP=0.2917
+Fold 2: 21 held-out children, 4 ASD, AP=0.2246
+Fold 3: 21 held-out children, 4 ASD, AP=0.2031
+Fold 4: 21 held-out children, 4 ASD, AP=0.2923
+Fold 5: 21 held-out children, 4 ASD, AP=0.2623
+
+Metrics from pooled out-of-fold predictions
+Average precision: 0.2067
+Constant-score AP reference (cohort prevalence): 0.1887
+AUROC: 0.5645
+Brier score: 0.1633
+Sensitivity at 0.5: 0.0000
+Specificity at 0.5: 0.9767
+F1 at 0.5: 0.0000
+MCC at 0.5: -0.0669
+Confusion counts: TN=84, FP=2, FN=20, TP=0

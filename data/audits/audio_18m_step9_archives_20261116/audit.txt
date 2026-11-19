@@ -1,0 +1,27 @@
+ASD-FEAT Step 9: local 18-month audio inventory and coverage audit
+Mode: streaming_member_audit
+Release source: https://zenodo.org/records/22261227
+Release README: https://zenodo.org/records/22261227/files/README.md?download=1
+Documentation expectation: 19 audio parts; nominal mel shape (112, T).
+Actual serialization, dimensions, finite-value coverage and quality remain unverified by inventory.
+Children: 106; ASD: 20
+Listed distinct 18-month sessions: 270
+Expected release parts: 19
+Local archive files found: 19; expected parts missing locally: 0
+Failed archive scans: 0; all expected parts uniquely scanned: True
+Bounded member header previews: 100
+
+Session coverage statuses:
+  matched_member_unvalidated: 270
+
+Limitations:
+- Missing local archives are not evidence of missing source recordings or behavioral absence.
+- A matching member is unvalidated; serialization headers do not establish finite values or usable audio.
+- Matching uses the exact complete filename stem, including interaction partner; no fuzzy mapping.
+- Unique-member counts refer only to scanned local archives; absent or unscanned parts could contain further matches.
+- No behavior labels, energy thresholds or silence measures define availability or quality.
+- No independent audio quality assessment, behavioral observability or annotation completeness was established.
+- Archive checksums were not computed or compared with the release; tar iteration is not full payload validation.
+- No audio feature extraction, array/pickle deserialization, model training or raw-data writes were performed.
+
+Next step: resolve local archive availability and verify formats/coverage before feature extraction.

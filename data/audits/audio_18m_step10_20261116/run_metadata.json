@@ -1,0 +1,166 @@
+{
+  "completed_utc": "2026-11-16T02:52:04.916505+00:00",
+  "elapsed_seconds": 229.92678959999466,
+  "command": [
+    "C:\\Users\\samiu\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe",
+    "src/10_build_audio_baseline_features.py",
+    "--output-dir",
+    "data/processed/audio_baseline_18m_v1",
+    "--audit-dir",
+    "data/audits/audio_18m_step10_20261116"
+  ],
+  "python_version": "3.15.2 (tags/v3.15.2:5e58eaa, Oct 25 2026, 17:27:03) [MSC v.1951 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "working_directory": "F:\\ASD-thesis",
+  "status": "complete",
+  "inputs": {
+    "features": {
+      "path": "F:\\ASD-thesis\\data\\processed\\visual_baseline_18m.csv",
+      "bytes": 13426,
+      "sha256": "b3a99e046c260784529e2d9856e27b781518833c0d28f9e4bc781db768e6a39a"
+    },
+    "folds": {
+      "path": "F:\\ASD-thesis\\data\\results\\visual_baseline_18m_v2\\fold_assignments.csv",
+      "bytes": 1928,
+      "sha256": "ca1567432ebdc55e1994dc9652a6729e26fa86b15c96bfa0af15b6779f89db13"
+    },
+    "subjects": {
+      "path": "F:\\ASD-thesis\\data\\raw\\asd_feat_metadata\\labels\\subject_labels.csv",
+      "bytes": 34323,
+      "sha256": "56bababf3b9758ce5fa34c23c7d9ed91ff192972f9111dd02cbc5d5b7c248075"
+    },
+    "sessions": {
+      "path": "F:\\ASD-thesis\\data\\raw\\asd_feat_metadata\\labels\\session_labels.csv",
+      "bytes": 95927,
+      "sha256": "1f03640e329017d02c37b96df6a6ab59c4943ecce55a7a9d62491abeeedaa6ad"
+    },
+    "step9_coverage": {
+      "path": "F:\\ASD-thesis\\data\\audits\\audio_18m_step9_archives_20261116\\session_coverage.csv",
+      "bytes": 74708,
+      "sha256": "ebbd0c1627a433832995aa5ee47e6dfde85b3af1d5d4624bdc3da035d10f0649"
+    },
+    "official_manifest": {
+      "path": "F:\\ASD-thesis\\data\\audits\\audio_18m_step9_checksums_20261116\\official_SHA256SUMS",
+      "bytes": 2370,
+      "sha256": "0038bcb506b536aecc0d8a18b81c83c6eb2a2029227adf2fe21bba1e9b92d061"
+    },
+    "cohort_helper": {
+      "path": "F:\\ASD-thesis\\src\\09_audit_audio_features.py",
+      "bytes": 24221,
+      "sha256": "df3c5f603a304561f3ff906706e7375c31d2d25eea42c81c1b930e6b98f9b1f0"
+    },
+    "checksum_helper": {
+      "path": "F:\\ASD-thesis\\src\\09_verify_audio_checksums.py",
+      "bytes": 7080,
+      "sha256": "d54b02bb7212736ba2068d0fb34d580daacf38829c28ae8d128fcc8e665f4601"
+    },
+    "script": {
+      "path": "F:\\ASD-thesis\\src\\10_build_audio_baseline_features.py",
+      "bytes": 25364,
+      "sha256": "847913af0b9e2d44e8b26fa6d13ce09ed19346b0860346b176888e13fd20200e"
+    },
+    "feature_protocol": {
+      "path": "F:\\ASD-thesis\\docs\\STEP10_AUDIO_FEATURE_PROTOCOL.md",
+      "bytes": 4957,
+      "sha256": "7de9d694dc08fc63ba8929fadf6939a1e2365d408587e4841573fe09644b0bf8"
+    }
+  },
+  "input_csv_columns": {
+    "features": [
+      "sub_id",
+      "asd_36",
+      "gaze0_median",
+      "gaze1_median",
+      "gaze2_median",
+      "gaze0_iqr",
+      "gaze1_iqr",
+      "gaze2_iqr"
+    ],
+    "folds": [
+      "sub_id",
+      "fold",
+      "asd_36"
+    ],
+    "subjects": [
+      "sub_id",
+      "visit",
+      "gender",
+      "asd_longitudinal",
+      "asd_36"
+    ],
+    "sessions": [
+      "filename",
+      "sub_id",
+      "visit",
+      "gender",
+      "asd_longitudinal"
+    ]
+  },
+  "feature_specification": {
+    "version": "audio_baseline_18m_v1",
+    "predictors": [
+      "audio_mel_group1_median",
+      "audio_mel_group2_median",
+      "audio_mel_group3_median",
+      "audio_mel_group4_median",
+      "audio_mel_group1_iqr",
+      "audio_mel_group2_iqr",
+      "audio_mel_group3_iqr",
+      "audio_mel_group4_iqr"
+    ],
+    "groups_zero_based_inclusive": [
+      [
+        0,
+        27
+      ],
+      [
+        28,
+        55
+      ],
+      [
+        56,
+        83
+      ],
+      [
+        84,
+        111
+      ]
+    ],
+    "per_time_column": "Arithmetic mean of 28 stored numeric values; Python float64 accumulation.",
+    "per_recording": "Temporal median and IQR for each of four group means; all T columns retained.",
+    "quantile": "Linear interpolation at (n-1)*p, p=0.25,0.5,0.75; IQR=q75-q25.",
+    "per_child": "Equal-weight arithmetic mean of each recording summary; no duration weighting.",
+    "transformations": "No additional logarithm, normalization, scaling, imputation or learned selection.",
+    "not_predictors": [
+      "sub_id",
+      "asd_36",
+      "fold",
+      "session_count",
+      "length",
+      "validation statistics"
+    ],
+    "interpretation": "Fixed stored-scale mel-row-group summaries; not physical bands, quality or behavior labels.",
+    "validation_policy": "All predefined sessions unique, checksum-matched, finite and shape-valid; otherwise publish no features."
+  },
+  "child_count": 106,
+  "session_count": 270,
+  "validated_recordings": 270,
+  "archive_sha256_matches": 19,
+  "excluded_18m_members": 42,
+  "finite_values": 1076226816,
+  "max_member_bytes": 67108864,
+  "header_limit_bytes": 8192,
+  "numeric_buffer": "One decoded row plus one temporal group vector; in-place temporal sorting.",
+  "compressed_hash_drain_chunk_bytes": 8388608,
+  "randomness": "none",
+  "expected_manifest_md5": "122665aa1c55120cf28e006a699bb207",
+  "failures": [],
+  "limitations": [
+    "Finite stored-scale values do not establish acoustic quality, speaker identity, silence or behavioral absence.",
+    "Scale/units, recording alignment and behavior-specific observation/annotation completeness remain unverified.",
+    "Fixed mel-index groups are a compact pilot representation, not validated physical frequency bands.",
+    "Only the predefined metadata sessions are included; additional archive recordings are excluded.",
+    "No features are fitted using any children; model preprocessing and tuning belong inside training folds in Step 11.",
+    "No outcome model was trained and no predictive or clinical benefit is established."
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "gate_decision": {
+    "gate_id": "Step14_RQ4_H4_behavioral_absence_gate",
+    "three_state_absence_verified": false,
+    "gate_status": "UNVERIFIED_ENCODED_NEGATIVE_ONLY",
+    "decision": "RESTRICT_CLAIMS_TO_AVAILABILITY_QUALITY_AND_ENCODED_BEHAVIOR_PROXY",
+    "empirical_reasons": [
+      "All 114222 frames with valid==0 have look_face==0 and vocal==0 (0 and 0 positives when valid==0).",
+      "25445 look_face==1 frames and 28505 vocal==1 frames occur when OpenFace C_ success==0, showing C_ success is not an annotation-completeness mask.",
+      "3/270 recordings (0/106 children) have 0 look_face==1 frames and 18/270 recordings (2/106 children) have 0 vocal==1 frames without any independent annotation-coverage log."
+    ]
+  },
+  "pooled_auxiliary_estimators": {
+    "look_face_encoded_rate_valid": {
+      "n_children": 106,
+      "actual_mean": 0.14356169019259776,
+      "predicted_mean": 0.12477251750660653,
+      "mae": 0.06305205356231182,
+      "rmse": 0.09305757295037956,
+      "train_mean_reference_rmse": 0.09958130945679369,
+      "oof_r2_vs_train_mean": 0.12673153525191272,
+      "pearson_r": 0.4055559048502474,
+      "spearman_rho": 0.4387686726956697
+    },
+    "vocal_encoded_rate_valid": {
+      "n_children": 106,
+      "actual_mean": 0.11259376010333223,
+      "predicted_mean": 0.09606116904929798,
+      "mae": 0.06955527976181093,
+      "rmse": 0.10847788373030945,
+      "train_mean_reference_rmse": 0.09002473959431607,
+      "oof_r2_vs_train_mean": -0.45197340098865824,
+      "pearson_r": 0.09557547306253278,
+      "spearman_rho": 0.1788401613229881
+    }
+  },
+  "per_fold": [
+    {
+      "n_children": 22,
+      "actual_mean": 0.13754904455395192,
+      "predicted_mean": 0.12844623585370843,
+      "mae": 0.04673769273483495,
+      "rmse": 0.058234263287598086,
+      "train_mean_reference_rmse": 0.0852116714561456,
+      "oof_r2_vs_train_mean": 0.5329547034030635,
+      "pearson_r": 0.7544779805151551,
+      "spearman_rho": 0.7300959909655563,
+      "behavior_target": "look_face_encoded_rate_valid",
+      "fold": 1
+    },
+    {
+      "n_children": 22,
+      "actual_mean": 0.09058127922073463,
+      "predicted_mean": 0.13513807786048945,
+      "mae": 0.08017269178967722,
+      "rmse": 0.14037925541723242,
+      "train_mean_reference_rmse": 0.06031044579125923,
+      "oof_r2_vs_train_mean": -4.41777284216845,
+      "pearson_r": 0.09520384857936837,
+      "spearman_rho": 0.1902879728966686,
+      "behavior_target": "vocal_encoded_rate_valid",
+      "fold": 1
+    },
+    {
+      "n_children": 21,
+      "actual_mean": 0.14392238427621995,
+      "predicted_mean": 0.10017748222708753,
+      "mae": 0.07904125187942254,
+      "rmse": 0.13901596049555184,
+      "train_mean_reference_rmse": 0.1346507461126917,
+      "oof_r2_vs_train_mean": -0.06588855980500918,
+      "pearson_r": 0.2224323021715724,
+      "spearman_rho": 0.2831168831168831,
+      "behavior_target": "look_face_encoded_rate_valid",
+      "fold": 2
+    },
+    {
+      "n_children": 21,
+      "actual_mean": 0.14507576575266384,
+      "predicted_mean": 0.08206353788457461,
+      "mae": 0.08202368399604222,
+      "rmse": 0.13155507788675175,
+      "train_mean_reference_rmse": 0.12529852587683007,
+      "oof_r2_vs_train_mean": -0.10235965168850791,
+      "pearson_r": 0.22722475583596854,
+      "spearman_rho": 0.17922077922077922,
+      "behavior_target": "vocal_encoded_rate_valid",
+      "fold": 2
+    },
+    {
+      "n_children": 21,
+      "actual_mean": 0.1602544613360791,
+      "predicted_mean": 0.1254043086224496,
+      "mae": 0.06855053590407453,
+      "rmse": 0.09410569912141843,
+      "train_mean_reference_rmse": 0.11265601719112192,
+      "oof_r2_vs_train_mean": 0.3022126942371627,
+      "pearson_r": 0.730061100612588,
+      "spearman_rho": 0.5857142857142857,
+      "behavior_target": "look_face_encoded_rate_valid",
+      "fold": 3
+    },
+    {
+      "n_children": 21,
+      "actual_mean": 0.10392194699351628,
+      "predicted_mean": 0.09331180324147212,
+      "mae": 0.06498116244505635,
+      "rmse": 0.07942784701354043,
+      "train_mean_reference_rmse": 0.06282600888506024,
+      "oof_r2_vs_train_mean": -0.5983306897888492,
+      "pearson_r": -0.13482097663635575,
+      "spearman_rho": -0.1909090909090909,
+      "behavior_target": "vocal_encoded_rate_valid",
+      "fold": 3
+    },
+    {
+      "n_children": 21,
+      "actual_mean": 0.1392005779228292,
+      "predicted_mean": 0.13823929102463833,
+      "mae": 0.04906568175207812,
+      "rmse": 0.07075394354883856,
+      "train_mean_reference_rmse": 0.07572031652995209,
+      "oof_r2_vs_train_mean": 0.12687492655191246,
+      "pearson_r": 0.449291263172318,
+      "spearman_rho": 0.5,
+      "behavior_target": "look_face_encoded_rate_valid",
+      "fold": 4
+    },
+    {
+      "n_children": 21,
+      "actual_mean": 0.10307362713187176,
+      "predicted_mean": 0.0822485206807668,
+      "mae": 0.04410185481511323,
+      "rmse": 0.06032465443507562,
+      "train_mean_reference_rmse": 0.0718913571222167,
+      "oof_r2_vs_train_mean": 0.295896794565807,
+      "pearson_r": 0.6639944905679341,
+      "spearman_rho": 0.5597402597402598,
+      "behavior_target": "vocal_encoded_rate_valid",
+      "fold": 4
+    },
+    {
+      "n_children": 21,
+      "actual_mean": 0.13716829933289174,
+      "predicted_mean": 0.1314203308362391,
+      "mae": 0.07264197986626687,
+      "rmse": 0.08349113549567608,
+      "train_mean_reference_rmse": 0.07675830281667957,
+      "oof_r2_vs_train_mean": -0.18312330189490522,
+      "pearson_r": 0.10655097376342598,
+      "spearman_rho": 0.1909090909090909,
+      "behavior_target": "look_face_encoded_rate_valid",
+      "fold": 5
+    },
+    {
+      "n_children": 21,
+      "actual_mean": 0.12136439479323638,
+      "predicted_mean": 0.08568310039770166,
+      "mae": 0.07599141471421966,
+      "rmse": 0.10723009610257597,
+      "train_mean_reference_rmse": 0.11082618303975021,
+      "oof_r2_vs_train_mean": 0.06384310896051426,
+      "pearson_r": 0.3994855112513958,
+      "spearman_rho": 0.34545454545454546,
+      "behavior_target": "vocal_encoded_rate_valid",
+      "fold": 5
+    }
+  ]
+}

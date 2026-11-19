@@ -1,0 +1,15 @@
+{
+  "version": "behavior_gate_18m_v1",
+  "gate_decision": {
+    "gate_id": "Step14_RQ4_H4_behavioral_absence_gate",
+    "three_state_absence_verified": false,
+    "gate_status": "UNVERIFIED_ENCODED_NEGATIVE_ONLY",
+    "decision": "RESTRICT_CLAIMS_TO_AVAILABILITY_QUALITY_AND_ENCODED_BEHAVIOR_PROXY",
+    "empirical_reasons": [
+      "All 114222 frames with valid==0 have look_face==0 and vocal==0 (0 and 0 positives when valid==0).",
+      "25445 look_face==1 frames and 28505 vocal==1 frames occur when OpenFace C_ success==0, showing C_ success is not an annotation-completeness mask.",
+      "3/270 recordings (0/106 children) have 0 look_face==1 frames and 18/270 recordings (2/106 children) have 0 vocal==1 frames without any independent annotation-coverage log."
+    ]
+  },
+  "warning": "Actual encoded behavior rates are training-fold supervision / audit targets ONLY. Never use held-out children's actual behavior rates as inputs to outcome models."
+}

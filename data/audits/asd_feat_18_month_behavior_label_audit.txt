@@ -1,0 +1,42 @@
+ASD-FEAT 18-month behavior label audit
+Scope: recordings in the 18-to-36-month candidate cohort
+
+Candidate children: 106
+Listed session rows: 270
+Session rows with a blank filename: 0
+Distinct recording filenames to audit: 270
+Extra session rows repeating a recording filename: 0
+
+Recording audit results:
+  Audited: 270
+  No archive match: 0
+  Ambiguous archive match: 0
+  Missing required columns: 0
+  Parquet decode failed: 0
+  No frames: 0
+
+Total frames decoded from audited recordings: 1556468
+
+look_face label counts:
+  0: 1345527
+  1: 210941
+  NULL: 0
+look_face by tracking flags (observed combinations):
+  label=0, valid=0, C_ success=0: 29263
+  label=0, valid=0, C_ success=1: 84959
+  label=0, valid=1, C_ success=0: 232037
+  label=0, valid=1, C_ success=1: 999268
+  label=1, valid=1, C_ success=0: 25445
+  label=1, valid=1, C_ success=1: 185496
+
+vocal label counts:
+  0: 1411073
+  1: 145395
+  NULL: 0
+vocal by tracking flags (observed combinations):
+  label=0, valid=0, C_ success=0: 29263
+  label=0, valid=0, C_ success=1: 84959
+  label=0, valid=1, C_ success=0: 228977
+  label=0, valid=1, C_ success=1: 1067874
+  label=1, valid=1, C_ success=0: 28505
+  label=1, valid=1, C_ success=1: 116890

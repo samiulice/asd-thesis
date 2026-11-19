@@ -1,0 +1,107 @@
+sub_id,fold,asd_36,listed_sessions,validated_sessions,duplicate_sessions,features_published,acoustic_quality
+sub-02f947f6,1,ASD,3,3,0,True,not_assessed
+sub-069ef5b3,4,Not ASD,3,3,0,True,not_assessed
+sub-095df700,1,Not ASD,2,2,0,True,not_assessed
+sub-0bb37c36,1,Not ASD,3,3,0,True,not_assessed
+sub-0c41e0f1,5,Not ASD,2,2,0,True,not_assessed
+sub-0f573be9,3,Not ASD,3,3,0,True,not_assessed
+sub-13367dd5,4,Not ASD,3,3,0,True,not_assessed
+sub-2265ccd0,5,ASD,1,1,0,True,not_assessed
+sub-23822c31,4,ASD,2,2,0,True,not_assessed
+sub-2621b678,2,Not ASD,3,3,0,True,not_assessed
+sub-2689566c,1,ASD,2,2,0,True,not_assessed
+sub-27d82813,2,Not ASD,3,3,0,True,not_assessed
+sub-2a087381,2,Not ASD,1,1,0,True,not_assessed
+sub-2a705e5a,1,Not ASD,2,2,0,True,not_assessed
+sub-2bbb87e9,3,Not ASD,3,3,0,True,not_assessed
+sub-2d96fcaf,3,Not ASD,3,3,0,True,not_assessed
+sub-2dc81d6a,1,Not ASD,3,3,0,True,not_assessed
+sub-3030c8a6,5,Not ASD,3,3,0,True,not_assessed
+sub-3084ec8c,2,Not ASD,3,3,0,True,not_assessed
+sub-32300e57,4,Not ASD,3,3,0,True,not_assessed
+sub-3422e995,3,ASD,3,3,0,True,not_assessed
+sub-3558b715,4,Not ASD,3,3,0,True,not_assessed
+sub-36abe336,2,ASD,3,3,0,True,not_assessed
+sub-37bd1640,5,Not ASD,3,3,0,True,not_assessed
+sub-39525f9f,4,Not ASD,3,3,0,True,not_assessed
+sub-40417e1b,3,Not ASD,1,1,0,True,not_assessed
+sub-47293e1b,1,Not ASD,3,3,0,True,not_assessed
+sub-497408de,5,Not ASD,2,2,0,True,not_assessed
+sub-4c8cf668,3,ASD,3,3,0,True,not_assessed
+sub-4d134c3f,4,Not ASD,2,2,0,True,not_assessed
+sub-4d15adcd,1,ASD,3,3,0,True,not_assessed
+sub-5049bded,2,Not ASD,3,3,0,True,not_assessed
+sub-5a89fe7c,2,Not ASD,3,3,0,True,not_assessed
+sub-5a8de8bf,2,Not ASD,3,3,0,True,not_assessed
+sub-5c3d8f5c,3,Not ASD,3,3,0,True,not_assessed
+sub-5d22a2f4,5,Not ASD,2,2,0,True,not_assessed
+sub-5d52d5eb,5,ASD,2,2,0,True,not_assessed
+sub-5f760283,1,Not ASD,2,2,0,True,not_assessed
+sub-6252a9cf,5,Not ASD,3,3,0,True,not_assessed
+sub-632a06ac,5,ASD,3,3,0,True,not_assessed
+sub-63b2ef39,4,ASD,2,2,0,True,not_assessed
+sub-64f795ab,3,Not ASD,3,3,0,True,not_assessed
+sub-661ffd04,2,Not ASD,3,3,0,True,not_assessed
+sub-66f62e6c,1,Not ASD,1,1,0,True,not_assessed
+sub-6b1c9691,4,Not ASD,3,3,0,True,not_assessed
+sub-6bb9d75d,5,Not ASD,3,3,0,True,not_assessed
+sub-74b3be1d,1,ASD,3,3,0,True,not_assessed
+sub-7623a0a5,2,Not ASD,3,3,0,True,not_assessed
+sub-769359b7,3,Not ASD,3,3,0,True,not_assessed
+sub-76e2a914,1,Not ASD,2,2,0,True,not_assessed
+sub-77230c35,3,Not ASD,3,3,0,True,not_assessed
+sub-7a0b6c97,5,Not ASD,2,2,0,True,not_assessed
+sub-7b7f6a5b,3,ASD,3,3,0,True,not_assessed
+sub-7ccaf0e1,3,Not ASD,2,2,0,True,not_assessed
+sub-806cb408,3,Not ASD,2,2,0,True,not_assessed
+sub-82c2b37e,1,Not ASD,3,3,0,True,not_assessed
+sub-86ed2b9a,4,Not ASD,3,3,0,True,not_assessed
+sub-87b80f2b,2,Not ASD,1,1,0,True,not_assessed
+sub-890e9938,1,Not ASD,2,2,0,True,not_assessed
+sub-8c6a71cb,3,Not ASD,2,2,0,True,not_assessed
+sub-90342f15,4,Not ASD,2,2,0,True,not_assessed
+sub-91be6ebe,5,Not ASD,3,3,0,True,not_assessed
+sub-91e2eb0d,5,ASD,3,3,0,True,not_assessed
+sub-954a13a9,2,Not ASD,3,3,0,True,not_assessed
+sub-97f2a185,2,Not ASD,3,3,0,True,not_assessed
+sub-9b7e6063,5,Not ASD,2,2,0,True,not_assessed
+sub-9d2aba06,4,Not ASD,2,2,0,True,not_assessed
+sub-9db434a0,2,Not ASD,3,3,0,True,not_assessed
+sub-9e03d759,5,Not ASD,3,3,0,True,not_assessed
+sub-a02673db,3,Not ASD,3,3,0,True,not_assessed
+sub-a113fc67,1,Not ASD,2,2,0,True,not_assessed
+sub-a4bbb7fd,2,Not ASD,3,3,0,True,not_assessed
+sub-ad364daf,1,Not ASD,3,3,0,True,not_assessed
+sub-afdf3ad9,1,Not ASD,3,3,0,True,not_assessed
+sub-b43243ec,3,Not ASD,3,3,0,True,not_assessed
+sub-b882e01a,1,Not ASD,3,3,0,True,not_assessed
+sub-b9632c22,5,Not ASD,3,3,0,True,not_assessed
+sub-b98fff66,1,Not ASD,2,2,0,True,not_assessed
+sub-bb324cf1,2,ASD,3,3,0,True,not_assessed
+sub-bc92ac01,4,Not ASD,3,3,0,True,not_assessed
+sub-c043bf6c,1,Not ASD,3,3,0,True,not_assessed
+sub-c095a7f2,5,Not ASD,1,1,0,True,not_assessed
+sub-c4f1a607,4,Not ASD,3,3,0,True,not_assessed
+sub-c6b321b3,3,Not ASD,2,2,0,True,not_assessed
+sub-c942678f,4,ASD,3,3,0,True,not_assessed
+sub-ce605577,2,ASD,3,3,0,True,not_assessed
+sub-cef60191,3,ASD,3,3,0,True,not_assessed
+sub-cff00bac,4,ASD,1,1,0,True,not_assessed
+sub-d0ce9a21,5,Not ASD,3,3,0,True,not_assessed
+sub-d11f13eb,3,Not ASD,2,2,0,True,not_assessed
+sub-d3419ba2,5,Not ASD,2,2,0,True,not_assessed
+sub-d7351717,4,Not ASD,1,1,0,True,not_assessed
+sub-d7da47f2,1,Not ASD,2,2,0,True,not_assessed
+sub-db2a32b1,5,Not ASD,3,3,0,True,not_assessed
+sub-dbdee5f8,3,Not ASD,2,2,0,True,not_assessed
+sub-e4957072,4,Not ASD,3,3,0,True,not_assessed
+sub-ea241781,3,Not ASD,3,3,0,True,not_assessed
+sub-ed078b32,2,Not ASD,2,2,0,True,not_assessed
+sub-ed6c2e91,4,Not ASD,2,2,0,True,not_assessed
+sub-ee192fbe,5,Not ASD,3,3,0,True,not_assessed
+sub-ef4a89a4,2,Not ASD,2,2,0,True,not_assessed
+sub-f061c6d2,2,ASD,1,1,0,True,not_assessed
+sub-f868a14e,2,Not ASD,3,3,0,True,not_assessed
+sub-fbbdfe90,4,Not ASD,3,3,0,True,not_assessed
+sub-fbe28e6e,4,Not ASD,3,3,0,True,not_assessed
+sub-fe52bea9,1,Not ASD,3,3,0,True,not_assessed

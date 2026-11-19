@@ -1,0 +1,76 @@
+{
+  "children": 106,
+  "asd": 20,
+  "not_asd": 86,
+  "folds": 5,
+  "original_fold_seed": 42,
+  "fixed_threshold": 0.5,
+  "pooled_ap": 0.20666031691904016,
+  "cohort_prevalence_ap_reference": 0.18867924528301888,
+  "mean_fold_ap_descriptive_only": 0.25480000391765095,
+  "sd_fold_ap_descriptive_only": 0.0400034621414905,
+  "pooled_auroc": 0.5645348837209303,
+  "brier": 0.16330269749460707,
+  "in_sample_constant_prevalence_brier_descriptive": 0.1530793876824493,
+  "oof_train_prevalence_brier_reference": 0.15308659608867595,
+  "sensitivity": 0.0,
+  "specificity": 0.9767441860465116,
+  "f1": 0.0,
+  "mcc": -0.06687504702153398,
+  "tn": 84,
+  "fp": 2,
+  "fn": 20,
+  "tp": 0,
+  "fold_metrics": [
+    {
+      "fold": 1,
+      "children": 22,
+      "asd": 4,
+      "reference_ap": 0.18181818181818182,
+      "ap": 0.29166666666666663,
+      "auroc": 0.6805555555555556
+    },
+    {
+      "fold": 2,
+      "children": 21,
+      "asd": 4,
+      "reference_ap": 0.19047619047619047,
+      "ap": 0.22457542457542456,
+      "auroc": 0.5147058823529411
+    },
+    {
+      "fold": 3,
+      "children": 21,
+      "asd": 4,
+      "reference_ap": 0.19047619047619047,
+      "ap": 0.20314685314685316,
+      "auroc": 0.4264705882352941
+    },
+    {
+      "fold": 4,
+      "children": 21,
+      "asd": 4,
+      "reference_ap": 0.19047619047619047,
+      "ap": 0.2922619047619047,
+      "auroc": 0.6323529411764706
+    },
+    {
+      "fold": 5,
+      "children": 21,
+      "asd": 4,
+      "reference_ap": 0.19047619047619047,
+      "ap": 0.26234917043740574,
+      "auroc": 0.5588235294117647
+    }
+  ],
+  "features": [
+    "gaze0_median",
+    "gaze1_median",
+    "gaze2_median",
+    "gaze0_iqr",
+    "gaze1_iqr",
+    "gaze2_iqr"
+  ],
+  "sklearn_version": "1.9.1",
+  "pandas_version": "3.1.1"
+}

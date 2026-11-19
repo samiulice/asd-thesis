@@ -1,0 +1,46 @@
+{
+  "version": "audio_baseline_18m_v1",
+  "predictors": [
+    "audio_mel_group1_median",
+    "audio_mel_group2_median",
+    "audio_mel_group3_median",
+    "audio_mel_group4_median",
+    "audio_mel_group1_iqr",
+    "audio_mel_group2_iqr",
+    "audio_mel_group3_iqr",
+    "audio_mel_group4_iqr"
+  ],
+  "groups_zero_based_inclusive": [
+    [
+      0,
+      27
+    ],
+    [
+      28,
+      55
+    ],
+    [
+      56,
+      83
+    ],
+    [
+      84,
+      111
+    ]
+  ],
+  "per_time_column": "Arithmetic mean of 28 stored numeric values; Python float64 accumulation.",
+  "per_recording": "Temporal median and IQR for each of four group means; all T columns retained.",
+  "quantile": "Linear interpolation at (n-1)*p, p=0.25,0.5,0.75; IQR=q75-q25.",
+  "per_child": "Equal-weight arithmetic mean of each recording summary; no duration weighting.",
+  "transformations": "No additional logarithm, normalization, scaling, imputation or learned selection.",
+  "not_predictors": [
+    "sub_id",
+    "asd_36",
+    "fold",
+    "session_count",
+    "length",
+    "validation statistics"
+  ],
+  "interpretation": "Fixed stored-scale mel-row-group summaries; not physical bands, quality or behavior labels.",
+  "validation_policy": "All predefined sessions unique, checksum-matched, finite and shape-valid; otherwise publish no features."
+}

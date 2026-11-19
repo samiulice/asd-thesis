@@ -1,0 +1,89 @@
+{
+  "run_utc": "2026-11-17T22:15:07.714376+00:00",
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "interpreter": "F:\\ASD-thesis\\.venv\\Scripts\\python.exe",
+  "os": "Windows-10-10.0.26300-SP0",
+  "numpy": "2.2.6",
+  "pandas": "2.2.3",
+  "scikit_learn": "1.7.2",
+  "joblib": "1.6.0",
+  "gate_h4_three_state_absence_verified": false,
+  "allow_missing": false,
+  "models_evaluated": [
+    "quality_weighted_late_fusion",
+    "visual_quality_only_weighted_late_fusion",
+    "quality_augmented_early_fusion_lr",
+    "behavior_proxy_augmented_fusion_lr"
+  ],
+  "quality_augmented_early_fusion_columns": [
+    "gaze0_median",
+    "gaze1_median",
+    "gaze2_median",
+    "gaze0_iqr",
+    "gaze1_iqr",
+    "gaze2_iqr",
+    "audio_mel_group1_median",
+    "audio_mel_group2_median",
+    "audio_mel_group3_median",
+    "audio_mel_group4_median",
+    "audio_mel_group1_iqr",
+    "audio_mel_group2_iqr",
+    "audio_mel_group3_iqr",
+    "audio_mel_group4_iqr",
+    "visual_available",
+    "audio_available",
+    "visual_valid_frame_ratio",
+    "visual_c_success_rate_valid",
+    "visual_c_confidence_mean_valid",
+    "visual_c_confidence_iqr_valid",
+    "audio_nonzero_iqr_group_fraction_heuristic_proxy",
+    "audio_mean_group_iqr_heuristic_proxy"
+  ],
+  "inputs": {
+    "visual_child_features": {
+      "path": "F:\\ASD-thesis\\data\\processed\\visual_baseline_18m.csv",
+      "bytes": 13426,
+      "sha256": "b3a99e046c260784529e2d9856e27b781518833c0d28f9e4bc781db768e6a39a"
+    },
+    "audio_child_features": {
+      "path": "F:\\ASD-thesis\\data\\processed\\audio_baseline_18m_v1\\child_features.csv",
+      "bytes": 18429,
+      "sha256": "c5232ece7280efb176a8c6254aae03c6b02d336666b3ec57444cffc4bd40bd40"
+    },
+    "step13_child_quality_indicators": {
+      "path": "F:\\ASD-thesis\\data\\processed\\quality_indicators_18m_v1\\child_quality_indicators.csv",
+      "bytes": 27664,
+      "sha256": "e6c9a7a3c688d598b3be657cee44db8b0d1af3768dbd6b946bd65a4a8b9ce227"
+    },
+    "fold_assignments": {
+      "path": "F:\\ASD-thesis\\data\\results\\visual_baseline_18m_v2\\fold_assignments.csv",
+      "bytes": 1928,
+      "sha256": "ca1567432ebdc55e1994dc9652a6729e26fa86b15c96bfa0af15b6779f89db13"
+    },
+    "step12_multimodal_oof": {
+      "path": "F:\\ASD-thesis\\data\\results\\multimodal_baselines_18m_v1\\oof_predictions.csv",
+      "bytes": 17911,
+      "sha256": "2318927da0038f83d6035c3721ff27cd6321ff643b9ed80c6b22d92f738434ba"
+    },
+    "step14_behavior_oof": {
+      "path": "F:\\ASD-thesis\\data\\results\\behavior_gate_18m_v1\\oof_behavior_predictions.csv",
+      "bytes": 15004,
+      "sha256": "9bbe188f0d26dd2b720885691d35c1a10dbccba8a330599d31cb303af07000cb"
+    },
+    "step14_behavior_inner_oof": {
+      "path": "F:\\ASD-thesis\\data\\results\\behavior_gate_18m_v1\\inner_oof_behavior_predictions.csv",
+      "bytes": 25866,
+      "sha256": "4ccefd35a55988fe131059d7347e04fde9242772c44c8826baed993c89f51359"
+    },
+    "step15_protocol": {
+      "path": "F:\\ASD-thesis\\docs\\STEP15_QUALITY_CONDITIONED_FUSION_PROTOCOL.md",
+      "bytes": 5656,
+      "sha256": "6deb66ea686a216d119583df7aa3dfe4083bb40a956852262b6b1a62151d25c6"
+    },
+    "training_script": {
+      "path": "F:\\ASD-thesis\\src\\15_train_quality_conditioned_fusion.py",
+      "bytes": 34964,
+      "sha256": "8140d4f4ecf04e732ae8ea45cc703027166d6edc6ef468d85fbcd6cb0b2eddf2"
+    }
+  }
+}

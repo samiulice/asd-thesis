@@ -1,0 +1,35 @@
+ASD-FEAT 18-to-36-month metadata cohort audit
+Outcome source: asd_36 in subject_labels.csv
+
+18-month subject rows with a child ID: 117
+Unique children with an 18-month subject row: 117
+Children with multiple 18-month subject rows: 0
+18-month session rows with a child ID: 270
+Unique children with an 18-month session: 106
+Children with both an 18-month subject row and session: 106
+Children with an 18-month subject row only: 11
+Children with an 18-month session only: 0
+
+Children with an 18-month subject row
+  ASD: 21
+  Not ASD: 96
+  Missing outcome: 0
+  Conflicting outcomes: 0
+  Unrecognized outcome: 0
+  Total with a consistent, recognized outcome: 117
+
+Children with both an 18-month subject row and session
+  ASD: 20
+  Not ASD: 86
+  Missing outcome: 0
+  Conflicting outcomes: 0
+  Unrecognized outcome: 0
+  Total with a consistent, recognized outcome: 106
+
+Children with an 18-month session only
+  ASD: 0
+  Not ASD: 0
+  Missing outcome: 0
+  Conflicting outcomes: 0
+  Unrecognized outcome: 0
+  Total with a consistent, recognized outcome: 0

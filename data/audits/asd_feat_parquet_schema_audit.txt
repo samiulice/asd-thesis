@@ -1,0 +1,18 @@
+ASD-FEAT 18-month Parquet schema audit
+Scope: one sample file
+
+Rows: 5399
+Row groups: 1
+Columns: 304
+Rows decoded in first batch: 5
+
+Behavior, timing, and tracking fields:
+  frame -> int64
+  valid -> int64
+  look_face -> int64
+  look_object -> int64
+  look_other -> int64
+  vocal -> int64
+  C_ timestamp -> double
+  C_ confidence -> double
+  C_ success -> int64

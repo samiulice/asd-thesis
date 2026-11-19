@@ -1,0 +1,19 @@
+model,threshold_rule,threshold_description,sensitivity,specificity,f1,mcc,tn,fp,fn,tp
+visual_only_step08_v2,fixed_pilot_0.5,0.5000 (prespecified),0,0.97674418604651159,0,-0.066875047021533976,84,2,20,0
+visual_only_step08_v2,nested_train_prevalence_cutoff,train-fold prevalence (~0.1887),0.59999999999999998,0.55813953488372092,0.34285714285714286,0.12394404481800317,48,38,8,12
+visual_only_step08_v2,nested_train_prevalence_quantile,train-fold (1 - prevalence) score quantile,0.10000000000000001,0.76744186046511631,0.095238095238095233,-0.12788500950815634,66,20,18,2
+audio_only_step11_v1,fixed_pilot_0.5,0.5000 (prespecified),0,1,0,0,86,0,20,0
+audio_only_step11_v1,nested_train_prevalence_cutoff,train-fold prevalence (~0.1887),0.45000000000000001,0.62790697674418605,0.29508196721311475,0.062588128886944927,54,32,11,9
+audio_only_step11_v1,nested_train_prevalence_quantile,train-fold (1 - prevalence) score quantile,0.14999999999999999,0.80232558139534882,0.14999999999999999,-0.047674418604651166,69,17,17,3
+early_fusion_lr_step12_v1,fixed_pilot_0.5,0.5000 (prespecified),0,0.95348837209302328,0,-0.095498309098034168,82,4,20,0
+early_fusion_lr_step12_v1,nested_train_prevalence_cutoff,train-fold prevalence (~0.1887),0.40000000000000002,0.56976744186046513,0.24615384615384617,-0.023931391181498403,49,37,12,8
+early_fusion_lr_step12_v1,nested_train_prevalence_quantile,train-fold (1 - prevalence) score quantile,0.14999999999999999,0.80232558139534882,0.14999999999999999,-0.047674418604651166,69,17,17,3
+late_fusion_equal_mean_step12_v1,fixed_pilot_0.5,0.5000 (prespecified),0,1,0,0,86,0,20,0
+late_fusion_equal_mean_step12_v1,nested_train_prevalence_cutoff,train-fold prevalence (~0.1887),0.45000000000000001,0.54651162790697672,0.26470588235294118,-0.0027419050501301884,47,39,11,9
+late_fusion_equal_mean_step12_v1,nested_train_prevalence_quantile,train-fold (1 - prevalence) score quantile,0.14999999999999999,0.80232558139534882,0.14999999999999999,-0.047674418604651166,69,17,17,3
+quality_weighted_late_fusion,fixed_pilot_0.5,0.5000 (prespecified),0,1,0,0,86,0,20,0
+quality_weighted_late_fusion,nested_train_prevalence_cutoff,train-fold prevalence (~0.1887),0.5,0.53488372093023251,0.2857142857142857,0.027340598121618348,46,40,10,10
+quality_weighted_late_fusion,nested_train_prevalence_quantile,train-fold (1 - prevalence) score quantile,0.14999999999999999,0.80232558139534882,0.14999999999999999,-0.047674418604651166,69,17,17,3
+visual_quality_only_weighted_late_fusion,fixed_pilot_0.5,0.5000 (prespecified),0,1,0,0,86,0,20,0
+visual_quality_only_weighted_late_fusion,nested_train_prevalence_cutoff,train-fold prevalence (~0.1887),0.5,0.54651162790697672,0.28985507246376813,0.03649978411011856,47,39,10,10
+visual_quality_only_weighted_late_fusion,nested_train_prevalence_quantile,train-fold (1 - prevalence) score quantile,0.14999999999999999,0.80232558139534882,0.14999999999999999,-0.047674418604651166,69,17,17,3

@@ -1,0 +1,134 @@
+{
+  "audit_version": 1,
+  "completed_utc": "2026-11-16T02:33:46.030881+00:00",
+  "command": [
+    "C:\\Users\\samiu\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe",
+    "src/09_audit_audio_features.py",
+    "--audio-dir",
+    "data/raw/audio_features",
+    "--output-dir",
+    "data/audits/audio_18m_step9_archives_20261116",
+    "--preview-limit",
+    "100"
+  ],
+  "python_version": "3.15.2 (tags/v3.15.2:5e58eaa, Oct 25 2026, 17:27:03) [MSC v.1951 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "working_directory": "F:\\ASD-thesis",
+  "mode": "streaming_member_audit",
+  "audio_search_directory": "F:\\ASD-thesis\\data\\raw\\audio_features",
+  "output_directory": "F:\\ASD-thesis\\data\\audits\\audio_18m_step9_archives_20261116",
+  "inputs": {
+    "features": {
+      "path": "F:\\ASD-thesis\\data\\processed\\visual_baseline_18m.csv",
+      "bytes": 13426,
+      "sha256": "b3a99e046c260784529e2d9856e27b781518833c0d28f9e4bc781db768e6a39a"
+    },
+    "folds": {
+      "path": "F:\\ASD-thesis\\data\\results\\visual_baseline_18m_v2\\fold_assignments.csv",
+      "bytes": 1928,
+      "sha256": "ca1567432ebdc55e1994dc9652a6729e26fa86b15c96bfa0af15b6779f89db13"
+    },
+    "subjects": {
+      "path": "F:\\ASD-thesis\\data\\raw\\asd_feat_metadata\\labels\\subject_labels.csv",
+      "bytes": 34323,
+      "sha256": "56bababf3b9758ce5fa34c23c7d9ed91ff192972f9111dd02cbc5d5b7c248075"
+    },
+    "sessions": {
+      "path": "F:\\ASD-thesis\\data\\raw\\asd_feat_metadata\\labels\\session_labels.csv",
+      "bytes": 95927,
+      "sha256": "1f03640e329017d02c37b96df6a6ab59c4943ecce55a7a9d62491abeeedaa6ad"
+    },
+    "script": {
+      "path": "F:\\ASD-thesis\\src\\09_audit_audio_features.py",
+      "bytes": 24221,
+      "sha256": "df3c5f603a304561f3ff906706e7375c31d2d25eea42c81c1b930e6b98f9b1f0"
+    }
+  },
+  "input_csv_columns": {
+    "features": [
+      "sub_id",
+      "asd_36",
+      "gaze0_median",
+      "gaze1_median",
+      "gaze2_median",
+      "gaze0_iqr",
+      "gaze1_iqr",
+      "gaze2_iqr"
+    ],
+    "folds": [
+      "sub_id",
+      "fold",
+      "asd_36"
+    ],
+    "subjects": [
+      "sub_id",
+      "visit",
+      "gender",
+      "asd_longitudinal",
+      "asd_36"
+    ],
+    "sessions": [
+      "filename",
+      "sub_id",
+      "visit",
+      "gender",
+      "asd_longitudinal"
+    ]
+  },
+  "expected_archive_names": [
+    "audio_features.part01.tar.gz",
+    "audio_features.part02.tar.gz",
+    "audio_features.part03.tar.gz",
+    "audio_features.part04.tar.gz",
+    "audio_features.part05.tar.gz",
+    "audio_features.part06.tar.gz",
+    "audio_features.part07.tar.gz",
+    "audio_features.part08.tar.gz",
+    "audio_features.part09.tar.gz",
+    "audio_features.part10.tar.gz",
+    "audio_features.part11.tar.gz",
+    "audio_features.part12.tar.gz",
+    "audio_features.part13.tar.gz",
+    "audio_features.part14.tar.gz",
+    "audio_features.part15.tar.gz",
+    "audio_features.part16.tar.gz",
+    "audio_features.part17.tar.gz",
+    "audio_features.part18.tar.gz",
+    "audio_features.part19.tar.gz"
+  ],
+  "expected_archive_source": "https://zenodo.org/records/22261227",
+  "release_readme_source": "https://zenodo.org/records/22261227/files/README.md?download=1",
+  "documented_representation_expectation": "Mel-spectrogram, nominal (112, T); not locally validated.",
+  "expected_archive_provenance": "Names from project handoff; no live release query in this script.",
+  "archive_checksum_verification": "not_performed",
+  "randomness": "none",
+  "child_count": 106,
+  "session_count": 270,
+  "fold_counts": {
+    "1": 22,
+    "2": 21,
+    "3": 21,
+    "4": 21,
+    "5": 21
+  },
+  "all_expected_parts_uniquely_scanned": true,
+  "failed_archive_scans": 0,
+  "session_status_counts": {
+    "matched_member_unvalidated": 270
+  },
+  "preview_byte_limit_per_member": 8192,
+  "preview_member_limit": 100,
+  "header_previews_performed": 100,
+  "output_disk_free_bytes": 451967647744,
+  "limitations": [
+    "Missing local archives are not evidence of missing source recordings or behavioral absence.",
+    "A matching member is unvalidated; serialization headers do not establish finite values or usable audio.",
+    "Matching uses the exact complete filename stem, including interaction partner; no fuzzy mapping.",
+    "Unique-member counts refer only to scanned local archives; absent or unscanned parts could contain further matches.",
+    "No behavior labels, energy thresholds or silence measures define availability or quality.",
+    "No independent audio quality assessment, behavioral observability or annotation completeness was established.",
+    "Archive checksums were not computed or compared with the release; tar iteration is not full payload validation.",
+    "No audio feature extraction, array/pickle deserialization, model training or raw-data writes were performed."
+  ],
+  "warnings": []
+}

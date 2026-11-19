@@ -1,0 +1,342 @@
+[
+  {
+    "path": "F:\\ASD-thesis\\data\\audits\\asd_feat_18_month_behavior_label_audit.txt",
+    "bytes": 1246,
+    "sha256": "456b8c056f15c7ebb9924dadf0933b1f804dc896e489a2caebce8ac59dd5e93b"
+  },
+  {
+    "path": "F:\\ASD-thesis\\data\\audits\\asd_feat_18_month_visual_coverage_audit.txt",
+    "bytes": 578,
+    "sha256": "5358c1bcc43d044573b5d60d0c8bf70cf5614dbf284079dd9396d541059ad33e"
+  },
+  {
+    "path": "F:\\ASD-thesis\\data\\audits\\asd_feat_18_month_visual_features_audit.txt",
+    "bytes": 537,
+    "sha256": "621e6ba2d12df14a41e7a627e3a4f72984488109e9f7cf1265a6c4b542041d9b"
+  },
+  {
+    "path": "F:\\ASD-thesis\\data\\audits\\asd_feat_18_to_36_month_cohort_audit.txt",
+    "bytes": 1081,
+    "sha256": "f90d34fcd749b44dc20ebf9d5880a164c526b0e71ef21765913676e262b84303"
+  },
+  {
+    "path": "F:\\ASD-thesis\\data\\audits\\asd_feat_metadata_audit.txt",
+    "bytes": 1564,
+    "sha256": "562278ddd4be7c53b42e790a1a91555abdb7e8f4b6cf81fded3b3591f370e76c"
+  },
+  {
+    "path": "F:\\ASD-thesis\\data\\audits\\asd_feat_parquet_schema_audit.txt",
+    "bytes": 380,
+    "sha256": "ec48237ba8217cadb95820457a7b18c03158fa8ea527e2c3a3a546a1d6fa0d26"
+  },
+  {
+    "path": "F:\\ASD-thesis\\data\\audits\\audio_18m_step10_20261116\\archive_validation.csv",
+    "bytes": 5053,
+    "sha256": "c2e6d68912a5132b6fa6be24d2624fdb3421e3df61ec71095ed52eea46c373fa"
+  },
+  {
+    "path": "F:\\ASD-thesis\\data\\audits\\audio_18m_step10_20261116\\audit.txt",
+    "bytes": 1024,
+    "sha256": "dc19206ae9688b359c7dd943a049e69cdd0d3c52f44a73bab1ec704dcb823f55"
+  },
+  {
+    "path": "F:\\ASD-thesis\\data\\audits\\audio_18m_step10_20261116\\child_coverage.csv",
+    "bytes": 5118,
+    "sha256": "aead06c6646c3839b35c4d4424c976f8ca65f6ed7bf703991c57cd10b5e19616"
+  },
+  {
+    "path": "F:\\ASD-thesis\\data\\audits\\audio_18m_step10_20261116\\recording_validation.csv",
+    "bytes": 74637,
+    "sha256": "71bcece67f8460ce3bc6fdb279e1648981a98155d2855d937b8e9e9c8d5cfd0d"
+  },
+  {
+    "path": "F:\\ASD-thesis\\data\\audits\\audio_18m_step10_20261116\\run.log",
+    "bytes": 4841,
+    "sha256": "50bdaec27721eeea5832a75db2c33ea38ff3c440e7f90721a6d1be9b834facf6"
+  },
+  {
+    "path": "F:\\ASD-thesis\\data\\audits\\audio_18m_step10_20261116\\run_metadata.json",
+    "bytes": 6032,
+    "sha256": "5193a05f3b440c34e675711869f2404bfceb53df1ff91a28aa655c9857b11dca"
+  },
+  {
+    "path": "F:\\ASD-thesis\\data\\audits\\audio_18m_step10_20261116\\summary.md",
+    "bytes": 4128,
+    "sha256": "62d2091360aab4fbfafe0b168fde64cdc82374c16765292b114ce419ad35effc"
+  },
+  {
+    "path": "F:\\ASD-thesis\\data\\audits\\audio_18m_step9_archives_20261116\\archive_inventory.csv",
+    "bytes": 2976,
+    "sha256": "18ed3eaab6a60b51490c56536aed3e31bcfc22d2d084c3a150db74c8b4cd052f"
+  },
+  {
+    "path": "F:\\ASD-thesis\\data\\audits\\audio_18m_step9_archives_20261116\\audit.txt",
+    "bytes": 1706,
+    "sha256": "38238d3a5bcbb19fc8a12fae248e89e969887b45dc8202fed9c94dc57fcd6743"
+  },
+  {
+    "path": "F:\\ASD-thesis\\data\\audits\\audio_18m_step9_archives_20261116\\child_coverage.csv",
+    "bytes": 9312,
+    "sha256": "ee7e72b1c91fc9a88e6a5cc577e3d624b4963d9a6b6b8c6b07a1efd17ce3b729"
+  },
+  {
+    "path": "F:\\ASD-thesis\\data\\audits\\audio_18m_step9_archives_20261116\\members.csv",
+    "bytes": 346582,
+    "sha256": "b354a39bef0d8ba5ec250c8f49a37979f80cccf8f40b5e39abcacc7617d0cf3e"
+  },
+  {
+    "path": "F:\\ASD-thesis\\data\\audits\\audio_18m_step9_archives_20261116\\run_metadata.json",
+    "bytes": 4991,
+    "sha256": "aa1233b8f2eb169a172094618621143bebcc5b9a4476943e7c93e98f5d0a10f0"
+  },
+  {
+    "path": "F:\\ASD-thesis\\data\\audits\\audio_18m_step9_archives_20261116\\session_coverage.csv",
+    "bytes": 74708,
+    "sha256": "ebbd0c1627a433832995aa5ee47e6dfde85b3af1d5d4624bdc3da035d10f0649"
+  },
+  {
+    "path": "F:\\ASD-thesis\\data\\audits\\audio_18m_step9_archives_20261116\\summary.md",
+    "bytes": 5415,
+    "sha256": "a53b49c1adbb126f3adc4dc8aa6de9f575e8e69602ac42f735633f50e3e71a25"
+  },
+  {
+    "path": "F:\\ASD-thesis\\data\\audits\\audio_18m_step9_checksums_20261116\\audit.txt",
+    "bytes": 494,
+    "sha256": "fb33c6fb09ed67eaa299f974bd2c7cb1e022ae94b911feeeb61ef27d772b9ddf"
+  },
+  {
+    "path": "F:\\ASD-thesis\\data\\audits\\audio_18m_step9_checksums_20261116\\checksums.csv",
+    "bytes": 3422,
+    "sha256": "6a23e42d2c065100f34dd53373f10a772b2e91c8ee1ed783f2321e96ae55f493"
+  },
+  {
+    "path": "F:\\ASD-thesis\\data\\audits\\audio_18m_step9_checksums_20261116\\official_SHA256SUMS",
+    "bytes": 2370,
+    "sha256": "0038bcb506b536aecc0d8a18b81c83c6eb2a2029227adf2fe21bba1e9b92d061"
+  },
+  {
+    "path": "F:\\ASD-thesis\\data\\audits\\audio_18m_step9_checksums_20261116\\run_metadata.json",
+    "bytes": 1736,
+    "sha256": "7a8b07d6d43995176f5714f35035df564abcfd2eef3bd801dff1b0b4de5a050a"
+  },
+  {
+    "path": "F:\\ASD-thesis\\data\\audits\\audio_18m_step9_inventory_20261115\\archive_inventory.csv",
+    "bytes": 1406,
+    "sha256": "c4ab331e2bd1e4f5a0aee50288c022126fb397e7ca870d4ecbdcb1f0d1e6c0c2"
+  },
+  {
+    "path": "F:\\ASD-thesis\\data\\audits\\audio_18m_step9_inventory_20261115\\audit.txt",
+    "bytes": 1701,
+    "sha256": "2b80cbe9c4f0ce00880a7f23b9cd27f17b32b7939e2dff70a17583f186ae4fc9"
+  },
+  {
+    "path": "F:\\ASD-thesis\\data\\audits\\audio_18m_step9_inventory_20261115\\child_coverage.csv",
+    "bytes": 8146,
+    "sha256": "c7502e8aec3312ea803e1d0b97ab8f6546a1bc59ec550f00424eccb3faa1e102"
+  },
+  {
+    "path": "F:\\ASD-thesis\\data\\audits\\audio_18m_step9_inventory_20261115\\run_metadata.json",
+    "bytes": 4907,
+    "sha256": "448906cf7219f3212e2ecc160e507ec50f77556899e27024bac07e8372c938d9"
+  },
+  {
+    "path": "F:\\ASD-thesis\\data\\audits\\audio_18m_step9_inventory_20261115\\session_coverage.csv",
+    "bytes": 34926,
+    "sha256": "9aa0a3c18a46de6f0b05b709e084e7449304038578e16b49f63509b68aa88e86"
+  },
+  {
+    "path": "F:\\ASD-thesis\\data\\audits\\audio_18m_step9_inventory_20261115\\source_notes.md",
+    "bytes": 2874,
+    "sha256": "3cbce4e66e880c8fc80e59ea2de108b0397075e5f9519af57207060468ffd3fa"
+  },
+  {
+    "path": "F:\\ASD-thesis\\data\\audits\\audio_18m_step9_samples_20261116\\audit.txt",
+    "bytes": 2421,
+    "sha256": "9109deeecaaf5ef687ab63830fc463228788493aeaec57531e8d70efdf9407b1"
+  },
+  {
+    "path": "F:\\ASD-thesis\\data\\audits\\audio_18m_step9_samples_20261116\\run_metadata.json",
+    "bytes": 7180,
+    "sha256": "e7e62ed9bbb4bba15c5cd9b910b95e9c54bbb01cc1aa9a71cc7bb66283f610e9"
+  },
+  {
+    "path": "F:\\ASD-thesis\\data\\audits\\audio_18m_step9_samples_20261116\\sample_payloads.csv",
+    "bytes": 1423,
+    "sha256": "cdc8991e57a0565c7cbe5a9fd0a382d1d342df2bea069ded313ecaeb4af7d5fd"
+  },
+  {
+    "path": "F:\\ASD-thesis\\data\\processed\\audio_baseline_18m_v1\\child_features.csv",
+    "bytes": 18429,
+    "sha256": "c5232ece7280efb176a8c6254aae03c6b02d336666b3ec57444cffc4bd40bd40"
+  },
+  {
+    "path": "F:\\ASD-thesis\\data\\processed\\audio_baseline_18m_v1\\feature_spec.json",
+    "bytes": 1369,
+    "sha256": "13123a940147e5b6d815dcad55a95325c6e966e8cd0b29d499b9dc63d6caf1f1"
+  },
+  {
+    "path": "F:\\ASD-thesis\\data\\processed\\audio_baseline_18m_v1\\recording_features.csv",
+    "bytes": 50826,
+    "sha256": "dba43783b63749e031f4576aed9f63b572129f17355c80b6c61b065c377860b7"
+  },
+  {
+    "path": "F:\\ASD-thesis\\data\\processed\\visual_baseline_18m.csv",
+    "bytes": 13426,
+    "sha256": "b3a99e046c260784529e2d9856e27b781518833c0d28f9e4bc781db768e6a39a"
+  },
+  {
+    "path": "F:\\ASD-thesis\\data\\raw\\asd_feat_metadata\\labels\\session_labels.csv",
+    "bytes": 95927,
+    "sha256": "1f03640e329017d02c37b96df6a6ab59c4943ecce55a7a9d62491abeeedaa6ad"
+  },
+  {
+    "path": "F:\\ASD-thesis\\data\\raw\\asd_feat_metadata\\labels\\subject_labels.csv",
+    "bytes": 34323,
+    "sha256": "56bababf3b9758ce5fa34c23c7d9ed91ff192972f9111dd02cbc5d5b7c248075"
+  },
+  {
+    "path": "F:\\ASD-thesis\\data\\results\\visual_baseline_18m\\metrics.txt",
+    "bytes": 671,
+    "sha256": "8ad664c37bb0a68618606e761f01f4afbd939167ab86579b507f85cc9c7a8bbe"
+  },
+  {
+    "path": "F:\\ASD-thesis\\data\\results\\visual_baseline_18m\\oof_predictions.csv",
+    "bytes": 4265,
+    "sha256": "ef8b5a57a5c2fc17791fbce4f11a8b54d3b0d5a1bbc3e0c9ebd6cb3fa39ed480"
+  },
+  {
+    "path": "F:\\ASD-thesis\\data\\results\\visual_baseline_18m_v2\\fold_assignments.csv",
+    "bytes": 1928,
+    "sha256": "ca1567432ebdc55e1994dc9652a6729e26fa86b15c96bfa0af15b6779f89db13"
+  },
+  {
+    "path": "F:\\ASD-thesis\\data\\results\\visual_baseline_18m_v2\\metrics.json",
+    "bytes": 1856,
+    "sha256": "be3392cd25714a65761a72436ac5e046f72e127a4461b2f1b3e4e6aeaf67446f"
+  },
+  {
+    "path": "F:\\ASD-thesis\\data\\results\\visual_baseline_18m_v2\\metrics.txt",
+    "bytes": 1516,
+    "sha256": "4742f9e4e4806f67d79c01acfe61b5fcce79d3bf46e272f53d141baf5dbaaa20"
+  },
+  {
+    "path": "F:\\ASD-thesis\\data\\results\\visual_baseline_18m_v2\\oof_predictions.csv",
+    "bytes": 6414,
+    "sha256": "ddc6a98e1d98e9400387e687efbed5835bc9b98db8091757f23be33cbd00c2af"
+  },
+  {
+    "path": "F:\\ASD-thesis\\src\\01_inspect_dataset.py",
+    "bytes": 4733,
+    "sha256": "731a3f9779e468277526a431caced0d13043b6e50ecfff86ee6386862cf097b5"
+  },
+  {
+    "path": "F:\\ASD-thesis\\src\\02_audit_cohort.py",
+    "bytes": 6311,
+    "sha256": "06c81ea1cf0f27d8bac10d4bf5330b5bd080ee0c43b7d363fac94929fedf596e"
+  },
+  {
+    "path": "F:\\ASD-thesis\\src\\03_audit_visual_coverage.py",
+    "bytes": 7363,
+    "sha256": "bd8b2cd0fb5002aa0405cae9886d67ba5f3866f1ed358fe8941663fcc56d4597"
+  },
+  {
+    "path": "F:\\ASD-thesis\\src\\04_inspect_parquet_schema.py",
+    "bytes": 5147,
+    "sha256": "da897a9cd5015e463856b1de04d0f89f937132ccefdaa2558bee89255725834c"
+  },
+  {
+    "path": "F:\\ASD-thesis\\src\\05_audit_behavior_labels.py",
+    "bytes": 10856,
+    "sha256": "0b9111f7968dba295a5c180787a0d92e6e9f96a61ba37303be6e0a895b3594b0"
+  },
+  {
+    "path": "F:\\ASD-thesis\\src\\07_build_visual_baseline_features.py",
+    "bytes": 11353,
+    "sha256": "5b7482c31119622180a2da9652b59e99606554d5c3655a41eaaa856181ce50ee"
+  },
+  {
+    "path": "F:\\ASD-thesis\\src\\08_train_visual_baseline.py",
+    "bytes": 6125,
+    "sha256": "fc158ecc49d9e0caca3af53c974d59e5295038f9e39573850b61edf27c491b8b"
+  },
+  {
+    "path": "F:\\ASD-thesis\\src\\08_train_visual_baseline_v2.py",
+    "bytes": 13903,
+    "sha256": "4bf4d68599d9e6d4d8009534807fee3771c2075b118f119c6dbf81f867b874c2"
+  },
+  {
+    "path": "F:\\ASD-thesis\\src\\09_audit_audio_features.py",
+    "bytes": 24221,
+    "sha256": "df3c5f603a304561f3ff906706e7375c31d2d25eea42c81c1b930e6b98f9b1f0"
+  },
+  {
+    "path": "F:\\ASD-thesis\\src\\09_inspect_audio_samples.py",
+    "bytes": 13776,
+    "sha256": "3361f5bf2071084e94da14a9e1d9788a316eeadf8d9c61012befacb4a8cb353d"
+  },
+  {
+    "path": "F:\\ASD-thesis\\src\\09_verify_audio_checksums.py",
+    "bytes": 7080,
+    "sha256": "d54b02bb7212736ba2068d0fb34d580daacf38829c28ae8d128fcc8e665f4601"
+  },
+  {
+    "path": "F:\\ASD-thesis\\src\\10_build_audio_baseline_features.py",
+    "bytes": 25364,
+    "sha256": "847913af0b9e2d44e8b26fa6d13ce09ed19346b0860346b176888e13fd20200e"
+  },
+  {
+    "path": "F:\\ASD-thesis\\src\\baseline_models.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "F:\\ASD-thesis\\src\\behavior_detection.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "F:\\ASD-thesis\\src\\data_preparation.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "F:\\ASD-thesis\\src\\evaluate.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "F:\\ASD-thesis\\src\\feature_extraction.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "F:\\ASD-thesis\\src\\proposed_model.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "F:\\ASD-thesis\\src\\reliability_estimation.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "F:\\ASD-thesis\\tests\\test_audio_audit.py",
+    "bytes": 13448,
+    "sha256": "bf495ebf082c822e3e18ba7ad5173bb15c28d6919180d1bbd8ec7197ec2537e3"
+  },
+  {
+    "path": "F:\\ASD-thesis\\tests\\test_audio_checksums.py",
+    "bytes": 6004,
+    "sha256": "f28cb85824d794e2474af22e30646e62eb08fe2025a31b75cb50932ca3278c5b"
+  },
+  {
+    "path": "F:\\ASD-thesis\\tests\\test_audio_features.py",
+    "bytes": 16451,
+    "sha256": "3f5bebe28bf0f4380b9276874b6b4dd4f98e5c456c6bfbc059486e6d45345c3c"
+  },
+  {
+    "path": "F:\\ASD-thesis\\tests\\test_audio_samples.py",
+    "bytes": 10543,
+    "sha256": "6288bf63a9b474462e26a205a318371fde452f91e1564783082e0b7302b3c399"
+  }
+]
