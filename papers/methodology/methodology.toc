@@ -1,0 +1,14 @@
+\contentsline {section}{\numberline {1}Methodological Overview and Scientific Safeguards}{3}{section.1}%
+\contentsline {section}{\numberline {2}Cohort Definition and Archive Integrity Verification (Steps 1--5, 9)}{3}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Formal Cohort Eligibility Criteria}{3}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Visual Parquet and Audio Tarball Integrity Verification}{4}{subsection.2.2}%
+\contentsline {section}{\numberline {3}Behavioral Label Semantics and Claim Gate H4 Audit (Steps 5, 6, 14)}{4}{section.3}%
+\contentsline {section}{\numberline {4}Child-Level Feature Extraction Methodology (Steps 7 \& 10)}{4}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Visual Gaze Summary Representation ($d_{\text {vis}} = 6$)}{4}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Audio Mel-Spectrogram Group Summary Representation ($d_{\text {aud}} = 8$)}{5}{subsection.4.2}%
+\contentsline {section}{\numberline {5}Measurement Availability, Quality Indicators, and Temporal Alignment (Step 13)}{5}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Source-Documented Visual Tracking Reliability ($r_{\text {vis},i}$)}{5}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Heuristic Audio Dispersion Proxy ($r^{\text {heur}}_{\text {aud},i}$) and Temporal Length Alignment}{5}{subsection.5.2}%
+\contentsline {section}{\numberline {6}Ten-Model Unimodal, Multimodal, and Quality-Conditioned Ladder (Steps 8, 11, 12, 14, 15)}{6}{section.6}%
+\contentsline {section}{\numberline {7}Controlled Missing-Modality and Degradation Benchmark Protocol (Step 16)}{6}{section.7}%
+\contentsline {section}{\numberline {8}Statistical Uncertainty, Calibration, and Subgroup Evaluation (Step 17)}{6}{section.8}%

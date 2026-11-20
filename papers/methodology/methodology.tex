@@ -1,0 +1,199 @@
+% !TEX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\setlength{\parskip}{3pt}
+\renewcommand{\arraystretch}{1.12}
+
+\title{\Large\textbf{Research Methodology: Reliability- and Availability-Aware Multimodal Learning and Missing-Modality Benchmarking for Early ASD Risk Prediction Using ASD-FEAT}}
+
+\author{
+  \textbf{Samiul Islam}\\
+  MSc Thesis \& Conference Research Methodology Specification (\texttt{ASD-FEAT} 18m $\rightarrow$ 36m Benchmark)
+}
+
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This document provides the complete mathematical and experimental methodology for the 18-stage \textbf{ASD-FEAT} 18-month to 36-month longitudinal autism spectrum disorder (ASD) risk prediction study ($N = 106$ eligible children: $20$ ASD, $86$ Not ASD across $270$ metadata-listed recording sessions). It formalizes: (1) cohort eligibility and multi-archive integrity verification; (2) the frame-level behavioral label semantics audit and Claim Gate H4 evaluation; (3) child-level visual gaze ($d_{\text{vis}} = 6$) and audio mel-spectrogram ($d_{\text{aud}} = 8$) feature extraction; (4) separation of observation availability masks ($a_{m,i}$), source-documented OpenFace visual tracking quality ($r_{\text{vis},i}$), heuristic audio dispersion proxies ($r^{\text{heur}}_{\text{aud},i}$), and the $T_s / F_{\text{valid},s} \approx 6.67$ temporal alignment discovery; (5) the 10-model unimodal, standard multimodal, auxiliary behavior-proxy, and quality-conditioned fusion ladder under locked 5-fold child-level cross-validation; (6) the 20-seed controlled missing-modality and degradation benchmark ($7{,}209$ runs); and (7) child-level bootstrap uncertainty ($B = 10{,}000$), paired hypothesis testing, probability calibration, and subgroup error analysis.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+% ============================================================================
+\section{Methodological Overview and Scientific Safeguards}
+\label{sec:overview}
+
+Early behavioral risk prediction from naturalistic infant and toddler recordings must contend with three coupled methodological challenges:
+\begin{enumerate}
+  \item \textbf{Conflation of Unmeasured Intervals with Behavioral Absence:} Frame-level face-tracking dropouts, camera occlusion, and unassessed intervals are frequently stored as binary $0$ in derived behavioral annotation tables (\texttt{look\_face}, \texttt{vocal}). Equating binary $0$ with verified behavioral absence confounds sensor/annotation unavailability with child behavior.
+  \item \textbf{Modality Missingness and Quality Heterogeneity:} Across clinical interaction partners (\texttt{Examiner}, \texttt{Parent1}, \texttt{Parent2}), modalities may be partially absent or degraded by tracking failure (\texttt{valid == 0}, OpenFace \texttt{C\_ success == 0}, low \texttt{C\_ confidence}).
+  \item \textbf{Small-Sample Overfitting and Meta-Learner Sign Inversion:} On a clinical cohort of $N = 106$ children ($n_{\text{ASD}} = 20$), high-dimensional feature concatenation or unconstrained stacking meta-learners risk probability miscalibration and fold-level weight sign inversion.
+\end{enumerate}
+
+To address these challenges rigorously, our methodology enforces five mandatory scientific invariants across all 18 stages:
+\begin{itemize}
+  \item \textbf{Invariant 1 (Conceptual \& Computational Separation):} Observation availability ($a_{m,i}$), source-documented signal tracking quality ($r_{\text{vis},i}$), heuristic dispersion proxies ($r^{\text{heur}}_{\text{aud},i}$), encoded behavioral labels ($y^{(b)}_{s,t}$), and cross-fitted behavior proxy probabilities ($\hat{b}_{m,i}$) are kept strictly distinct.
+  \item \textbf{Invariant 2 (18-Month Predictor Cutoff):} Only measurements available at the 18-month visit (\texttt{visit == 18}) are used as predictors; the 36-month clinical diagnosis (\texttt{asd\_36}) serves exclusively as the future binary outcome $y_i \in \{0, 1\}$.
+  \item \textbf{Invariant 3 (Child-Level Grouping \& Locked 5-Fold Split):} The unit of analysis is the child $i \in \{1, \dots, 106\}$. Every frame, recording, and partner session of child $i$ resides in a single fold $k(i) \in \{1, 2, 3, 4, 5\}$ locked in \texttt{fold\_assignments.csv} ($21$--$22$ children and exactly $4$ ASD cases per fold).
+  \item \textbf{Invariant 4 (Leakage-Free Nested Estimation):} All imputation medians, standardization parameters, logistic regression coefficients, inner stacking meta-models, auxiliary behavior estimators, and classification thresholds are fitted exclusively on training-fold children $\mathcal{D}_{\text{train}}^{(-k)}$.
+  \item \textbf{Invariant 5 (Empirical Claim Gating --- Gate H4):} Three-state behavioral-absence equations are gated on an empirical audit verifying whether binary label $0$ is accompanied by an independent observation-completeness mask.
+\end{itemize}
+
+% ============================================================================
+\section{Cohort Definition and Archive Integrity Verification (Steps 1--5, 9)}
+\label{sec:cohort}
+
+\subsection{Formal Cohort Eligibility Criteria}
+Let $\mathcal{U}$ denote the $202$ unique children in \texttt{subject\_labels.csv} and $\mathcal{R}$ denote the $1{,}129$ session rows in \texttt{session\_labels.csv}. A child $i \in \mathcal{U}$ and their 18-month session set $\mathcal{S}_i \subset \mathcal{R}$ are included in the eligible cohort $\mathcal{C}$ if and only if:
+\begin{equation}
+  \mathcal{S}_i = \{s \in \mathcal{R} : \text{sub\_id}(s) = i \;\wedge\; \text{visit}(s) = 18\} \neq \emptyset, \qquad \text{asd\_36}(i) \in \{\text{ASD}, \text{Not ASD}\},
+\end{equation}
+with zero discrepancy between subject-level and session-level outcome columns. This yields $|\mathcal{C}| = 106$ children ($20$ ASD, $86$ Not ASD; prevalence $\pi = 20/106 \approx 0.188679$) and $\sum_{i \in \mathcal{C}} |\mathcal{S}_i| = 270$ sessions distributed across three interaction partners $p \in \{\text{Examiner}: 92,\; \text{Parent1}: 103,\; \text{Parent2}: 75\}$ ($67$ children have $3$ sessions, $30$ have $2$, and $9$ have $1$).
+
+\subsection{Visual Parquet and Audio Tarball Integrity Verification}
+\begin{itemize}
+  \item \textbf{Visual Parquet Archive (Steps 3--5):} Streaming \texttt{parquet\_files.tar.gz} confirms an exact 1-to-1 match between the $270$ metadata session stems (\texttt{\{sub\_id\}\_18\_\{partner\}}) and $270$ nonempty Apache Parquet tables containing $1{,}556{,}468$ total frames ($1{,}442{,}246$ frames with \texttt{valid == 1}).
+  \item \textbf{Audio Multi-Part Archives (Step 9):} All $19$ archives (\texttt{audio\_features.part01..19.tar.gz}, $17.07\text{ GB}$) pass official Zenodo SHA256 verification ($19/19$ exact matches). Scanning all $1{,}883$ \texttt{.npy} archive members confirms unique, nonempty little-endian \texttt{float32} arrays of shape $(112, T_s)$ ($T_s \in [4{,}601, 44{,}601]$, totaling $1{,}076{,}226{,}816$ finite values with zero \texttt{NaN}/\texttt{Inf} cells) for all $270$ predefined sessions. An additional $42$ age-18 \texttt{.npy} members absent from \texttt{session\_labels.csv} ($11$ extra recordings for $11$ cohort children; $31$ recordings for $11$ excluded children) are logged and strictly excluded from paired comparisons.
+\end{itemize}
+
+% ============================================================================
+\section{Behavioral Label Semantics and Claim Gate H4 Audit (Steps 5, 6, 14)}
+\label{sec:gate_h4}
+
+To test whether binary behavioral annotations (\texttt{look\_face}, \texttt{vocal} $\in \{0, 1\}$) can distinguish \emph{validly observed behavioral absence} from \emph{measurement unavailability}, we cross-tabulate all $1{,}556{,}468$ visual frames by tracking validity (\texttt{valid} $\in \{0, 1\}$) and OpenFace status (\texttt{C\_ success} $\in \{0, 1\}$):
+\begin{align}
+  \sum_{s=1}^{270} \sum_{t:\,\text{valid}_{s,t}=0} \mathbb{I}(\text{look\_face}_{s,t} = 1) &= 0, &
+  \sum_{s=1}^{270} \sum_{t:\,\text{valid}_{s,t}=0} \mathbb{I}(\text{vocal}_{s,t} = 1) &= 0 \quad (114{,}222 \text{ frames}), \\
+  \sum_{s,t:\,\text{valid}=1,\,\text{C\_success}=0} \mathbb{I}(\text{look\_face}_{s,t} = 1) &= 25{,}445\;(12.06\%), &
+  \sum_{s,t:\,\text{valid}=1,\,\text{C\_success}=0} \mathbb{I}(\text{vocal}_{s,t} = 1) &= 28{,}505\;(19.61\%).
+\end{align}
+
+Because all $114{,}222$ untracked frames (\texttt{valid == 0}) are filled with $0$, while $12.06\%$ of positive gaze events and $19.61\%$ of positive vocalization events occur when OpenFace \texttt{C\_ success == 0}, and no independent annotation-completeness log exists, binary $0$ is strictly an \textbf{encoded negative}. Therefore, Gate H4 (\texttt{three\_state\_absence\_verified}) evaluates to \texttt{False} (\texttt{UNVERIFIED\_ENCODED\_NEGATIVE\_ONLY}), and downstream models condition on verified measurement availability and source-documented tracking quality rather than claiming three-state behavioral-absence disentanglement.
+
+% ============================================================================
+\section{Child-Level Feature Extraction Methodology (Steps 7 \& 10)}
+\label{sec:features}
+
+\subsection{Visual Gaze Summary Representation ($d_{\text{vis}} = 6$)}
+For each session $s \in \mathcal{S}_i$, let $\mathcal{V}_s = \{t \in \{1, \dots, F_s\} : \text{valid}_{s,t} = 1 \;\wedge\; (g_{0,s,t}, g_{1,s,t}, g_{2,s,t}) \in \mathbb{R}^3\}$ denote the $F_{\text{valid},s} = |\mathcal{V}_s|$ valid face-tracked frames. For each gaze axis $c \in \{0, 1, 2\}$, we compute the temporal median and interquartile range ($\text{IQR} = Q_{0.75} - Q_{0.25}$):
+\begin{equation}
+  \mu^{(\text{vis})}_{s, c} = \text{median}_{t \in \mathcal{V}_s}(g_{c, s, t}), \qquad
+  \sigma^{(\text{vis})}_{s, c} = \text{IQR}_{t \in \mathcal{V}_s}(g_{c, s, t}),
+\end{equation}
+and average equally across child $i$'s sessions $\mathcal{S}_i$ to form the 6-feature vector $\mathbf{x}^{(\text{vis})}_i \in \mathbb{R}^6$:
+\begin{equation}
+  \mathbf{x}^{(\text{vis})}_i = \frac{1}{|\mathcal{S}_i|} \sum_{s \in \mathcal{S}_i} \Big[\mu^{(\text{vis})}_{s,0},\; \mu^{(\text{vis})}_{s,1},\; \mu^{(\text{vis})}_{s,2},\; \sigma^{(\text{vis})}_{s,0},\; \sigma^{(\text{vis})}_{s,1},\; \sigma^{(\text{vis})}_{s,2}\Big]^\top.
+\end{equation}
+
+\subsection{Audio Mel-Spectrogram Group Summary Representation ($d_{\text{aud}} = 8$)}
+For each session $s \in \mathcal{S}_i$, the stored mel-spectrogram matrix $\mathbf{A}_s \in \mathbb{R}^{112 \times T_s}$ is partitioned along its $112$ frequency rows into four contiguous 28-row bands $\mathcal{G}_g = \{28(g-1), \dots, 28g - 1\}$ for $g \in \{1, 2, 3, 4\}$. We compute the per-column band average $\bar{a}_{s,g,t}$ and summarize over time $t \in \{1, \dots, T_s\}$ via median and IQR:
+\begin{equation}
+  \bar{a}_{s, g, t} = \frac{1}{28} \sum_{r \in \mathcal{G}_g} A_{s, r, t}, \qquad
+  \mu^{(\text{aud})}_{s, g} = \text{median}_{1 \le t \le T_s}(\bar{a}_{s, g, t}), \qquad
+  \sigma^{(\text{aud})}_{s, g} = \text{IQR}_{1 \le t \le T_s}(\bar{a}_{s, g, t}).
+\end{equation}
+Averaging equally across $s \in \mathcal{S}_i$ yields child $i$'s 8-feature vector $\mathbf{x}^{(\text{aud})}_i \in \mathbb{R}^8$:
+\begin{equation}
+  \mathbf{x}^{(\text{aud})}_i = \frac{1}{|\mathcal{S}_i|} \sum_{s \in \mathcal{S}_i} \Big[\mu^{(\text{aud})}_{s,1}, \dots, \mu^{(\text{aud})}_{s,4},\; \sigma^{(\text{aud})}_{s,1}, \dots, \sigma^{(\text{aud})}_{s,4}\Big]^\top.
+\end{equation}
+
+% ============================================================================
+\section{Measurement Availability, Quality Indicators, and Temporal Alignment (Step 13)}
+\label{sec:quality}
+
+\subsection{Source-Documented Visual Tracking Reliability ($r_{\text{vis},i}$)}
+From each Parquet session $s \in \mathcal{S}_i$, we extract three bounded $[0, 1]$ indicators without accessing behavior labels or \texttt{asd\_36}:
+\begin{equation}
+  q^{(\text{valid})}_s = \frac{F_{\text{valid}, s}}{F_s}, \qquad
+  q^{(\text{succ})}_s = \frac{1}{F_{\text{valid}, s}} \sum_{t \in \mathcal{V}_s} \text{C\_success}_{s, t}, \qquad
+  q^{(\text{conf})}_s = \frac{1}{F_{\text{valid}, s}} \sum_{t \in \mathcal{V}_s} \text{C\_confidence}_{s, t}.
+\end{equation}
+Averaging across $s \in \mathcal{S}_i$ yields child-level visual indicators $(\bar{q}^{(\text{valid})}_i, \bar{q}^{(\text{succ})}_i, \bar{q}^{(\text{conf})}_i)$ with cohort means $(0.9389, 0.8173, 0.7770)$, which form the bounded reliability weight $r_{\text{vis}, i} \in [0.05, 1.0]$:
+\begin{equation}
+  r_{\text{vis}, i} = \text{clip}\!\left(\frac{\bar{q}^{(\text{valid})}_i + \bar{q}^{(\text{succ})}_i + \bar{q}^{(\text{conf})}_i}{3},\; 0.05,\; 1.0\right).
+\end{equation}
+
+\subsection{Heuristic Audio Dispersion Proxy ($r^{\text{heur}}_{\text{aud},i}$) and Temporal Length Alignment}
+Because no source acoustic quality flag exists in ASD-FEAT, we define a heuristic dispersion proxy from the fraction of mel bands with positive temporal IQR ($\sigma^{(\text{aud})}_{s,g} > 0$; $26/270$ sessions across $20/106$ children have $\ge 1$ zero-IQR band):
+\begin{equation}
+  r^{\text{heur}}_{\text{aud}, i} = \text{clip}\!\left(\frac{1}{4|\mathcal{S}_i|} \sum_{s \in \mathcal{S}_i} \sum_{g=1}^{4} \mathbb{I}\!\left(\sigma^{(\text{aud})}_{s, g} > 0\right),\; 0.05,\; 1.0\right).
+\end{equation}
+Auditing cross-modality durations across all $270$ sessions further reveals that while $T_s / F_s$ varies widely ($3.6105$--$6.6778$, $\text{SD} = 0.6069$), the ratio to \texttt{valid == 1} frames is tightly concentrated at:
+\begin{equation}
+  \text{median}\!\left(\frac{T_s}{F_{\text{valid}, s}}\right) = 6.6693 \quad (\text{mean } 6.6660,\; \text{SD } 0.0382), \qquad \frac{200\text{ Hz}}{30\text{ fps}} = 6.6667,
+\end{equation}
+demonstrating that the stored audio arrays correspond in duration to \texttt{valid == 1} face-tracked frames.
+
+% ============================================================================
+\section{Ten-Model Unimodal, Multimodal, and Quality-Conditioned Ladder (Steps 8, 11, 12, 14, 15)}
+\label{sec:models}
+
+Inside each outer fold $k \in \{1, \dots, 5\}$, every parametric classifier fits an identical scikit-learn pipeline on the training children $\mathcal{D}_{\text{train}}^{(-k)}$:
+\begin{equation}
+  \texttt{SimpleImputer(strategy="median")} \;\longrightarrow\; \texttt{StandardScaler()} \;\longrightarrow\; \texttt{LogisticRegression(C=1.0, l2, lbfgs)}.
+\end{equation}
+
+\begin{table}[h!]
+  \centering
+  \caption{Mathematical Specification of the 10-Model Ladder and Reference Baseline Evaluated on Locked Child Folds.}
+  \label{tab:model_specs}
+  \footnotesize
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+    \textbf{Stage} & \textbf{Model Identifier} & \textbf{Inputs / Dimension} & \textbf{Formulation / Combination Rule} \\
+    \midrule
+    Ref & \texttt{oof\_train\_prevalence\_reference} & $y_j \in \mathcal{D}_{\text{train}}^{(-k)}$ & $\hat{p}_{\text{prev}, i} = \frac{1}{|\mathcal{D}_{\text{train}}^{(-k)}|} \sum_{j \in \mathcal{D}_{\text{train}}^{(-k)}} y_j$ \\
+    Step 8 & \texttt{visual\_only\_step08\_v2} & $\mathbf{x}^{(\text{vis})}_i \in \mathbb{R}^6$ & $\hat{p}_{\text{vis}, i} = \sigma\big(\mathbf{w}_{\text{vis}}^\top \tilde{\mathbf{x}}^{(\text{vis})}_i + b_{\text{vis}}\big)$ \\
+    Step 11 & \texttt{audio\_only\_step11\_v1} & $\mathbf{x}^{(\text{aud})}_i \in \mathbb{R}^8$ & $\hat{p}_{\text{aud}, i} = \sigma\big(\mathbf{w}_{\text{aud}}^\top \tilde{\mathbf{x}}^{(\text{aud})}_i + b_{\text{aud}}\big)$ \\
+    \midrule
+    Step 12 & \texttt{early\_fusion\_lr} & $[\mathbf{x}^{(\text{vis})}_i; \mathbf{x}^{(\text{aud})}_i] \in \mathbb{R}^{14}$ & Joint 14-feature median-imputed \& scaled LR \\
+    Step 12 & \texttt{early\_fusion\_masked\_lr} & $[\mathbf{x}_i; \mathbf{m}_i] \in \mathbb{R}^{30}$ & 14 scaled features + 16 passthrough availability masks \\
+    Step 12 & \texttt{late\_fusion\_stacked\_lr} & $[\hat{p}_{\text{vis},i}, \hat{p}_{\text{aud},i}] \in [0,1]^2$ & Meta-LR trained on $4\times 3$ inner-CV OOF probabilities \\
+    Step 12 & \texttt{late\_fusion\_equal\_mean} & $\hat{p}_{\text{vis},i}, \hat{p}_{\text{aud},i}, a_{\text{vis},i}, a_{\text{aud},i}$ & $\hat{p}_{\text{eq},i} = \frac{a_{\text{vis},i}\hat{p}_{\text{vis},i} + a_{\text{aud},i}\hat{p}_{\text{aud},i}}{a_{\text{vis},i} + a_{\text{aud},i}}$ (abstains if $a_{\text{vis}}+a_{\text{aud}}=0$) \\
+    \midrule
+    Step 15 & \texttt{visual\_quality\_only\_weighted\_late} & $\hat{p}_{\text{vis},i}, \hat{p}_{\text{aud},i}, a_{m,i}, r_{\text{vis},i}$ & $\hat{p}_{\text{vq},i} = \frac{a_{\text{vis},i}r_{\text{vis},i}\hat{p}_{\text{vis},i} + a_{\text{aud},i}\hat{p}_{\text{aud},i}}{a_{\text{vis},i}r_{\text{vis},i} + a_{\text{aud},i}}$ (abstains if both missing) \\
+    Step 15 & \texttt{quality\_weighted\_late\_fusion} & $\hat{p}_{m,i}, a_{m,i}, r_{\text{vis},i}, r^{\text{heur}}_{\text{aud},i}$ & $\hat{p}_{\text{qw},i} = \frac{a_{\text{vis},i}r_{\text{vis},i}\hat{p}_{\text{vis},i} + a_{\text{aud},i}r^{\text{heur}}_{\text{aud},i}\hat{p}_{\text{aud},i}}{a_{\text{vis},i}r_{\text{vis},i} + a_{\text{aud},i}r^{\text{heur}}_{\text{aud},i}}$ \\
+    Step 15 & \texttt{quality\_augmented\_early\_fusion\_lr} & $[\mathbf{x}_i; \mathbf{q}_i] \in \mathbb{R}^{22}$ & 14 behavioral features + 8 child quality/completeness features \\
+    Step 14/15 & \texttt{behavior\_proxy\_augmented\_fusion\_lr} & $[\hat{p}_{\text{vis},i}, \hat{p}_{\text{aud},i}, \hat{b}_{\text{face},i}, \hat{b}_{\text{voc},i}]$ & 4-input meta-LR stacking ASD probs + logit-Ridge behavior proxies \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Controlled Missing-Modality and Degradation Benchmark Protocol (Step 16)}
+\label{sec:benchmark}
+
+To evaluate RQ3 across identical corruption patterns, we cross two training/testing perturbation regimes (\texttt{test\_only\_perturbation} vs.\ \texttt{matched\_train\_test\_perturbation}), four scenarios (\texttt{audio\_missing}, \texttt{visual\_missing}, \texttt{joint\_independent\_missing}, and \texttt{modality\_quality\_degradation}), five corruption rates $p \in \{0.10, 0.20, 0.30, 0.40, 0.50\}$, and $20$ deterministic seeds ($7{,}209$ total runs):
+\begin{itemize}
+  \item \textbf{Single-Modality Removal (\texttt{audio\_missing}, \texttt{visual\_missing}):} For an outcome-stratified sample of $\lfloor p N_{\text{split}} \rfloor$ children, set $\mathbf{x}^{(m)}_i \leftarrow \texttt{NaN}$ and $a_{m,i} \leftarrow 0$.
+  \item \textbf{Joint Independent Removal \& Abstention (\texttt{joint\_independent\_missing}):} Independently remove visual and audio modalities at rate $p$. When $a_{\text{vis},i} = a_{\text{aud},i} = 0$ ($\approx p^2 N$ children), availability-aware models record an explicit abstention (\texttt{insufficient\_evidence}) rather than predicting from imputed medians.
+  \item \textbf{Feature Noise \& Quality Attenuation (\texttt{modality\_quality\_degradation}):} Perturb one randomly selected modality for $\lfloor p N_{\text{split}} \rfloor$ children via additive zero-mean Gaussian noise $\boldsymbol{\epsilon}_i \sim \mathcal{N}(\mathbf{0}, (1.5\hat{\boldsymbol{\sigma}}_{\text{train}})^2)$ paired with multiplicative quality attenuation $r_{\text{pert},i} = \text{clip}(0.25\, r_{\text{clean},i},\; 0.05,\; 1.0)$.
+\end{itemize}
+
+% ============================================================================
+\section{Statistical Uncertainty, Calibration, and Subgroup Evaluation (Step 17)}
+\label{sec:stats}
+
+\begin{enumerate}
+  \item \textbf{Child-Level Outcome-Stratified \& Unstratified Bootstrap CIs ($B = 10{,}000$):} In each replicate $b \in \{1, \dots, 10{,}000\}$, we resample $20$ ASD children and $86$ Not-ASD children with replacement (stratified primary) or $106$ children unstratified (secondary) to compute percentile 95\% confidence intervals $[\theta_{0.025}, \theta_{0.975}]$ for pooled $\text{AP}$, $\text{AUROC}$, and $\text{Brier} = \frac{1}{N}\sum_{i=1}^N (\hat{p}_i - y_i)^2$.
+  \item \textbf{Paired Hypothesis Contrasts:} For 11 pre-specified model pairs $(A, B)$, paired differences $(\Delta\text{AP}, \Delta\text{AUROC}, \Delta\text{Brier})$ are evaluated on identical bootstrap resamples alongside exact two-sided Wilcoxon signed-rank tests on per-child squared error differences $d_i = (\hat{p}_{A,i} - y_i)^2 - (\hat{p}_{B,i} - y_i)^2$.
+  \item \textbf{Calibration Diagnostics (ECE, MCE, Slope):} Using $K = 5$ equal-frequency quantile bins $B_1, \dots, B_5$, we compute $\text{ECE} = \sum_{k=1}^5 \frac{|B_k|}{N} |\bar{y}_{B_k} - \bar{p}_{B_k}|$, $\text{MCE} = \max_k |\bar{y}_{B_k} - \bar{p}_{B_k}|$, and logistic calibration slope $\beta$.
+  \item \textbf{Leakage-Free Nested Operating Thresholds \& Subgroup Stratification:} We compare the fixed pilot cutoff $\tau = 0.50$ against the training-fold prevalence cutoff $\tau_k = \bar{y}_{\text{train}}^{(-k)} \approx 0.1887$ and inner-OOF F1/Youden cutoffs, and stratify held-out predictions by median visual quality $r_{\text{vis},i} \ge 0.8529$, audio zero-IQR status, partner session completeness ($|\mathcal{S}_i| \in \{1, 2, 3\}$), and metadata gender.
+\end{enumerate}
+
+\end{document}
