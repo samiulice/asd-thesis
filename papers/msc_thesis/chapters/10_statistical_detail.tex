@@ -1,0 +1,78 @@
+\chapter{Statistical detail}
+\section{Paired comparisons}
+The following tables preserve both the direction and the magnitude of the eleven saved clean-cohort contrasts. A positive AP or AUROC difference favors the first method, while a negative Brier difference favors it. Lower and upper limits are percentile endpoints of the paired outcome-stratified child bootstrap. These intervals concern held-out predictions on this cohort. They are exploratory across multiple comparisons.
+
+\begin{table}[htbp]\centering\caption{Paired changes in pooled average precision. An interval crossing zero admits an improvement or a loss under the child resampling procedure.}\label{tab:pairedap}
+{\small\setstretch{1.09}\setlength{\tabcolsep}{4.5pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}\toprule
+First method minus comparator & Difference & Lower 2.5\% & Upper 97.5\%\\\midrule
+Audio vs. gaze & 0.0056 & -0.1045 & 0.1623\\
+Early vs. audio & -0.0137 & -0.1186 & 0.0496\\
+Early vs. gaze & -0.0081 & -0.0706 & 0.0657\\
+Equal vs. early & 0.0014 & -0.0280 & 0.0353\\
+Equal vs. stack & 0.0494 & -0.0616 & 0.1581\\
+Visual weight vs. equal & 0.0011 & -0.0076 & 0.0271\\
+Visual vs. joint weights & 0.0036 & -0.0008 & 0.0282\\
+Visual weight vs. early & 0.0025 & -0.0248 & 0.0462\\
+Quality early vs. early & -0.0119 & -0.0596 & 0.0169\\
+Proxy stack vs. stack & 0.0180 & -0.0222 & 0.0628\\
+Visual weight vs. prevalence & 0.0137 & -0.0316 & 0.1194\\
+\bottomrule\end{tabularx}}\end{table}
+
+\begin{table}[htbp]\centering\caption{Paired changes in pooled AUROC. The behavior-augmented stack is compared with the learned two-input stack.}\label{tab:pairedauroc}
+{\small\setstretch{1.09}\setlength{\tabcolsep}{4.5pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}\toprule
+First method minus comparator & Difference & Lower 2.5\% & Upper 97.5\%\\\midrule
+Audio vs. gaze & -0.0977 & -0.3035 & 0.1064\\
+Early vs. audio & 0.0669 & -0.0663 & 0.1971\\
+Early vs. gaze & -0.0308 & -0.1343 & 0.0669\\
+Equal vs. early & 0.0035 & -0.0384 & 0.0483\\
+Equal vs. stack & 0.2145 & -0.0070 & 0.4175\\
+Visual weight vs. equal & -0.0070 & -0.0267 & 0.0099\\
+Visual vs. joint weights & 0.0035 & -0.0041 & 0.0122\\
+Visual weight vs. early & -0.0035 & -0.0506 & 0.0448\\
+Quality early vs. early & -0.0250 & -0.0855 & 0.0366\\
+Proxy stack vs. stack & 0.0866 & 0.0041 & 0.1750\\
+Visual weight vs. prevalence & 0.0349 & -0.1070 & 0.1762\\
+\bottomrule\end{tabularx}}\end{table}
+
+\begin{table}[htbp]\centering\caption{Paired changes in Brier score. Five decimal places retain the small difference between the two weighting rules.}\label{tab:pairedbrier}
+{\small\setstretch{1.09}\setlength{\tabcolsep}{4.5pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}\toprule
+First method minus comparator & Difference & Lower 2.5\% & Upper 97.5\%\\\midrule
+Audio vs. gaze & -0.00460 & -0.02331 & 0.01338\\
+Early vs. audio & 0.01638 & -0.00108 & 0.03732\\
+Early vs. gaze & 0.01178 & -0.00258 & 0.02731\\
+Equal vs. early & -0.01795 & -0.03457 & -0.00423\\
+Equal vs. stack & -0.00649 & -0.01738 & 0.00475\\
+Visual weight vs. equal & -0.00014 & -0.00092 & 0.00061\\
+Visual vs. joint weights & -0.00026 & -0.00056 & -0.00001\\
+Visual weight vs. early & -0.01809 & -0.03494 & -0.00419\\
+Quality early vs. early & 0.00615 & -0.00352 & 0.01595\\
+Proxy stack vs. stack & 0.00950 & -0.00308 & 0.02657\\
+Visual weight vs. prevalence & 0.00391 & -0.00415 & 0.01208\\
+\bottomrule\end{tabularx}}\end{table}
+
+The visual-weighted versus early Brier interval excludes zero under this conditional resampling. The corresponding two-sided Wilcoxon signed-rank statistic applied to per-child squared-error differences yielded $p=0.0822$. The procedures summarize different aspects of the paired errors. The percentile interval concerns differences in the mean. A signed-rank test uses signs and ranks of differences and carries its own assumptions. The study therefore emphasizes the estimated difference and its uncertainty, alongside the more informative equal-average control for the effect of weighting itself.
+
+\section{Sensitivity to class counts}
+\begin{table}[htbp]\centering\caption{Sensitivity of the AP interval to outcome stratification. Both intervals use 10,000 resamples of the fixed held-out scores.}\label{tab:strat}
+{\small\setstretch{1.09}\setlength{\tabcolsep}{4.5pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}\toprule
+Model & Stratified 95\% interval & Unstratified 95\% interval\\\midrule
+Training prevalence & 0.1775--0.2434 & 0.1175--0.2809\\
+Gaze only & 0.1740--0.2940 & 0.1325--0.3313\\
+Audio only & 0.1530--0.3733 & 0.1201--0.3900\\
+Early fusion & 0.1667--0.3009 & 0.1268--0.3310\\
+Masked early fusion & 0.1667--0.3009 & 0.1268--0.3310\\
+Learned stack & 0.1282--0.2546 & 0.0943--0.2719\\
+Equal averaging & 0.1675--0.3079 & 0.1264--0.3382\\
+Visual and acoustic weighting & 0.1648--0.3065 & 0.1243--0.3368\\
+Visual weighting & 0.1659--0.3196 & 0.1258--0.3466\\
+Quality-augmented early fusion & 0.1597--0.2719 & 0.1193--0.3037\\
+Behavior-augmented stack & 0.1393--0.2721 & 0.1057--0.2977\\
+\bottomrule\end{tabularx}}\end{table}
+
+For audio, allowing prevalence to vary expands the AP interval from 0.1530--0.3733 to 0.1201--0.3900. For visual weighting it expands from 0.1659--0.3196 to 0.1258--0.3466. A bootstrap centered on twenty observed cases cannot describe all conditions in a population with substantially different ascertainment or prevalence. The unstratified analysis is a sensitivity check within the empirical sample distribution.
+
+The Brier skill values in Table~\ref{tab:cal} use the held-out training-prevalence reference. The formula is $1-B_{\rm model}/B_{\rm ref}$. An in-sample constant equal to the prevalence of all 106 children would yield $0.188679(1-0.188679)\simeq0.15308$. Although this is close to the fold-training reference, using the full cohort to define a prediction for every test child would violate the prediction-time boundary. The reported reference was generated separately within each training split.

@@ -1,5 +1,7 @@
 # MSc Thesis Complete Synthesis Report (Steps 1–18)
 
+The [full-length thesis report](../papers/msc_thesis/thesis.pdf) incorporates the November 23 validation corrections. The November 18 synthesis below is retained as a historical record.
+
 **Finalized Conservative Thesis Title:**  
 *Reliability- and Availability-Aware Multimodal Learning and Missing-Modality Benchmarking for Early Autism Spectrum Disorder Risk Prediction Using 18-Month ASD-FEAT Observations*  
 *(Working Proposal Title Retained for Provenance: Behavior-Preserving Reliability-Aware Multimodal Learning for Robust Early Autism Spectrum Disorder Risk Prediction Using ASD-FEAT)*

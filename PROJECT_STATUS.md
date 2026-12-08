@@ -1,6 +1,26 @@
 # ASD-Thesis — Complete Progress through Step 18 (Publication Figures & Final Thesis/Paper Synthesis)
 
-_Updated November 18, 2026. All 18 stages (Steps 1–18) of the MSc thesis and conference paper experimental plan are complete and verified against saved artifacts for all 106 fixed-cohort children (`20 ASD`, `86 Not ASD`) and 270 metadata-listed 18-month sessions._
+_Updated November 23, 2026. All 18 stages have been reviewed. The primary predictions reproduced for 106 children (20 ASD, 86 non-ASD) and 270 metadata-listed 18-month sessions. The independent audit below identifies corrections to the earlier stage reports._
+
+## November 23, 2026 · Full-length MSc thesis report
+
+The [45-page thesis PDF](papers/msc_thesis/thesis.pdf) and [editable source bundle](papers/msc_thesis/thesis_source.zip) supersede the November 18 synthesis for thesis reporting. Nine main chapters occupy 34 pages, followed by statistical and reproducibility appendices and a bibliography. The report contains 18 tables, five figures and 14 references.
+
+The writing stage used the November 23 audit, existing out-of-fold probabilities, clean model and subgroup tables, the full robustness summaries and the corrected conference figures. New descriptive calculations from saved outputs include the normalized visual weights, the change from equal averaging, disagreement between the two modality scores, and directions of seed-mean differences across 40 settings. Model fitting was not repeated for manuscript preparation.
+
+Compiled from `papers/msc_thesis/` with `pdflatex -no-shell-escape -disable-installer -interaction=nonstopmode -halt-on-error thesis.tex`. Verified the final 45 rendered pages, resolved references, corrected quantile counts, archive links and the 18 source assets in the ZIP. The thesis uses a general academic layout. An institutional submission template and formal approval pages can be applied when supplied.
+
+## November 23, 2026 · Independent real-data and paper audit
+
+This review supersedes the November 18 assertions about strictly nested score-quantile thresholds, uniform AP gains under modality removal, and the published abstention annotation. The 18-stage workflow produced reproducible primary predictions. A secondary operating-point analysis and several manuscript claims required correction.
+
+- Replayed the source-metadata and archive checks and compared the two local label CSVs byte for byte with the official metadata release. Verified the visual archive and 19 audio hashes, all 270 selected sessions, all 106 children and the 20 positive outcomes. Rebuilt the gaze table byte for byte. An independent NumPy implementation reproduced all eight recording- and child-level audio features within 1e-12.
+- Refit the ten clean models, verified both 424-row inner prediction tables and independently reconstructed all clean/inner scores and 11 pooled metric triples (maximum absolute difference 1.32e-13). Each outer split contained 84–85 training and 21–22 test children. Model comparison used internal CV only. All 81 repository tests passed and 131 historical artifact hashes matched.
+- Replayed the full perturbation benchmark and matched all 7,209 model-condition rows. Replayed Step 17 and matched all eight output CSVs. The historical score-quantile rule used other outer-fold scores influenced by current test children. Using true inner scores gives TN=68, FP=18, FN=17, TP=3 for visual-weighted fusion. The fixed and training-prevalence cutoffs and the primary probability metrics passed independent checks.
+- The training-prevalence reference had Brier 0.1531, compared with 0.1570 for visual weighting, 0.1571 for equal averaging and 0.1751 for concatenation. The historical Step 18 plot hard-coded 26.2 both-missing children at 50% joint removal. The actual 20-seed mean is 24.65. The conference paper copy now uses source-table values.
+- Updated the five-page conference PDF, LaTeX source, bibliography, robustness plot and Overleaf archive under `papers/`. The [stage-by-stage audit and commands](data/audits/conference_review_20261123/README.md) and [independent verification script](data/audits/conference_review_20261123/verify.py) record the evidence, corrections and environment dependency. The historical scripts/results and thesis are earlier versions.
+- Next analysis-release step, subject to approval under the repository change controls, is to fix the Step 17 quantile rule and Step 18 annotation at source, add regression coverage and regenerate into new versioned result directories. External performance and behavior-specific annotation completeness remain open.
+
 
 ## Research target and local setup
 - Predict `asd_36` (`ASD` vs `Not ASD`) using measurements from 18-month ASD-FEAT recordings.

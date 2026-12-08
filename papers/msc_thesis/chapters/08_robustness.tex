@@ -1,0 +1,73 @@
+\chapter{Robustness to missing and degraded modalities}\label{ch:stress}
+\section{What was perturbed}
+The robustness benchmark begins with the same complete child-level table used for the clean analysis. It asks how the models react if a previously measured stream disappears or becomes less informative. Four scenarios remove only the acoustic block, remove only the visual block, remove the two blocks independently, or perturb feature values and quality indicators. The intervention is made on already summarized child features. This is a simulation of lost or corrupted evidence at model input. A microphone that clips intermittently or a face tracker that fails for five seconds could change the preceding summary extraction in ways this design does not represent.
+
+For each affected modality a fixed number of children is drawn without replacement inside each fold, rounding the requested rate times that fold's size. The five nominal rates are 10, 20, 30, 40 and 50\%. The selection procedure does not receive the outcome or expert behavior labels. Within each scenario, rate and seed the multimodal methods are evaluated on identical draws. Independent removal uses separate draws for gaze and audio, allowing the same child to lose both. The simulation covers twenty seeds, 101 through 120. A change between adjacent rates need not be monotonic because the selected children may differ.
+
+In the degradation condition, zero-mean Gaussian noise is added to affected features, using 1.5 times each clean outer-training feature's standard deviation as the noise scale. Affected tracking components and the corresponding acoustic dispersion indicator are multiplied by 0.25 and bounded. This coupling matters: it tells a quality-aware method which stream is likely to have been perturbed. A real device would need to supply an informative quality measurement. The experiment does not evaluate a model that must discover the corruption from unlabeled noisy inputs alone.
+
+\section{Training conditions and fair denominators}
+In the test-only regime, the training set stays clean while the test children experience the selected intervention. That design examines behavior under distribution shift. In the matched regime, training and test partitions both experience the scenario. Early fusion with masks can then learn coefficients for varying availability indicators. When trained clean, the same indicators were constant and could supply no such learned response. In matched degradation, noise scales come from the full outer training partition before the stack's inner fits. Thus the experimental scale includes features of inner validation children while excluding the outer test children.
+
+Nine models were included in the benchmark: the two unimodal regressions, three early methods (plain, masked and quality-augmented), the learned two-input stack, equal averaging and the two quality-weighted averages. The behavior-augmented stack was evaluated in the ten-model clean comparison. Two regimes, four scenarios, five nonzero rates and twenty seeds give 800 perturbation settings. Each setting contributes nine model summaries pooled over the locked folds. The benchmark contains 7,200 perturbed rows and nine clean-reference rows. Counting these as 7,209 independent experiments would greatly overstate the amount of evidence about children.
+
+A method that abstains on a difficult child can look artificially accurate if evaluated only on its own easiest cases. The primary multimodal comparison therefore uses a shared subset with at least one available modality. The number of excluded children is reported separately. Secondary full-cohort calculations for methods that flag an abstention use the training prevalence as an explicit fallback. A prediction obtained by feeding imputed medians into naive early fusion has a different interpretation from an abstention. It remains possible to calculate both, provided their denominators and treatment of missing evidence are explicit.
+
+\section{Single-stream loss}
+With only one modality removed, every child remains assessable by a multimodal average. Its equation then reduces exactly to the surviving modality's probability on the affected children. Clean-trained early fusion uses training medians in the missing block. Its remaining coefficients were estimated jointly with both streams, and need not reproduce the unimodal regression. These are two well-defined responses to the same loss of information. Which is preferable depends on observed error under the specified perturbation.
+
+\begin{table}[htbp]\centering\caption{Mean AP / Brier at 30\% perturbation. Each cell averages 20 seeds. The assessable test subset and masks are identical across methods within each setting.}\label{tab:30}
+{\small\setstretch{1.09}\setlength{\tabcolsep}{4.5pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}lXrrr@{}}\toprule
+Training & Test condition & Early fusion & Equal average & Visual weight\\\midrule
+Clean & Audio removed & 0.2004 / 0.1731 & 0.2054 / 0.1586 & 0.2051 / 0.1584\\
+ & Gaze removed & 0.1931 / 0.1732 & 0.1997 / 0.1584 & 0.1999 / 0.1582\\
+ & Independent removal & 0.2022 / 0.1661 & 0.2028 / 0.1557 & 0.2031 / 0.1555\\
+ & Feature degradation & 0.2127 / 0.2142 & 0.2115 / 0.1689 & 0.2152 / 0.1665\\
+Matched & Audio removed & 0.2079 / 0.1734 & 0.2062 / 0.1589 & 0.2073 / 0.1588\\
+ & Gaze removed & 0.1960 / 0.1738 & 0.1995 / 0.1591 & 0.2003 / 0.1588\\
+ & Independent removal & 0.2028 / 0.1720 & 0.2014 / 0.1586 & 0.2056 / 0.1585\\
+ & Feature degradation & 0.1970 / 0.1873 & 0.1942 / 0.1626 & 0.2001 / 0.1634\\
+\bottomrule\end{tabularx}}\end{table}
+
+Under 30\% test-only gaze removal, visual-weighted late fusion produced AP 0.1999 compared with 0.1931 for early fusion. Their mean Brier scores were 0.1582 and 0.1732. Under matched 30\% audio removal, the AP ordering reversed slightly: early fusion had 0.2079 and visual weighting had 0.2073. Mean Brier still favored visual weighting, 0.1588 versus 0.1734. The latter setting is a direct counterexample to a uniform AP gain under single-stream removal. The difference is small, but its direction matters to the general claim.
+
+Across the 40 regime--scenario--rate combinations, visual weighting had lower \emph{mean} Brier than early fusion in all 40 and higher mean AP in 28. Relative to equal averaging, the same model had lower mean Brier in 31 combinations and higher mean AP in 23. These are counts of directions in the saved seed-averaged summaries. Neighboring rates, regimes and methods share the same children. The counts are descriptive and cannot be used as independent Bernoulli trials to infer a population win probability.
+
+\section{Independent loss and coverage}
+The loss of both modalities has a simple reference calculation. If each were independently unavailable with probability $p$, then $p^2$ of children would have no evidence from either stream. At a nominal rate of 0.5 this gives 26.50 among 106. The implemented sampling design rounds within folds and draws without replacement. The observed mean was 24.65. Table~\ref{tab:cov} distinguishes the empirical count from the simple approximation and shows how coverage changes with the requested rate.
+
+\begin{table}[htbp]\centering\caption{Coverage under independent removal of each modality. Counts are means across 20 masks, so they need not be integers. The probability approximation assumes independent per-child Bernoulli draws and ignores rounding within folds.}\label{tab:cov}
+{\small\setstretch{1.09}\setlength{\tabcolsep}{4.5pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}Xrrrr@{}}\toprule
+Nominal rate & Both missing & Assessable of 106 & Coverage & $106p^2$\\\midrule
+0.10 & 1.30 & 104.70 & 98.8\% & 1.06\\
+0.20 & 3.75 & 102.25 & 96.5\% & 4.24\\
+0.30 & 9.05 & 96.95 & 91.5\% & 9.54\\
+0.40 & 15.90 & 90.10 & 85.0\% & 16.96\\
+0.50 & 24.65 & 81.35 & 76.7\% & 26.50\\
+\bottomrule\end{tabularx}}\end{table}
+
+At 30\% joint removal the mean assessable sample was 96.95 children. At 50\% it fell to 81.35. Consequently an AP measured at the higher rate pertains to a smaller and changing subset. Paired methods within the same setting use the same subset, so a within-setting difference is interpretable. Comparing AP across rates additionally changes who contributes to the metric. At a deployment site with informative dropout, the children who lose both modalities might differ systematically in outcome or behavior. The random-loss experiment cannot quantify that selection.
+
+An audit found that the original plotting script printed a hard-coded value of 26.2 for the 50\% joint-removal condition. The mask and seed tables agreed on 24.65. The figure used in this thesis reads that value from the audited summary. Reporting a decimal is appropriate because it is the mean of twenty integer counts. It is not a statement that any particular run contains a fractional child.
+
+\section{Simulated degradation}
+At 30\% test-only degradation, mean Brier was 0.2142 for early fusion, 0.1689 for equal averaging and 0.1665 for visual weighting. With matched degradation at the same rate, the corresponding means were 0.1873, 0.1626 and 0.1634. The lower Brier of equal averaging in that last comparison is instructive. A quality signal may move weights in the intended direction but still increase average error if the unperturbed alternative is itself inaccurate. Models can also respond differently after fitting on degraded features.
+
+\fig{fig3_missingness_degradation_curves.pdf}{Matched training and test perturbations across five nonzero rates. Points summarize assessable-child AP and Brier. Error bars show one standard error across twenty seeds on the fixed cohort. The clean point is shared across scenarios.}{fig:perturb}
+A rise in AP after corruption is possible. Adding noise can incidentally improve the ranks of a few of the twenty positives. Removing a weakly informative stream can also change the score distribution of both groups. Those possibilities do not imply that corrupting recordings improves clinical measurement. The appropriate summary is the response of each specified algorithm under the controlled mechanism, including both probability error and the coverage at which that error was measured.
+
+\section{Variation between perturbation replicates}
+At a nominal loss rate of 50\%, the matched experiment gave visual weighting a mean AP of 0.2033 with a seed standard deviation of 0.0189 when audio alone was removed. With independent removal of both streams the mean was 0.2173 and the standard deviation rose to 0.0542. A higher mean in the second setting partly reflects that different children remain assessable in each draw. The change in dispersion shows how much the identity of the unavailable children can matter in a cohort with twenty positive outcomes.
+
+\begin{table}[htbp]\centering\caption{Visual-weighted late fusion at 50\% perturbation under matched training and testing. SD denotes the empirical standard deviation across twenty seeds.}
+{\small\begin{tabularx}{\linewidth}{@{}Xrrrr@{}}\toprule
+Test perturbation & Mean AP & AP SD & Mean Brier & Brier SD\\\midrule
+Audio removal & 0.2033 & 0.0189 & 0.1614 & 0.0033\\
+Gaze removal & 0.2144 & 0.0239 & 0.1587 & 0.0027\\
+Independent removal & 0.2173 & 0.0542 & 0.1709 & 0.0147\\
+Feature degradation & 0.2096 & 0.0435 & 0.1626 & 0.0072\\\bottomrule
+\end{tabularx}}\end{table}
+
+The error bars in Figure~\ref{fig:perturb} divide these seed standard deviations by $\sqrt{20}$ to summarize variation in the estimated mean over masks. They cannot be read as subject-level confidence limits for a new clinic. Reporting the seed standard deviation here makes the distinction visible for an individual simulated realization, whose performance can depart appreciably from the twenty-seed mean.

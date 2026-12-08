@@ -1,0 +1,102 @@
+\chapter{Clean-cohort results}
+\section{How much signal did each modality carry?}
+The strongest AP point estimate among the ten models came from audio alone (0.2122), whereas gaze alone gave the highest AUROC (0.5645). Neither modality had both advantages. Table~\ref{tab:clean} gives every clean model on the same children. The cohort prevalence of 20/106, or 0.1887, is the reference level for a constant precision baseline. A training-prevalence predictor takes two slightly different values across the five folds and has pooled AP 0.1873. Reporting its actual score avoids treating that baseline as exactly constant.
+
+\begin{table}[htbp]\centering\caption{Clean-cohort performance on 106 held-out children. The interval accompanying AP is the child-stratified 95\% bootstrap interval. The reference uses only the training outcomes.}\label{tab:clean}
+{\small\setstretch{1.09}\setlength{\tabcolsep}{4.5pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}Xrrrr@{}}\toprule
+Model or reference & AP & 95\% interval & AUROC & Brier\\\midrule
+Training prevalence & 0.1873 & 0.1775--0.2434 & 0.4953 & 0.1531\\
+Gaze only & 0.2067 & 0.1740--0.2940 & 0.5645 & 0.1633\\
+Audio only & 0.2122 & 0.1530--0.3733 & 0.4669 & 0.1587\\
+Early fusion & 0.1986 & 0.1667--0.3009 & 0.5337 & 0.1751\\
+Masked early fusion & 0.1986 & 0.1667--0.3009 & 0.5337 & 0.1751\\
+Learned stack & 0.1506 & 0.1282--0.2546 & 0.3227 & 0.1636\\
+Equal averaging & 0.1999 & 0.1675--0.3079 & 0.5372 & 0.1571\\
+Visual and acoustic weighting & 0.1974 & 0.1648--0.3065 & 0.5267 & 0.1573\\
+Visual weighting & 0.2010 & 0.1659--0.3196 & 0.5302 & 0.1570\\
+Quality-augmented early fusion & 0.1867 & 0.1597--0.2719 & 0.5087 & 0.1812\\
+Behavior-augmented stack & 0.1686 & 0.1393--0.2721 & 0.4093 & 0.1731\\
+\bottomrule\end{tabularx}}\end{table}
+
+The paired difference in AP for audio minus gaze was $+0.0056$ with a stratified 95\% interval from $-0.1045$ to $+0.1623$. This interval allows meaningful differences in either direction. Audio's AUROC was 0.4669 with interval 0.3105--0.6215. Gaze's AUROC interval was 0.4424--0.6849. Thus even the direction of the overall pairwise ranking advantage over chance was uncertain for either stream in isolation. The high end of the audio AP interval should not be read as an attainable performance target.
+
+A descriptive check of the pooled scores makes the apparent disagreement between metrics tangible. The ten highest audio scores contained two positive children, and the twenty highest contained three. The ten highest gaze scores contained none, although gaze had the better overall AUROC. AP depends on the precision at ranks where positives occur, whereas AUROC counts orderings across all positive--negative pairs. Extreme ranks can therefore matter differently from the middle of the ranking. These post hoc counts illustrate the observed curves. Selecting a number of children to act on using these counts would be a new, test-informed decision.
+
+\fig{fig1_clean_pr_and_roc_curves.pdf}{Pooled precision--recall and ROC curves for selected models. The positive prevalence supplies the horizontal precision reference. All curves use one score per child.}{fig:curves}
+
+\section{What changes when the predictions are pooled?}
+Fold~2 is instructive. It contained four ASD outcomes like every other fold, but the audio AUROC was 0.1029. In the same fold the visual-weighted AUROC was 0.3088. These estimates have coarse resolution because there are only $4\times17=68$ positive--negative pairs in that test set. A single positive changing its order relative to several negatives can noticeably alter the estimate. There is no basis for labeling these four children a distinct phenotype or treating the fold as erroneous on the grounds of poor ranking.
+
+\begin{table}[htbp]\centering\caption{Variation across the five fixed folds. AP is calculated using the four ASD outcomes within each test fold. All methods in a row see the same test children.}\label{tab:fold}
+{\small\setstretch{1.09}\setlength{\tabcolsep}{4.5pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}Xrrrrr@{}}\toprule
+Fold & Test $n$ & Gaze AP & Audio AP & Visual-weighted AP & Weighted AUROC\\\midrule
+1 & 22 & 0.2917 & 0.2792 & 0.3235 & 0.6111\\
+2 & 21 & 0.2246 & 0.1356 & 0.1690 & 0.3088\\
+3 & 21 & 0.2031 & 0.4101 & 0.2131 & 0.4412\\
+4 & 21 & 0.2923 & 0.2853 & 0.3048 & 0.6912\\
+5 & 21 & 0.2623 & 0.4250 & 0.5026 & 0.6912\\
+\bottomrule\end{tabularx}}\end{table}
+
+The mean fold AP for gaze was 0.2548, appreciably higher than pooled AP 0.2067. Visual weighting reached AP 0.5026 in the fifth fold while its pooled AP was only 0.2010. The highest fold result is particularly sensitive to which of four children occupies a top rank. It cannot stand in for model performance across all participants. Likewise, treating the five fold APs as independent replicates for a confidence interval would ignore overlap in their training sets. The child-level bootstrap and paired comparisons answer a better specified, though still conditional, uncertainty question.
+
+\section{Separating the effects of averaging and weighting}
+The fourteen-feature early model had Brier 0.1751. Its masked counterpart produced effectively identical clean probabilities because the masks had no variation. Equal averaging produced Brier 0.1571. This reduction is consistent with the narrower probability range of the average and the different way the two predictors use the data. The early model estimates all fourteen effects conditional on the others. Equal averaging estimates two separate fits and takes a convex combination. It is possible for them to rank children similarly yet assign quite different probabilities.
+
+The exact squared-error identity from Chapter~5 helps quantify this result without assuming a mechanism. On these held-out scores the mean component Brier was about 0.1610. One quarter of the mean squared disagreement between component probabilities was 0.00387. Subtracting it gives the observed equal-average score of approximately 0.1571. This accounts for the gain over the \emph{mean component error}. It does not decompose the difference from early concatenation, which produces a different fitted probability vector.
+
+Visual weighting reduced Brier by 0.01809 relative to concatenation (paired interval $-0.03494$ to $-0.00419$ for weighted minus early). The incremental difference relative to equal averaging was only $-0.00014$ (interval $-0.00092$ to $+0.00061$). The corresponding AP difference was $+0.00110$ (interval $-0.00760$ to $+0.02711$). The evidence that the averaging strategy reduced error relative to concatenation is much stronger here than the evidence for an incremental gain from tracking weights.
+
+The measured weights explain how similar the two averages are. Across the 106 children the visual reliability values ranged from about 0.667 to 0.953, with median 0.8468. With audio fixed at weight one, normalization gives the visual prediction a share between 0.4000 and 0.4880, with median 0.4585. The median absolute change from equal averaging was 0.0028 in probability and the largest was 0.0217. Thus the intervention in the clean data was modest even for the lowest measured quality. A comparison of these two methods provides limited evidence about how a much wider quality range might affect performance.
+
+\section{Behavior proxies and the learned stack}
+The bounded face-looking estimator had mean absolute error (MAE) 0.0631 and root mean squared error (RMSE) 0.0931 on held-out encoded rates. Using the relevant training-fold mean instead gave RMSE 0.0996. Relative to that reference the explained fraction of squared error was 0.1267. The analogous acoustic estimator had MAE 0.0696 and RMSE 0.1085, compared with 0.0900 for its training-mean reference. Its relative explained fraction was $-0.4520$. These are errors in fractions of coded frames, measured on the visually valid denominator of the auxiliary task.
+
+The two outcomes show why using a bounded predictor is insufficient. Mapping a score through an inverse logit guarantees a value in $(0,1)$ but cannot supply information missing from the acoustic summaries. The face-looking proxy captured some variation in the encoded target. The acoustic proxy incurred more squared error than a simple mean. Neither result establishes accuracy on human-verified behavior-specific absences, for which the data lacked a reference.
+
+The unconstrained two-input stack had AP 0.1506 and AUROC 0.3227. Table~\ref{tab:stack} shows how the learned weights varied across training partitions. Four of the five acoustic coefficients were negative. The lone positive one occurred in the partition with inner acoustic AUROC above 0.6. These are standardized coefficient signs, conditional on the other input. Their pattern is consistent with instability in the conditional association. Establishing which observations caused that instability would require a separate influence analysis.
+
+\begin{table}[htbp]\centering\caption{Standardized logistic stacking coefficients and the ranking signal used to fit them. Inner AUROCs use only the current outer training children.}\label{tab:stack}
+{\small\setstretch{1.09}\setlength{\tabcolsep}{4.5pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}Xrrrr@{}}\toprule
+Outer fold & Visual coef. & Audio coef. & Inner gaze AUROC & Inner audio AUROC\\\midrule
+1 & -0.1736 & -0.1678 & 0.4798 & 0.4936\\
+2 & 0.1867 & 0.4200 & 0.6250 & 0.6178\\
+3 & 0.0121 & -0.2478 & 0.5761 & 0.4139\\
+4 & 0.0325 & -0.4009 & 0.6268 & 0.3668\\
+5 & -0.0927 & -0.5108 & 0.5553 & 0.3460\\
+\bottomrule\end{tabularx}}\end{table}
+
+Adding the two estimated behavior rates and the quality-weighted risk score to the base scores raised the stack's AP to 0.1686 and its AUROC to 0.4093. Its Brier error increased to 0.1731. The paired AUROC difference versus the two-input stack was about $+0.0866$, with interval $+0.0041$ to $+0.1750$. This narrow comparison uses a weak comparator and changes three inputs together. It gives no estimate of the isolated causal value of predicting either behavior. Simpler fixed averaging still had higher point AP and lower Brier error.
+
+\section{Probability error and calibration}
+The training-prevalence reference achieved Brier 0.1531, the lowest point error in the clean comparison. Only two predictions were available to it, $16/84$ and $16/85$. The result sets a demanding operational standard for the more elaborate models. A method can improve ranking slightly yet make more errors in the magnitude of its probabilities. Visual weighting had a Brier skill score of approximately $-0.026$ relative to this reference. Its paired excess error of 0.00391 had a 95\% interval spanning $-0.00415$ to $+0.01208$.
+
+\begin{table}[htbp]\centering\caption{Calibration diagnostics on held-out predictions. Brier skill equals one minus the model Brier score divided by the training-prevalence reference error. A negative value indicates greater mean squared error than that reference.}\label{tab:cal}
+{\small\setstretch{1.09}\setlength{\tabcolsep}{4.5pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}Xrrrrr@{}}\toprule
+Model & Min. $p$ & Max. $p$ & 5-bin ECE & Slope & Skill\\\midrule
+Training prevalence & 0.188 & 0.190 & 0.056 & 0.680 & 0.000\\
+Gaze only & 0.014 & 0.674 & 0.096 & 0.262 & -0.067\\
+Audio only & 0.051 & 0.487 & 0.075 & -0.271 & -0.037\\
+Early fusion & 0.008 & 0.868 & 0.126 & 0.093 & -0.144\\
+Masked early fusion & 0.008 & 0.868 & 0.126 & 0.093 & -0.144\\
+Learned stack & 0.096 & 0.415 & 0.129 & -1.927 & -0.069\\
+Equal averaging & 0.076 & 0.457 & 0.066 & 0.148 & -0.026\\
+Visual and acoustic weighting & 0.080 & 0.445 & 0.057 & 0.097 & -0.027\\
+Visual weighting & 0.081 & 0.445 & 0.057 & 0.116 & -0.026\\
+Quality-augmented early fusion & 0.008 & 0.874 & 0.108 & 0.051 & -0.184\\
+Behavior-augmented stack & 0.040 & 0.852 & 0.116 & -0.565 & -0.131\\
+\bottomrule\end{tabularx}}\end{table}
+
+The early-fusion probabilities reached roughly 0.87 at the high end, while the visual-weighted probabilities ranged from 0.081 to 0.445. Five-bin expected calibration error (ECE) fell from 0.1256 for early fusion to 0.0572 for visual weighting. Each bin contains only about 21 or 22 children, so a single outcome changes the observed bin frequency by roughly five percentage points. The nearly constant prevalence reference has many tied predictions. Splitting such ties into equal-count bins makes the bin-specific display for that reference especially dependent on the binning convention.
+
+Calibration slopes were estimated by regressing outcome on the logit of pooled held-out scores. The slope was approximately 0.116 for visual weighting. A slope near one would be expected for a well-scaled forecast under that diagnostic, but reliable estimation needs enough events and a sufficient range of scores. These slopes summarize the evaluation cohort. They were not used to recalibrate the same test probabilities and then claim improved held-out accuracy. Figure~\ref{fig:bootstrap} shows how much uncertainty remains even before accounting for a fresh training sample.
+
+\fig{fig2_bootstrap_confidence_intervals.pdf}{Outcome-stratified percentile intervals from 10,000 resamples of the same 106 held-out score--outcome pairs. The Brier reference uses the fold-specific training prevalence.}{fig:bootstrap}
+
+\section{Which comparator answers the research question?}
+Three numerical comparisons illustrate how the choice of reference changes the empirical conclusion. Against early fusion, visual weighting reduced Brier error by about 10.3\% of the early model's error. Against equal averaging, the reduction was about 0.09\%. Against training prevalence, visual weighting increased mean squared error by about 2.55\%. Each percentage uses the named comparator as its denominator. The first comparison measures the combined change in architecture and weighting. The second isolates the weighting rule using the same base predictions. The third asks whether measuring the child improves on a forecast that uses no individual features.
+
+The uncertainty of a difference must likewise be obtained for that difference. Individual Brier intervals for two methods can overlap even when a paired interval excludes zero, because they make predictions for the same children. Pairing removes some common variation in which children are resampled. It does not protect against optimistic selection of a favored comparison after looking at many candidates. Appendix A lists all eleven recorded contrasts so that a result singled out in the discussion can be placed in context.

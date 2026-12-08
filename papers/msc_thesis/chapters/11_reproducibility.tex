@@ -1,0 +1,42 @@
+\chapter{Reproducibility and evidence trail}
+\section{From source release to a child probability}
+The independent verification conducted on 23 November 2026 checked the two label CSV files against the official metadata archive byte for byte. It recomputed archive digests, replayed the gaze extraction, and used an independent NumPy implementation to decode the selected audio arrays and reconstruct their summaries. The gaze child table reproduced byte for byte. All eight recording- and child-level audio summaries agreed to absolute tolerance $10^{-12}$. These checks address a different question from passing unit tests: they establish that the actual local release files produced the feature values entering the models.
+
+The clean outcome models and inner predictions were reconstructed separately using the saved child assignments. The largest absolute difference across checked predictions and pooled metric triples was $1.32\times10^{-13}$. Each of the two inner prediction files contained 424 rows, the sum of the five outer training-set sizes. A check on row count alone would be insufficient, so the audit also compared each training child's identifier and inner fold, and checked that the outer held-out children were absent. The real-data replay matched the benchmark's 7,209 seed/model rows, 801 mask rows and 360 aggregate rows, together with all nine clean reference rows.
+
+All 131 checksums listed in historical artifact manifests matched. The full repository unit-test suite reported 81 passing tests. The fixture tests exercise implementation behavior in controlled cases. Replaying the archived Step 17 script also reproduced all eight historical statistical CSVs, including the mislabeled score-quantile result. Reproducibility of that table demonstrated why numerical agreement needs a separate inspection of information flow. The independently corrected operating points in Table~\ref{tab:quant} are authoritative for the score-quantile analysis here.
+
+\begin{table}[htbp]\centering\caption{Stage-level evidence and the corresponding boundary of interpretation.}\label{tab:stages}
+{\small\setstretch{1.12}\begin{tabularx}{\linewidth}{@{}lXX@{}}\toprule
+Stage & Artifact or operation & Interpretation\\\midrule
+1--2 & Metadata inspection and child cohort join & Eligibility, targets and session denominators\\
+3--4 & Visual archive coverage and one-member schema inspection & File matches and supported sample columns\\
+5--6 & All-session behavior counts and coverage review & Encoded negatives, unresolved verified absence\\
+7--8 & Gaze features, fixed folds and held-out probabilities & Baseline on individual children\\
+9--10 & Audio inventory, hashes, full payload checks and features & Numerical suitability on selected recordings\\
+11--12 & Acoustic, early and late fusion fits & Matched clean predictions\\
+13--14 & Tracking indicators and cross-fitted encoded behavior rates & Indicators and estimated auxiliary targets\\
+15--16 & Quality-conditioned models and perturbation benchmark & Clean and simulated partial observations\\
+17--18 & Uncertainty, cutoffs, subgroup diagnostics and figures & Conditional inference and reporting\\\bottomrule
+\end{tabularx}}\end{table}
+
+\section{Inputs, software and correction precedence}
+The audit entry point is \path{data/audits/conference_review_20261123/verify.py}. The accompanying \path{README.md} in that directory records commands, implementation details, hash evidence and the six corrected score-quantile confusion matrices. The original fold manifest is \path{data/results/visual_baseline_18m_v2/fold_assignments.csv}. This is the join authority for model comparisons. Regenerating a new stratified split with the same number of cases per fold would not guarantee preservation of the paired experiment.
+
+The project modeling environment used Python 3.11.9 and scikit-learn 1.7.2. The Step 11 environment audit includes the hash-locked package list. Parquet reading additionally requires PyArrow, which the verification environment resolved from the existing upstream checkout. The original Steps 9--10 used a standard-library implementation before the modeling environment was restored. Those paths explain how an independent NumPy implementation could check the same feature specification without sharing the original numeric extraction code.
+
+The inputs for the clean tables in this report were the saved child bootstrap, calibration, paired-contrast and subgroup CSVs under \path{data/results/statistical_uncertainty_ablations_18m_v1/}. The perturbation tables came from \path{data/results/missingness_benchmark_18m_v1/perturbation_summary_metrics.csv}. Descriptive rank counts, the averaging identity and normalized weight ranges were calculated from saved child probabilities. Figure~\ref{fig:perturb} uses the corrected conference-paper copy. The score-quantile analysis uses the independent audit. These two sources take precedence over the November 18 threshold CSV and the corresponding hard-coded label in the original plotting script.
+
+To reproduce the numerical verification in an environment with the release files available, run the following from the repository root:
+\begin{quote}\small
+\path{.venv/Scripts/python.exe} \texttt{-B -u}\\
+\path{data/audits/conference_review_20261123/verify.py}
+\end{quote}
+The two lines above form one invocation. The independent script checks artifact hashes and compares predictions before streaming the audio archive parts. The source archives and historical output directories should be treated as inputs. Replaying a stage into a fresh output directory preserves the original evidence for comparison.
+
+\section{Checks for reproducing the paired comparison}
+A reproducer can localize a discrepancy by following the order of dependence. First compare identifiers and targets before any model fit. There should be 106 unique child identifiers, one target per child and four positives in each held-out fold. Then compare the full session stems and the six visual and eight acoustic summaries. Matching pooled AP alone cannot diagnose a failed feature join, since different probability vectors can have the same rank ordering.
+
+Next compare the inner rows within each outer partition. Each should correspond to exactly one training child and indicate the fold excluded when producing that score. Compare outer probabilities before comparing secondary metrics. A difference in probabilities can result from different scaling or solver behavior. A difference confined to classifications with matching probabilities directs attention to the cutoff, tie convention or fold-specific prevalence. This distinction was material to the Step 17 correction.
+
+Finally compare assessable counts and mask keys before interpreting a difference under modality loss. The keys are regime, scenario, rate, seed and model for the benchmark rows. A joint-loss result that retains all 106 children in an assessable-only comparison has likely used fallback probabilities or a different denominator. Checking the count against the mask audit can identify this error even when the rounded Brier scores look similar. These tests reconstruct the route from a release member to a reported number and distinguish disagreement about an algorithm from disagreement about which evidence entered it.

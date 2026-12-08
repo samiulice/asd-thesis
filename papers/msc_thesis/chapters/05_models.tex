@@ -1,0 +1,60 @@
+\chapter{Models and validation design}
+\section{Fixed child folds and information boundaries}
+All analyses reuse the stratified fivefold child assignments from the gaze pilot. The original split used seed 42. Every subsequent method joins its rows to that saved manifest by child identifier. Sorting two independent tables in their current order is insufficient because a missing row, duplicated child or alternative sort convention could pair one child's features with another's target. As a precondition for fitting, the independent check compared identifier sets, fold membership and outcomes and required one unique row per child.
+
+Each outer fold supplies four ASD outcomes for evaluation. The first fold contains 22 children and the other four contain 21 each. The first training set consequently contains 84 children and the other training sets contain 85. In all five cases there are 16 positive training outcomes. The same child contributes to training in four outer fits and to testing in one. The resulting 106 predictions estimate how well a specified procedure generalizes to a held-out child in this cohort under this training size. They do not represent five independent trials of a final model.
+
+For a concrete example, consider the 22 children assigned to the first fold. None of their feature values or outcomes determines an imputation median, a scaling parameter or a regression coefficient for their predictor. The other 84 children supply every fitted parameter. When stacking is required, those 84 are partitioned according to their four existing fold labels. Each inner predictor is fitted on 63 children and scores the remaining 21. Thus each of the 84 training rows has a base score from a model that saw neither that row nor the outer test fold. Base models are then fitted on all 84 training children to score the 22 held out. The meta-model, fitted on the 84 inner prediction rows, consumes those new base scores.
+
+There is no need to reserve a permanent validation cohort to fit these fixed low-dimensional baselines. A permanent validation cohort and an inner validation fold are different allocations of information. The inner folds here generate stacking inputs or determine an optional score cutoff. The outer folds evaluate the prespecified procedures. Selecting the best-looking procedure after examining all outer results still requires an independent evaluation to estimate its performance as a selected winner.
+
+\section{Unimodal and early fusion models}
+For a standardized feature vector $x$, logistic regression estimates
+\[
+ \hat p(x)=\{1+\exp[-(\beta_0+x^\mathsf{T}\beta)]\}^{-1}.
+\]
+The models use an $L_2$ penalty with $C=1$, the L-BFGS optimizer, and up to 1,000 iterations. The pipeline first imputes featurewise training medians, then fits a standard scaler, then fits regression on the training outcomes \cite{sklearn}. Standardization matters because a unit of variation in a stored mel-group summary has a different scale from a unit of a gaze coordinate. Estimating the scaler before splitting would allow held-out measurements to alter the regularized fit even without exposing their labels.
+
+The gaze-only and audio-only regressions use the six and eight features defined previously. Early concatenation fits one regression to all fourteen. Masked early fusion adds an availability flag for each of the fourteen features and one flag for each modality, giving thirty columns. On the clean cohort all sixteen added columns are constant. After training-fold centering they provide no discrimination. Equality of the clean early and masked results is therefore a design check. Their behavior can diverge when training includes missing blocks and the flags vary.
+
+A second early-fusion variant adds eight availability and quality fields to the fourteen features. These are the two modality availability indicators, the tracked fraction, OpenFace success on valid frames, mean and IQR of confidence on valid frames, the fraction of mel groups with positive IQR, and mean group IQR. This representation tests whether a logistic model can use those measurements directly. It gives the classifier information beyond the plain fourteen features. A gain or loss relative to concatenation consequently reflects both the additional information and the fitted coefficients.
+
+\section{Probability averaging and weighting}
+Let $p_{vi}$ and $p_{ai}$ denote predictions by the visual and acoustic regressions for child $i$. Let $a_{vi}$ and $a_{ai}$ indicate their availability. The general weighted average used here is
+\[
+ p_{Fi}=\frac{a_{vi}r_{vi}p_{vi}+a_{ai}r_{ai}p_{ai}}
+ {a_{vi}r_{vi}+a_{ai}r_{ai}} .
+\]
+With unit reliability weights this is equal averaging. With the tracking composite and unit acoustic weight it is visual weighting. A third variant uses the acoustic spread heuristic as well. The equation is evaluated when the denominator is positive. A single available modality then receives all the weight regardless of its positive reliability value. If neither modality is available the average is undefined and the procedure records an abstention.
+
+The magnitude of any change from equal averaging depends jointly on reliability and disagreement. With both modalities present, let $w=r_v/(r_v+r_a)$. Then
+\[
+ p_F-\tfrac12(p_v+p_a)=(w-\tfrac12)(p_v-p_a).
+\]
+Even a visibly lower tracking score makes no difference if the two probabilities agree. Conversely, weights near equality can matter for a few cases with markedly different modality scores. This identity explains why a descriptive difference in tracking quality across children does not guarantee a meaningful difference in prediction error.
+
+Averaging has another consequence for squared error. For any single binary outcome $y$, the error of the equal average satisfies
+\[
+ \left(\frac{p_v+p_a}{2}-y\right)^2
+ =\frac{(p_v-y)^2+(p_a-y)^2}{2}
+ -\frac{(p_v-p_a)^2}{4}.
+\]
+The last term is nonnegative and depends on disagreement. Equal averaging can therefore improve on the mean of the two component errors without demonstrating that tracking quality carries useful predictive information. Whether it improves on the best component, early concatenation or the prevalence reference is a separate empirical comparison.
+
+\section{Learned stacks and auxiliary behavior estimates}
+Standard stacking trains a second logistic regression on two inner-held-out modality probabilities \cite{wolpert}. There is no sign constraint on the fitted coefficients. A training partition in which higher audio scores tend to occur in non-ASD children can yield a negative acoustic coefficient. Such an estimate may be unstable when the entire outer training partition contains only sixteen positives. Imposing equal weights avoids fitting this second-stage relation. It also gives up the ability to learn a genuine and stable difference in modality usefulness.
+
+The auxiliary regressions address a different target. For each session, the fraction of visually valid frames carrying the positive behavior code defines an encoded rate. The child target averages the session rates equally. Gaze features predict the face-looking rate, and acoustic features predict the vocalization rate. Rates are clipped to $[10^{-4},1-10^{-4}]$ before a logit transformation. An imputer and scaler fit on the training children precede ridge regression with $\alpha=1$. Applying the inverse logit yields a bounded predicted rate. In particular, the acoustic estimator learns a rate defined on visually valid frames. Calling it a probability that an audible vocalization occurred would add an unsupported interpretation.
+
+The behavior-augmented stack uses five meta-features: the two modality risk scores, their quality-weighted combined score, the predicted face-looking rate multiplied by its visual weight, and the predicted vocalization rate multiplied by its acoustic weight. Both sets of learned inputs, risk scores and auxiliary rates, are cross-fitted for outer training rows. Expert rates of a held-out child are used only to evaluate the auxiliary regressions. Even a perfectly cross-fitted predictor can perform poorly when its target is noisy or its representation omits important context. Cross-fitting addresses information flow, while model adequacy remains an empirical matter.
+
+\section{Metrics and uncertainty}
+AP sums precision over increments in recall. For distinct score thresholds $k$ in descending order,
+\[
+ \mathrm{AP}=\sum_k (\mathrm{recall}_k-\mathrm{recall}_{k-1})\,\mathrm{precision}_k.
+\]
+The calculation handles tied scores together. AUROC estimates the probability that a randomly chosen positive child receives a higher score than a randomly chosen negative child, with half-credit for ties. The Brier score is $N^{-1}\sum_i(p_i-y_i)^2$ \cite{saito,brier}. Lower Brier error can result from less extreme estimates, better ranking or better agreement between estimates and observed frequencies. It cannot establish calibration on its own.
+
+Pooled AP is computed once across the 106 held-out predictions. A mean of five fold AP values is a different statistic. Within each fold recall moves in steps of one quarter and the rankings involve at most 22 children. In the pooled calculation, scores from five fitted models enter a common ordering. A within-fold estimate can rank its own cases well while placing their scores below many noncases in another fold. Both scales are reported where they assist interpretation, with pooled AP designated primary.
+
+The fixed threshold of 0.5 and the training-prevalence rule give confusion counts, sensitivity, specificity, F1 and Matthews correlation coefficient (MCC). The evaluation also describes calibration with five equal-count bins and a logistic calibration slope. Bootstrap intervals use 10,000 child resamples and seed 42. The main stratified calculation holds the class counts at 20 and 86. An unstratified sensitivity calculation allows prevalence to vary. Each paired comparison resamples the same child indices for both methods. All scores remain fixed in these resamples \cite{efron}. Consequently, the intervals quantify uncertainty in the empirical score--outcome pairs conditional on the fitted procedures, not all variability from future refitting or model selection.

@@ -1,0 +1,38 @@
+\chapter{Data provenance and the analytic cohort}
+\section{Release structure and data lineage}
+The source release provides extracted features and expert behavior codes, rather than identifiable raw audio or video \cite{dataset}. Two label files define the study population. The subject file has 909 rows for 318 children across visits. The session file contains 1,675 recording rows across visits. Only the subject-level \field{asd_36} field supplies the outcome in this thesis. A child's identifier links the two tables, while the complete recording stem links a session to its feature files. The distinction matters because a child can contribute multiple visits, and a single visit can include several interaction partners.
+
+The raw evidence has three levels. At the release level, cryptographic digests identify the downloaded resources. At the recording level, the filename and header establish that a particular session has a feature table or array of the expected structure. At the measurement level, decoding establishes which values are usable for a specified calculation. Each check answers a different question. A matching checksum does not show that an interaction was audible. An array with the right shape does not establish which participant produced the signal. A nonempty visual file can still contain untracked frames.
+
+For the November verification, the subject and session CSVs were compared byte for byte with the files in the official metadata archive. The digest of the visual archive and all 19 compressed audio parts agreed with the release manifest, whose digest matched the Zenodo listing. These checks give a basis for referring to real ASD-FEAT measurements throughout the modeling results. The perturbations in Chapter~\ref{ch:stress} are generated changes to these measured features. The unit-test fixtures used to check error handling played no part in estimating predictive performance.
+
+\section{Eligibility and pairing}
+A child needed an 18-month subject record, at least one listed 18-month session, and a consistent recognized 36-month outcome across their subject records. Joining before grouping can multiply outcome rows. The implementation first checks outcome consistency per child and then retains only the distinct eligible children. For each session, the child and age encoded in the filename must agree with the metadata. The partner suffix is preserved when matching archives. Matching only a child and visit would permit one partner's audio to be paired with another partner's visual features.
+
+\begin{table}[htbp]\centering\caption{From release metadata to the paired analytic cohort. Counts in consecutive rows refer to the unit shown and should not all be subtracted from one another.}\label{tab:flow}
+\begin{tabularx}{\linewidth}{@{}Xlr@{}}\toprule
+Eligibility or coverage check & Unit & Count\\\midrule
+Present in subject metadata across visits & children & 318\\
+Have an 18-month subject record & children & 117\\
+Have that record and a listed 18-month session & children & 106\\
+Eligible with ASD outcome at 36 months & children & 20\\
+Eligible with non-ASD outcome at 36 months & children & 86\\
+Predefined 18-month recordings matched to both archives & sessions & 270\\
+Additional age-18 audio stems outside session metadata & files & 42\\\bottomrule
+\end{tabularx}\end{table}
+
+The 11 children with an 18-month subject record but no listed 18-month session all had consistent outcomes. Ten had a non-ASD outcome and one had an ASD outcome. The exclusion therefore follows from the recording-level eligibility rule. It would be inaccurate to attribute it to missing diagnoses. Eleven of the extra age-18 audio files belonged to children already included. The remaining 31 belonged to those 11 excluded children. Adding the former would alter the within-child average. Adding the latter would change the cohort and require a new split policy. Both changes would break the original paired comparison unless the entire evaluation were redefined.
+
+\section{Interaction partners and unequal observation time}
+The 270 sessions comprise 92 with an examiner, 103 with the first parent and 75 with the second parent. Sixty-seven children contributed three sessions, 30 contributed two, and nine contributed one. The identities of the partners are useful for auditing capture conditions, but were excluded from the baseline predictor sets. If session count were accidentally treated as a predictor, the model could learn an association between recording logistics and outcome. That would be a different hypothesis from prediction using gaze or acoustic features.
+
+The grouping decision changes the effective contribution of long recordings. Suppose a child has a lengthy examiner session with many usable frames and a short parent session with fewer usable frames. Pooling all frames gives the examiner greater influence. Computing each session's summary first and then averaging gives the two observed interactions equal weight. This study uses the second convention. It targets a typical recorded session for each child under the observed mix of partners. It does not standardize every child to an identical partner mix. For children with one session, that session necessarily receives all the weight.
+
+At the modeling stage each child contributes equally to the pooled primary metrics. This prevents children with three recordings from receiving three opportunities to influence evaluation. It also makes explicit a loss of information: averaging can obscure a partner-specific contrast that might be useful for some children. A contrast requiring both an examiner and a parent could be studied separately, with its own inclusion counts and a matched baseline on the same children.
+
+\section{Visual and acoustic coverage}
+The visual archive contained 1,846 nonempty members. Every predefined session matched one member. A sample schema inspection decoded a table of 5,399 rows with 304 columns. Subsequent scans covered all selected recordings for the required fields. This sequence separates schema discovery from numerical verification: the sample identified the fields to request, while the full scan established their behavior in the selected cohort.
+
+The audio archive inventory found 1,883 nonempty NumPy members across 19 parts. All 270 predefined arrays were two-dimensional little-endian float32 arrays with 112 rows. The column count ranged from 4,601 to 44,601. Full decoding counted 1,076,226,816 finite cells. The presence of negative values is one reason the study summarized the stored scale directly. Interpreting these values as nonnegative raw power, or taking another logarithm, would change the measurement and would require documentation of units and preprocessing.
+
+The archive was streamed on CPU, retaining bounded buffers rather than unfolding the entire release into memory. Shape and payload length were checked before using the values. Duplicate or missing stems, malformed headers and nonfinite payloads were grounds for failure in building the fixed audio table. Imputing or silently dropping an entire corrupted recording at this stage would conceal a data-integrity problem and could change which children reach modeling. Fold-local imputation later in the pipeline serves a different purpose.

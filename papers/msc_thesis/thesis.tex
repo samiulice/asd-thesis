@@ -1,0 +1,69 @@
+% !TEX program = pdflatex
+% Compile twice with pdfLaTeX. In the source archive figures are in figures/.
+\documentclass[12pt,oneside,a4paper]{report}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx,amsmath,amssymb,booktabs,tabularx,array,graphicx,microtype}
+\newcommand{\setstretch}[1]{\linespread{#1}\selectfont}
+\usepackage[inner=30mm,outer=24mm,top=25mm,bottom=26mm,footskip=12mm]{geometry}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[hidelinks,pdftitle={Reliability and Availability in Early ASD Risk Prediction Using ASD-FEAT},pdfauthor={Samiul Islam}]{hyperref}
+\graphicspath{{figures/}{../paper01_asd_feat_18m_conference/figures/}}
+\setstretch{1.28}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2.5pt}
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\makeatletter
+\renewcommand{\@makechapterhead}[1]{\vspace*{5mm}{\parindent\z@\raggedright
+  \normalfont\large\bfseries \@chapapp\space\thechapter\par
+  \vspace{5pt}\huge\bfseries #1\par\nobreak\vspace{18pt}}}
+\renewcommand{\@makeschapterhead}[1]{\vspace*{5mm}{\parindent\z@\raggedright
+  \normalfont\huge\bfseries #1\par\nobreak\vspace{18pt}}}
+\makeatother
+\newcommand{\field}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\fig}[3]{\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{#1}\caption{#2}\label{#3}\end{figure}}
+\newcommand{\front}[1]{\chapter*{#1}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\begin{document}
+\pagenumbering{roman}
+\begin{titlepage}
+\centering
+\vspace*{19mm}
+{\large Master of Science Thesis Report\par}
+\vspace{16mm}
+{\LARGE\bfseries Reliability- and Availability-Aware Multimodal Learning and Missing-Modality Benchmarking for Early Autism Spectrum Disorder Risk Prediction Using 18-Month ASD-FEAT Observations\par}
+\vspace{18mm}
+{\Large Samiul Islam\par}
+\vspace{4mm}
+Department of Computer Science and Engineering\par
+\vfill
+November 2026\par
+\end{titlepage}
+\setcounter{page}{2}
+\front{Abstract}
+A face tracker can lose a child while a microphone continues to capture the interaction. In that interval a missing gaze estimate, an acoustic measurement and a zero in a behavioral annotation column carry different information. This thesis asks whether keeping those distinctions explicit improves prediction of the 36-month autism spectrum disorder (ASD) outcome from measurements available at 18 months.
+
+The study included 106 children with a known outcome, of whom 20 had an ASD outcome. The 270 listed play sessions supplied six gaze and eight acoustic summaries per child. Ten models were evaluated under the same five child-level folds. Stacked models used cross-fitted training inputs. The primary metric was pooled average precision (AP). A separate experiment removed or degraded modalities using matched perturbations across methods.
+
+Gaze and audio produced AP values of 0.2067 and 0.2122 against a cohort prevalence of 0.1887. The highest multimodal AP was 0.2010 with visual tracking weights. The corresponding Brier score was 0.1570, compared with 0.1751 for feature concatenation, 0.1571 for equal averaging and 0.1531 for the training-prevalence reference. Removing both modalities independently at a nominal rate of 50\% left an average of 24.65 children per replicate without an assessable multimodal prediction. All 114,222 visually untracked frames carried zeros for both face-looking and vocalization. The available fields did not establish whether either behavior could be assessed in each such frame.
+
+An independent reconstruction reproduced the clean held-out scores and identified a secondary threshold procedure that required correction. Explicit availability supports controlled fallback and honest reporting of coverage. The experiment found weak ranking performance and little incremental benefit from tracking-based weighting over equal averaging. Clinical use and generalization to independent cohorts remain untested.
+
+\noindent\textbf{Keywords}\quad autism spectrum disorder, child-level cross-validation, multimodal prediction, measurement quality, missing modalities, probability error.
+{\setstretch{1.06}\tableofcontents}
+\clearpage
+\pagenumbering{arabic}
+\input{chapters/01_introduction}
+\input{chapters/02_related_work}
+\input{chapters/03_cohort}
+\input{chapters/04_measurements}
+\input{chapters/05_models}
+\input{chapters/06_clean_results}
+\input{chapters/07_operating_points}
+\input{chapters/08_robustness}
+\input{chapters/09_discussion}
+\appendix
+\input{chapters/10_statistical_detail}
+\input{chapters/11_reproducibility}
+\input{bibliography}
+\end{document}

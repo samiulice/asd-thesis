@@ -1,0 +1,66 @@
+\chapter{Measurement validity and feature engineering}
+\section{What an encoded behavioral zero can support}
+Two labels, \field{look_face} and \field{vocal}, were examined alongside the frame-level tracking fields. Both labels took binary values with no nulls in the selected cohort. The absence of nulls answers a storage question. It leaves open whether all negative-coded intervals were fully reviewed and assessable for that behavior. The audit therefore treats an annotated positive as an encoded positive and a stored zero as an encoded negative. A separate observation mask would be needed to assign stronger meaning to a negative.
+
+\begin{table}[htbp]\centering\caption{Counts from the frame audit over all 270 selected visual recordings. The two behavior columns may both be positive on the same frame.}\label{tab:labels}
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}\toprule
+Frame condition & Face-looking & Vocalization\\\midrule
+All positive codes & 210,941 & 145,395\\
+All negative codes & 1,345,527 & 1,411,073\\
+Positive codes on 114,222 untracked frames & 0 & 0\\
+Positive codes when OpenFace reported failure & 25,445 & 28,505\\
+Recordings with no positive code & 3 & 18\\\bottomrule
+\end{tabularx}\end{table}
+
+Every untracked frame had both negative codes. Among all positive face-looking frames, approximately 12.1\% coincided with OpenFace failure. For positive vocalization frames, the corresponding proportion was approximately 19.6\%. These are different conditioning events. The former statement concerns the field \field{valid}. The latter concerns \field{C_ success}. Treating the fields as synonyms would obscure the actual discrepancy. The positive counts show directly that OpenFace failure can coexist with a recorded event. They do not identify the annotation process for the other frames.
+
+Consider the denominator of a vocalization rate. Dividing the number of positive frames by all stored frames assumes that each stored frame is a suitable observation opportunity. Restricting the denominator to visually tracked frames avoids assigning untracked intervals to the observed video exposure, but also conditions an acoustic behavior on camera tracking. Either resulting rate is computable. Interpreting either as the child's true proportion of time vocalizing requires evidence about audibility, speaker identity and annotation coverage. For this reason, the auxiliary models described below predict an explicitly named \emph{encoded rate on valid frames}.
+
+\section{Visual summaries}
+Let $V_{is}$ be the set of frames for child $i$ in session $s$ with \field{valid} equal to one and finite values for all three gaze components. The frame selection rule is deterministic. Of the 1,556,468 audited frames, 1,442,246 passed it. All visually valid frames had finite gaze components in this cohort, and each of the 270 recordings had at least one usable frame. There was no naturally all-missing visual block at child level under this definition.
+
+For each component $j$ and session, define
+\[
+ m_{isj}=Q_{0.5}\{g_{tj}:t\in V_{is}\}, \qquad
+ d_{isj}=Q_{0.75}\{g_{tj}:t\in V_{is}\}-Q_{0.25}\{g_{tj}:t\in V_{is}\}.
+\]
+With $S_i$ observed sessions, the child features are the means of $m_{isj}$ and $d_{isj}$ across $s$. The median gives a central coordinate and the IQR gives a spread resistant to a small number of extreme frames. Neither encodes the order in which looks occurred. A child who alternates rapidly between two directions can have the same marginal quantiles as a child who turns once midway through the session.
+
+The features also discard cross-component covariance. In particular, taking the three componentwise medians does not guarantee the result is a gaze vector observed at any particular instant. This is acceptable for a descriptive baseline with fixed coordinates. It would be unsuitable to reconstruct an actual gaze trajectory from those medians. The baseline tests the predictive usefulness of a compact distributional summary and leaves richer representations available for a later matched experiment.
+
+\section{Stored-scale acoustic summaries}
+Write the array for one session as $A_{bt}$ with rows $b=0,\ldots,111$ and columns $t=1,\ldots,T$. Four contiguous blocks each contain 28 rows. For group $k=0,\ldots,3$ the time series is
+\[
+ u_{kt}=\frac{1}{28}\sum_{b=28k}^{28k+27} A_{bt}.
+\]
+The temporal median and IQR of $u_{kt}$ give eight session values. As for gaze, the child vector averages those eight summaries across available sessions with equal session weights. The operations are applied in this order. Taking a median per row and averaging those medians generally produces a different result, since the median does not commute with averaging.
+
+The construction requires no cohort-level normalization before splitting. Each time series depends only on one recorded array. A child's feature extraction would therefore return the same values if every other child were removed from the analysis. The four groups are fixed index ranges, and their endpoints are not data-selected frequency bands. The eight features provide a testable representation with a clear implementation. Naming them as physical band energies would imply units and operations that the present audit did not establish.
+
+An IQR of zero means that the central half of the group-average values has no spread under the selected quantile convention. Values outside those central quantiles can still vary. At least one group had zero IQR in 26 recordings, affecting 20 children. Such a recording can pass all file integrity checks. Zero IQR alone cannot identify silence, equipment malfunction or an absence of child vocalization. Excluding these children would remove a substantial fraction of a small cohort on the basis of an unvalidated quality assumption.
+
+\section{Availability and quality weights}
+A modality is available when its representation has usable evidence under the stated rule. In the clean child table both blocks are present for all 106 children. Quality can vary within that complete cohort. Three visual indicators were averaged within the prescribed aggregation scheme: the fraction of frames tracked, the OpenFace success fraction on valid frames, and mean OpenFace confidence on valid frames. Let these child-level values be $v_i$, $s_i$ and $c_i$. The weight used in fusion is
+\[
+ r_{vi}=\operatorname{clip}\bigl((v_i+s_i+c_i)/3,\,0.05,\,1\bigr).
+\]
+The source documents the component indicators. The composite, equal component weights and lower bound are design choices made in this study.
+
+Pooling all frames gives a tracked fraction of 0.9266. Averaging the recording-level fractions gives 0.9386, and averaging the child summaries gives 0.9389. These values answer three different questions concerning a typical frame, recording and child. A report that quotes a tracking percentage without its denominator makes those quantities difficult to distinguish. The minimum child mean tracked fraction was 0.7613, although a single recording's tracked fraction was as low as 0.5422. Averaging can partly conceal difficult individual recordings.
+
+The optional acoustic weight $r_{ai}$ uses the fraction of the four groups with positive temporal IQR, averaged across a child's sessions and clipped to the same bounds. The child mean was 0.9737 and its minimum was 0.6250 in the clean data. Thus most children receive a weight near one. Comparing an acoustic weight of one with this heuristic is a narrow empirical question. Any observed effect pertains to downweighting this particular distributional signature.
+
+The median ratio of audio column count to visually tracked frame count was 6.6693, with a standard deviation of 0.0382 across recordings. Using all visual frames instead gave a standard deviation of 0.6069. Storage lengths are consequently informative about coarse correspondence. They do not locate an acoustic column at a specific video timestamp. Child-level fusion of summaries avoids making such a correspondence assumption. A future frame-level audiovisual model would need an explicit time mapping or alignment validation.
+
+\section{Variation across interaction partners}
+The following recording-level means give context to the tracking weight. A typical examiner session had a higher tracked fraction than a typical session with either parent. Success and confidence on tracked frames showed the same ordering. These are equal-recording summaries within each partner category.
+
+\begin{table}[htbp]\centering\caption{Recording-level visual indicators by partner. Success and confidence are restricted to visually valid frames.}
+{\small\begin{tabularx}{\linewidth}{@{}Xrrrr@{}}\toprule
+Partner & Sessions & Tracked fraction & Success & Confidence\\\midrule
+Examiner & 92 & 0.9692 & 0.8419 & 0.7984\\
+Parent 1 & 103 & 0.9337 & 0.8225 & 0.7820\\
+Parent 2 & 75 & 0.9076 & 0.7891 & 0.7527\\\bottomrule
+\end{tabularx}}\end{table}
+
+Each mean mixes effects of the recording setup, the interaction and which children supplied that type of session. The second-parent category includes only 75 recordings. Inferring a partner effect from the three means would ignore the unequal composition and the fact that the same child can contribute to more than one row. A within-child comparison restricted to both relevant partners would answer a different question about capture conditions. This is one reason that the subsequent subgroup analysis treats quality as a descriptive condition rather than an explanatory cause.
